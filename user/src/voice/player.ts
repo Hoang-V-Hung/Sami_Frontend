@@ -1,3 +1,6 @@
+import { speakOnDevice } from './device'
+import { prepare, readBuffer } from './buffer'
+import { fetchSpeech, isSpeech } from './transport'
 import type { Casting } from '@shared/model'
 type Preferences = Record<string, Omit<Casting[string], 'label'>>
 type SpeechError = (message: string, status?: number) => void
@@ -7,7 +10,7 @@ export type PlaybackOptions = {
   projectId?: string
   published?: boolean
   onError?: SpeechError
-  onReady?: () => void
+  onReady?: (source: 'device' | 'vieneu') => void
   caption?: HTMLElement | null
 }
 import { profiles, roles, speeds, voicePreview } from '@shared/catalog'
@@ -76,8 +79,8 @@ function play(audio: HTMLAudioElement, signal: AbortSignal, onReady: (seconds: n
   })
 }
 
-export function playSample(profile: string, rate: number, onError?: SpeechError) {
-  return playLine(-1, voicePreview, { source: 'preview', casting: { '-1': { profile, rate } }, onError })
+export function playSample(profile: string, rate: number, onError?: SpeechError, onReady?: PlaybackOptions['onReady']) {
+  return playLine(-1, voicePreview, { source: 'preview', casting: { '-1': { profile, rate } }, onError, onReady })
 }
 
 function speechRequest(
@@ -90,51 +93,19 @@ function speechRequest(
   const { profile, rate } = settings
   const body = JSON.stringify(source ? { source, profile, text } : { profile, text, project: projectId })
   const headers = { 'Content-Type': 'application/json', ...(!source && !published ? sessionHeaders() : {}) }
-  return { body, headers, rate }
+  return { body, headers, rate, profile, document: !source }
 }
 
-// Only keep public, built-in lines in the browser. Studio and published
-// projects must pass an access check again when the player changes scenes.
-const preparing = new Map<string, Promise<void>>()
-const ready = new Map<string, Blob>()
 export function prepareLine(who: number, text: string, options: PlaybackOptions = {}) {
   const request = speechRequest(who, text, options)
-  if (!request || document.hidden) return
-  const { body, headers } = request
-  const builtIn = options.source === 'story' || options.source === 'dialogue'
-  if (ready.has(body)) return
-  const key = builtIn ? body : JSON.stringify([body, headers])
-  if (preparing.has(key)) return preparing.get(key)
-  const task = fetch('/api/speech', {
-    method: 'POST',
-    body,
-    headers: builtIn ? headers : { ...headers, Prefer: 'return=minimal' },
-    signal: AbortSignal.timeout(10000),
-  })
-    .then(async (response) => {
-      if (
-        !builtIn ||
-        response.status !== 200 ||
-        !response.headers.get('content-type')?.startsWith('audio/wav')
-      ) {
-        await response.body?.cancel()
-        return
-      }
-      const blob = await response.blob()
-      if (ready.size >= 4) ready.delete(ready.keys().next().value!)
-      ready.set(body, blob)
-    })
-    .catch(() => {})
-    .finally(() => preparing.delete(key))
-  preparing.set(key, task)
-  return task
+  if (request && !document.hidden) return prepare(request)
 }
 
 export async function playLine(who: number, text: string, options: PlaybackOptions = {}) {
   stopLine()
   const request = speechRequest(who, text, options)
   if (!request) return false
-  const { body, headers, rate } = request
+  const { profile, rate } = request
   const { onError, onReady, caption } = options
   const controller = new AbortController()
   current = controller
@@ -153,11 +124,13 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
   controller.signal.addEventListener('abort', reveal, { once: true })
   let url
   try {
-    if (preparing.has(body)) await preparing.get(body)
+    const saved = await readBuffer(request, signal)
     signal.throwIfAborted()
-    let blob = ready.get(body)
+    let blob = saved instanceof Blob ? saved : undefined
+    let checked = saved instanceof Response ? saved : undefined
     while (!blob) {
-      const response = await fetch('/api/speech', { method: 'POST', headers, body, signal })
+      const response = checked ?? await fetchSpeech(request, signal)
+      checked = undefined
       signal.throwIfAborted()
       if (response.status === 202) continue
       if (!response.ok) {
@@ -165,7 +138,17 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
         if (!signal.aborted) onError?.(error?.error || 'Chưa tạo được giọng VieNeu.', response.status)
         return false
       }
-      if (!response.headers.get('content-type')?.startsWith('audio/wav')) throw new Error()
+      if (response.headers.get('content-type')?.startsWith('application/json')) {
+        if ((await response.json()).device !== true) throw new Error()
+        const ok = await speakOnDevice(text, profile, rate, signal, () => {
+          clearTimeout(fallback)
+          reveal()
+          onReady?.('device')
+        })
+        if (!ok && !signal.aborted) onError?.('Thiết bị chưa phát được giọng tiếng Việt. Kiểm tra gói giọng đọc và thử lại.')
+        return ok
+      }
+      if (!isSpeech(response)) throw new Error()
       blob = await response.blob()
       signal.throwIfAborted()
     }
@@ -180,7 +163,7 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
         if (count) caption.style.setProperty('--word-time', (seconds * 1000) / count + 'ms')
       }
       reveal()
-      onReady?.()
+      onReady?.('vieneu')
     })
     if (!ok && !controller.signal.aborted) onError?.('Không phát được âm thanh. Bấm Nghe lại để thử lại.')
     return ok

@@ -1,22 +1,4 @@
 @media (max-width: 400px) {
-  .visual-novel .play-hud .game-tools {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .scene-status {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    padding: 6px 13px;
-  }
-  .scene-status .chapter-track {
-    margin: 0;
-  }
-  .game-head .game-tools {
-    gap: 6px;
-  }
   .title-screen .game-tools .user-pill {
     font-size: 0.9rem !important;
   }
@@ -105,9 +87,6 @@
   }
 }
 @media (max-width: 360px) {
-  .title-screen .game-tools .hud-icon[data-a='game-full'] {
-    display: none;
-  }
   .game-title .menu-choice.gold {
     font-size: 1.18rem;
   }

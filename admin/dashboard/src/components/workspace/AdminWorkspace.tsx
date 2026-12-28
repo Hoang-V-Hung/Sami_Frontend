@@ -21,6 +21,7 @@ import {
 } from './model'
 import './workspace.css'
 
+const Operations = lazy(() => import('./operations/Operations'))
 const Backlog = lazy(() => import('./Backlog'))
 
 export default function AdminWorkspace() {
@@ -142,7 +143,7 @@ export default function AdminWorkspace() {
     if (!project) return
     void run(async () => {
       let next = project
-      if (metadata && (metadata.title !== next.title || metadata.summary !== next.summary)) {
+      if (metadata && (metadata.title !== next.title || metadata.summary !== next.summary || metadata.topic !== next.topic || JSON.stringify(metadata.education) !== JSON.stringify(next.education))) {
         next = await staffRequest<Project>(projectPath(project.id), 'PUT', {
           revision: project.revision,
           ...metadata,
@@ -181,8 +182,10 @@ export default function AdminWorkspace() {
         ) : (
           <Listing selected={selected} office={office} onCreate={create} />
         )
+      case 'operations':
+        return <Suspense fallback={<p role="status">Đang tải…</p>}><Operations /></Suspense>
       case 'support':
-        return <Support reports={office.reports} onResolve={resolveReport} />
+        return <Support office={office} onResolve={resolveReport} />
       case 'backlog':
         return (
           <Suspense fallback={<p role="status">Đang tải danh sách…</p>}>

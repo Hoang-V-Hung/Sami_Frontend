@@ -8,6 +8,7 @@
     ],
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
+    "typeRoots": ["./node_modules/@types"],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -29,7 +30,7 @@
         "./src/*"
       ],
       "@shared/*": [
-        "../../../be/shared/*"
+        "../../user/src/shared/*"
       ],
       "@game/*": [
         "../../user/src/components/game/*"

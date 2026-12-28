@@ -1,3 +1,4 @@
+import { samples } from '@shared/stories'
 import { useEffect, useRef } from 'react'
 import { Button, Fields } from './Controls'
 import { confirmations, readMetadata, type Metadata, type Modal, type Confirmation } from './model'
@@ -64,8 +65,14 @@ export default function WorkspaceDialog({
                 <>
                   <h2 id="dialog-title">Tạo kịch bản</h2>
                   <p>
-                    Bắt đầu với 7 cảnh mẫu. Bạn có thể viết lại từng cảnh hoặc nhập tệp JSON trong Studio.
+                    Chọn chủ đề cho thư viện. Bạn có thể viết từ cảnh mở đầu hoặc nhập tệp JSON trong Studio.
                   </p>
+                  <div className="actions">
+                    {samples.map(s => <Button key={s.id} kind="secondary" disabled={busy}
+                      action={s.id} onClick={() => onCreate({ title: s.title, topic: s.topic, summary: s.summary, template: s.id })}>
+                      Dùng mẫu “{s.title}” · {s.chapterCount} chương, 2 vai
+                    </Button>)}
+                  </div>
                   <form
                     id="create"
                     onSubmit={(event) => {

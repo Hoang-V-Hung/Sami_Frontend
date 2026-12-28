@@ -1,7 +1,8 @@
+import { actorNames, backgrounds } from '@shared/model'
 import type { CSSProperties, ReactNode } from 'react'
 import { Avatar, Button, Figure } from '../ui/Controls'
 import type { Settings } from '../ui/useSettings'
-import { current, opposite, switchRole, type Script, type Progress } from './progress'
+import { chapter, current, nextType, opposite, switchRole, type Script, type Progress } from '@shared/progress'
 import { Answers, Roles } from './Choices'
 import { Dialogue, Echo } from './Dialogue'
 import type { Speech } from './useSpeech'
@@ -16,10 +17,11 @@ interface Props {
   header: ReactNode
   quit: () => void
   handover: () => void
+  practice: () => void
+  invite?: () => void
+  invited: boolean
   replay: () => void
 }
-const actors = ['Minh', 'An', 'Cô Lan']
-const places = ['Lớp học', 'Sân trường', 'Thư viện']
 
 export function Stage(props: Props) {
   const { script, p, update, next, speech, settings, header, quit, handover, replay } = props
@@ -28,14 +30,17 @@ export function Stage(props: Props) {
   const scene = current(script, p)
   const last = p.index === scene.lines.length - 1
   const choice = p.stage === 'scene' && scene.type === 'choice' && last
-  const reflect = book && p.stage === 'scene' && scene.type === 'end'
+  const reflect = book && p.stage === 'scene' && scene.type === 'end' && last
   const thinking = p.stage === 'thought'
   const clear = p.stage === 'end' || p.stage === 'roles'
   const state = clear ? (p.stage === 'end' ? 7 : 1) : choice ? 3 : thinking ? 4 : reflect ? 5 : 2
   const name = p.role && book?.bookNames[p.role]
   const prefix = book ? 'book' : 'draft'
   const who = line?.who ?? -1
-  const actor = doc?.casting?.[who]?.label || actors[who] || places[scene.bg]
+  const actor = (doc?.casting ?? book?.casting)?.[who]?.label || actorNames[who] || backgrounds[scene.bg]
+  const label = clear || reflect ? undefined
+    : book && choice ? name + ' nghĩ thầm'
+    : actor + (line?.inner ? ' nghĩ thầm' : '')
   const cast =
     book && (choice || thinking || reflect)
       ? [{ who: p.role === 'minh' ? 0 : 1, x: 50, size: 100 }]
@@ -44,7 +49,6 @@ export function Stage(props: Props) {
   const saying = (
     <Dialogue
       key={speech.key}
-      label={actor + (line?.inner ? ' nghĩ thầm' : '')}
       words={line?.text ?? ''}
       bindCaption={bindCaption}
       animate={settings.print && !settings.calm}
@@ -53,7 +57,7 @@ export function Stage(props: Props) {
   const echo = <Echo speech={speech} />
   const answers = (
     <Answers
-      scene={scene}
+      options={scene.options}
       prefix={prefix}
       selected={p.selected}
       select={(selected) => update({ ...p, selected })}
@@ -64,7 +68,7 @@ export function Stage(props: Props) {
     copy = (
       <>
         <div className="kicker">{book?.bookTitle ?? doc?.title} · Hết truyện</div>
-        <h2>{book ? 'Chừa một chỗ cho nhau' : 'Bạn đã đi hết câu chuyện!'}</h2>
+        <h2>{book ? book.conclusion?.title ?? scene.title : 'Bạn đã đi hết câu chuyện!'}</h2>
         {book && (
           <>
             <div className="trace">
@@ -80,13 +84,16 @@ export function Stage(props: Props) {
                 </div>
               ))}
             </div>
-            <p>Người muốn ngồi cạnh bạn và người muốn ngồi riêng đều có thể góp phần vào tấm bản đồ.</p>
+            {book.conclusion && <p>{book.conclusion.message}</p>}
           </>
         )}
+        {doc && p.steps.map((step,i) => <p key={i}>Bạn đã chọn “{step.title}”</p>)}
         <div className="actions">
-          <Button action="handover" icon="people" onClick={handover}>
-            Bàn giao thiết bị
-          </Button>
+          <Button action="practice" icon="book" onClick={props.practice}>Suy ngẫm và luyện tập</Button>
+          <Button action="handover" kind="outline" icon="people" onClick={handover}>Gợi ý cho gia đình</Button>
+          {props.invite && <Button kind="outline" onClick={props.invite}>
+            {props.invited ? 'Hủy lời mời bố mẹ' : 'Mời bố mẹ trò chuyện'}
+          </Button>}
           <Button action={book ? 'book-again' : 'draft-replay'} kind="outline" onClick={replay}>
             Chơi lại từ đầu
           </Button>
@@ -99,7 +106,7 @@ export function Stage(props: Props) {
   } else if (book && p.stage === 'roles') {
     copy = (
       <>
-        <div className="kicker">Khoảnh khắc đầu tiên</div>
+        <div className="kicker">Chương 1 · {book.chapters[0]}</div>
         <h2>Bạn muốn là ai?</h2>
         <p>Chọn một bạn để khám phá điều bạn ấy đang nghĩ. Sau đó, bạn có thể đổi vai.</p>
         <Roles book={book} p={p} pick={(role) => update(switchRole(p, role))} />
@@ -108,7 +115,6 @@ export function Stage(props: Props) {
   } else if (book && choice) {
     copy = (
       <>
-        <div className="speaker">{name} nghĩ thầm</div>
         <p className="inward">“{scene.lines[0].text}”</p>
         <div className="speak-heading">
           <h2>{scene.question}</h2>
@@ -139,7 +145,7 @@ export function Stage(props: Props) {
             Xem phía {book.bookNames[other]}
           </Button>
           <Button action="book-go" icon="play" onClick={next}>
-            Tiếp tục
+            {chapter(p, book) + 1 < book.chapters.length ? 'Sang chương ' + (chapter(p, book) + 2) : 'Xem kết thúc'}
           </Button>
         </div>
       </>
@@ -165,21 +171,19 @@ export function Stage(props: Props) {
       </>
     )
   } else {
-    const label = !last
-      ? 'Tiếp tục'
-      : book && p.id === 2
-        ? 'Chọn vai'
-        : book && scene.type === 'effect'
-          ? 'Xem suy nghĩ'
-          : book && p.id === 19
-            ? 'Suy ngẫm'
-            : 'Tiếp tục'
+    let nextLabel = 'Tiếp tục'
+    if (book && last) {
+      const upcoming = nextType(book, p, scene)
+      if (!p.role && upcoming === 'choice') nextLabel = 'Chọn vai'
+      else if (scene.type === 'effect') nextLabel = 'Xem suy nghĩ'
+      else if (upcoming === 'end') nextLabel = 'Suy ngẫm'
+    } else if (book && scene.type === 'end') nextLabel = 'Suy ngẫm'
     copy = (
       <>
         {saying}
         {choice && (
           <>
-            <h2>{scene.question}</h2>
+            {line?.text !== scene.question && <h2>{scene.question}</h2>}
             {answers}
           </>
         )}
@@ -204,7 +208,7 @@ export function Stage(props: Props) {
             icon="play"
             onClick={next}
           >
-            {label}
+            {nextLabel}
           </Button>
         </div>
       </>
@@ -232,7 +236,9 @@ export function Stage(props: Props) {
             ))}
         </div>
         <section className="scene-dialog" aria-live="polite" aria-atomic="true">
+          {label && <div className="speaker" title={label}>{label}</div>}
           {copy}
+          {speech.message && <small role="status">{speech.message}</small>}
         </section>
       </div>
     </main>

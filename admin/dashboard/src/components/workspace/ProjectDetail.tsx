@@ -1,8 +1,10 @@
+import { LessonFields } from './views/LessonFields'
+import { defaultTopic, topics } from '@shared/topics'
 import { useMemo, useRef } from 'react'
 import { ScriptPanel } from './views/ScriptPanel'
 import { Timeline } from './views/Timeline'
 import { validate } from '@shared/branches'
-import { Icon } from './Icon'
+import { Icon } from '@game/ui/Icon'
 import { Badge, Heading, Button, Fields } from './Controls'
 import {
   checks,
@@ -49,7 +51,7 @@ export default function ProjectDetail({
   const note = useRef<HTMLTextAreaElement>(null)
   const issues = useMemo(() => validate(p.doc), [p.doc])
   const edit = role !== 'reviewer' && ['draft', 'changes'].includes(p.status)
-  const review = role !== 'editor' && p.status === 'review'
+  const review = role === 'reviewer' && p.status === 'review'
   const publish = role === 'admin' && p.status === 'approved'
   const recall = role === 'admin' && p.status === 'published'
 
@@ -60,7 +62,11 @@ export default function ProjectDetail({
     if (form.current) {
       const data = new FormData(form.current)
       onDirty(
-        String(data.get('title')).trim() !== p.title || String(data.get('summary')).trim() !== p.summary,
+        String(data.get('title')).trim() !== p.title || String(data.get('summary')).trim() !== p.summary ||
+          data.get('topic') !== (p.topic ?? defaultTopic) ||
+          Array.from(form.current.querySelectorAll('details input, details select')).some(field =>
+            field instanceof HTMLInputElement ? field.value !== field.defaultValue :
+              field instanceof HTMLSelectElement && !field.selectedOptions[0]?.defaultSelected),
       )
     } else {
       onDirty(Boolean(note.current?.value.trim()) || boxes().some((box) => box.checked))
@@ -105,7 +111,8 @@ export default function ProjectDetail({
         <div className="stack">
           <section className="panel">
             <div className="chips">
-              <span className="chip">10–15 tuổi</span>
+              <span className="chip">{p.education?.minimumAge ?? 10}–15 tuổi</span>
+              {!edit && <span className="chip neutral">{topics[p.topic ?? defaultTopic]}</span>}
               <span className="chip neutral">{p.doc.scenes.length} cảnh</span>
               <span className="chip neutral">Bản lưu {p.revision}</span>
             </div>
@@ -123,7 +130,7 @@ export default function ProjectDetail({
                 <Fields value={p} disabled={busy} />
               </form>
             ) : (
-              <p className="summary">{p.summary}</p>
+              <><p className="summary">{p.summary}</p><LessonFields value={p} topic={p.topic ?? defaultTopic} locked/></>
             )}
             {p.note && (
               <div className="notice blue">
@@ -167,7 +174,7 @@ export default function ProjectDetail({
                 )}
                 {publish && (
                   <>
-                    <Button action="publish" icon="book" onClick={() => onConfirm('publish')}>
+                    <Button disabled={p.history[0]?.action !== 'Phê duyệt'} action="publish" icon="book" onClick={() => onConfirm('publish')}>
                       Xuất bản
                     </Button>
                     <Button action="revise" kind="secondary" onClick={() => onConfirm('revise')}>

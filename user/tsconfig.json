@@ -29,7 +29,7 @@
         "./src/*"
       ],
       "@shared/*": [
-        "../../be/shared/*"
+        "./src/shared/*"
       ]
     },
     "allowJs": false

@@ -17,6 +17,12 @@ function target(ctx: Editor, to: number, i = -1) {
 }
 
 function linkPanel(ctx: Editor, s: Scene) {
+  const chapter = ctx.doc.chapters?.find(c => c.start === s.id)
+  if (chapter) {
+    return '<h3>Hai góc nhìn</h3><p>Người chơi chọn vai sau phần mở đầu và có thể đổi vai trong từng chương.</p>' +
+      [chapter.minh, chapter.an].map((id, i) => btn('scene:' + id, 'people',
+        esc(ctx.names[i]) + ' · ' + esc(find(ctx, id)?.title || 'Thiếu cảnh'), 'border wide')).join('')
+  }
   if (s.type === 'end')
     return `<h3>Kết thúc tình huống</h3><p>Trẻ có thể suy ngẫm hoặc bỏ qua câu hỏi. Cả hai cách đều dẫn đến bước bàn giao thiết bị cho phụ huynh.</p>${btn('words', 'pen', 'Sửa câu hỏi', 'border wide')}${btn('guide', 'book', 'Hướng dẫn phụ huynh', 'border wide')}`
   if (s.type !== 'choice')
@@ -28,7 +34,12 @@ function linkPanel(ctx: Editor, s: Scene) {
 }
 
 function voicePanel(ctx: Editor, s: Scene) {
+  const hint = ctx.doc.chapters && s.type === 'effect'
+    ? '<p>Giữ ba dòng cuối theo thứ tự suy nghĩ của ' + esc(ctx.names[0]) + ', suy nghĩ của ' +
+      esc(ctx.names[1]) + ' và lời kể chuyển cảnh. Chèn lời thoại trước ba dòng này.</p>'
+    : ctx.doc.chapters && s.type === 'choice' ? '<p>Nhập một dòng suy nghĩ của vai này trước khi người chơi chọn.</p>' : ''
   return `${btn('voices', 'speaker', 'Thư viện giọng nói', 'border wide')}
+   ${hint}
    <div class="row"><strong>Lượt thoại</strong><small>${s.lines.length}</small></div>
  ${s.lines
    .map(

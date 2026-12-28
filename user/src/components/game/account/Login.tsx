@@ -1,37 +1,30 @@
 import { useState, type FormEvent } from 'react'
-import { loadFamily, loginDemo, type Account, type Family } from '../../../lib/api/game'
+import type { Access } from '@shared/family'
+import { signIn } from '../../../lib/api/family'
 import { Button } from '../ui/Controls'
 
-export interface Household {
-  user: Account
-  family: Family
-}
-export function Login({
-  back,
-  enter,
-  play,
-}: {
-  back: () => void
-  enter: (profile: Household) => void
-  play: () => void
-}) {
-  const [identity, setIdentity] = useState('')
-  const [password, setPassword] = useState('')
+const labels = { login: 'Đăng nhập', register: 'Đăng ký phụ huynh', recover: 'Đặt lại mật khẩu' }
+export function Login({ back, enter, play }: { back: () => void; enter: (access: Access) => void; play: () => void }) {
+  const [mode, change] = useState<keyof typeof labels>('login')
   const [error, show] = useState('')
   const [busy, pending] = useState(false)
+  const login = mode === 'login'
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
+    const data = new FormData(form)
+    const value = (k: string) => String(data.get(k) ?? '')
     pending(true)
     try {
-      const user = await loginDemo(identity.trim(), password)
-      const family = await loadFamily()
-      if (form.isConnected) enter({ user, family })
+      const access = await signIn(mode, {
+        identity: value('identity'), password: value('password'),
+        ...(mode === 'register' && { name: value('name'), guardian: data.has('guardian') }),
+        ...(mode === 'recover' && { recovery: value('recovery') }),
+      })
+      if (form.isConnected) enter(access)
     } catch (err) {
       show(err instanceof Error ? err.message : 'Chưa kết nối được máy chủ.')
-    } finally {
-      pending(false)
-    }
+    } finally { pending(false) }
   }
   return (
     <main id="main" className="login-view">
@@ -40,60 +33,31 @@ export function Login({
         <div className="login-caption">Một bước nhỏ để hiểu nhau hơn.</div>
       </div>
       <section className="login-form">
-        <Button kind="text" onClick={back} icon="home">
-          Về màn hình chính
-        </Button>
-        <h1>Đăng nhập</h1>
-        <form id="login-form" onSubmit={submit}>
-          <label htmlFor="identity">Tên đăng nhập</label>
-          <input
-            id="identity"
-            autoComplete="username"
-            required
-            value={identity}
-            onChange={(e) => setIdentity(e.target.value)}
-          />
-          <label htmlFor="pass">Mật khẩu</label>
-          <input
-            id="pass"
-            type="password"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          {error && (
-            <div id="login-error" className="error" role="alert">
-              {error}
-            </div>
-          )}
-          <button type="submit" className="btn primary full" disabled={busy}>
-            Đăng nhập
-          </button>
+        <Button kind="text" onClick={back} icon="home">Về màn hình chính</Button>
+        <h1>{labels[mode]}</h1>
+        <p>{login ? 'Học sinh dùng tài khoản riêng do phụ huynh tạo.' : mode === 'register'
+          ? 'Tạo tài khoản của bạn trước, sau đó thêm hồ sơ riêng cho từng con.'
+          : 'Dùng mã khôi phục của phụ huynh. Nếu con quên mật khẩu, phụ huynh có thể đặt lại trong Hồ sơ con.'}</p>
+        <form key={mode} id="login-form" onSubmit={submit}>
+          {mode === 'register' && <label>Biệt danh<input name="name" required maxLength={24} /></label>}
+          <label>Tên đăng nhập<input id="identity" name="identity" autoComplete="username" required minLength={4} maxLength={32} /></label>
+          {mode === 'recover' && <label>Mã khôi phục<input name="recovery" required autoComplete="off" /></label>}
+          <label>{mode === 'recover' ? 'Mật khẩu mới' : 'Mật khẩu'}
+            <input id="pass" name="password" type="password" required minLength={8} maxLength={128}
+              autoComplete={login ? 'current-password' : 'new-password'} placeholder={login ? '' : 'Ít nhất 8 ký tự'} />
+          </label>
+          {mode === 'register' && <label className="check-row"><input type="checkbox" required name="guardian" />
+            Tôi là phụ huynh hoặc người giám hộ và đồng ý lưu hồ sơ để sử dụng SAMI.</label>}
+          {error && <div className="error" role="alert">{error}</div>}
+          <button type="submit" className="btn primary full" disabled={busy}>{busy ? 'Đang xử lý…' : labels[mode]}</button>
         </form>
-        <details className="demo-accounts">
-          <summary>Tài khoản để kiểm thử</summary>
-          <p>
-            Mật khẩu chung <b>12giay-demo</b>.
-          </p>
-          {['be.minh', 'phuhuynh'].map((id) => (
-            <button
-              key={id}
-              className="credential"
-              data-a={'fill:' + id}
-              onClick={() => {
-                setIdentity(id)
-                setPassword('12giay-demo')
-              }}
-            >
-              <span>{id === 'be.minh' ? 'Minh' : 'Phụ huynh Minh'}</span>
-              <code>{id}</code>
-            </button>
-          ))}
-        </details>
-        <Button kind="outline" icon="play" onClick={play}>
-          Trải nghiệm không cần tài khoản
-        </Button>
+        <div className="login-links">
+          <Button kind="text" onClick={() => { change(login ? 'register' : 'login'); show('') }}>
+            {login ? labels.register : 'Quay lại đăng nhập'}
+          </Button>
+          {login && <Button kind="text" onClick={() => { change('recover'); show('') }}>Quên mật khẩu?</Button>}
+        </div>
+        <Button kind="outline" icon="play" onClick={play}>Trải nghiệm không cần tài khoản</Button>
       </section>
     </main>
   )

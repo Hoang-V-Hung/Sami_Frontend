@@ -70,32 +70,13 @@ body #main:focus,
 body #page-title:focus {
   outline: none;
 }
-body dialog {
-  border: 2px solid var(--marine);
-  border-radius: 24px;
-  background: var(--paper);
-  box-shadow:
-    0 6px 0 #0c2e44,
-    0 14px 50px #081c3355;
-  width: min(94vw, 530px);
-}
-body dialog::backdrop {
-  background: #081e35a6;
-  backdrop-filter: blur(6px);
-}
-body dialog header {
-  border: 0;
-  padding: 15px 24px;
-}
-body dialog header {
-  padding-bottom: 4px;
-}
-body dialog header h2 {
-  font-size: 1.45rem;
-}
-body dialog .modal-body {
-  padding: 12px 24px;
-}
-body dialog .setting {
-  padding: 18px 0;
+
+.waiting {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: var(--sky);
+  color: var(--marine);
+  font-size: 1.25rem;
+  font-weight: 800;
 }

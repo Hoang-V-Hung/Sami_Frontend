@@ -1,56 +1,34 @@
 import type { Book, StudioDoc } from '@shared/model'
+import type { Published } from '@shared/project'
 
-export interface Family {
-  shared: boolean
-  consent: boolean
-  done: boolean
-  invited: boolean
-  notifications: boolean
-  familyDone: boolean
-  feedback: string
+export class ApiError extends Error {
+  constructor(public status: number, message: string) { super(message) }
 }
-export interface Account {
-  name: string
-  role: 'child' | 'parent'
-}
-export interface Published {
-  id: string
-  title: string
-  summary: string
-}
-
-async function request<T>(path: string, body?: unknown, method = 'GET'): Promise<T> {
+export async function request<T>(path: string, body?: unknown, method = 'GET', token?: string): Promise<T> {
   const response = await fetch('/api/' + path, {
     method,
     ...(body !== undefined && {
       body: JSON.stringify(body),
-      headers: { 'Content-Type': 'application/json' },
     }),
+    headers: { ...(token && { Authorization: 'Bearer ' + token }), ...(body !== undefined && { 'Content-Type': 'application/json' }) },
     signal: AbortSignal.timeout(8000),
     keepalive: method === 'PUT',
   })
   const result = await response.json()
-  if (!response.ok) throw new Error(result.error)
+  if (!response.ok) throw new ApiError(response.status, result.error)
   return result
 }
 
-export const getStory = () => request<Book>('story')
-export const listPublished = () => request<Published[]>('published')
-export const getPublished = (id: string) => request<StudioDoc>('published/' + encodeURIComponent(id))
-export const report = (reason: string) => request<void>('reports', { reason }, 'POST')
-export const loginDemo = (identity: string, password: string) =>
-  request<Account>('login', { identity, password }, 'POST')
+export const standalone = process.env.NEXT_PUBLIC_STANDALONE === '1'
+const bundledBook = () => import('@shared/story').then(({ story }) => story)
+let original: Promise<Book> | undefined
 
-// Serialize edits to the one demo household. Never send in-game choices, dialogue.
-let pending = Promise.resolve()
-export async function loadFamily() {
-  await pending
-  return request<Family>('family')
+// This built-in story is immutable. Published projects are always rechecked by ID.
+export function getStory() {
+  original ??= (standalone ? bundledBook() : request<Book>('story').catch(bundledBook))
+    .catch(error => { original = undefined; throw error })
+  return original
 }
-export function syncFamily<T extends Partial<Family>>(
-  { consent, shared, invited, done, notifications, familyDone, feedback }: T,
-  onError: (error: unknown) => void,
-) {
-  const flags = { consent, shared, invited, done, notifications, familyDone, feedback }
-  return (pending = pending.then(() => request<void>('family', flags, 'PUT')).catch(onError))
-}
+export const listPublished = () => standalone ? Promise.resolve([]) : request<Published[]>('published')
+export const getPublished = (id: string) => request<StudioDoc>('published/' + encodeURIComponent(id))
+export const report = (reason: string, story?: string) => request<void>('reports', { reason, story }, 'POST')

@@ -1,14 +1,16 @@
+import { safetyReason } from '@shared/family'
 import { Heading, Button } from '../Controls'
-import { Icon } from '../Icon'
-import { formatDate, type Report } from '../model'
+import { Icon } from '@game/ui/Icon'
+import { formatDate, type Office } from '../model'
 
-export function Support({ reports, onResolve }: { reports: Report[]; onResolve: (id: string) => void }) {
+export function Support({ office, onResolve }: { office: Office; onResolve: (id: string) => void }) {
+  const { reports, projects, user } = office
   const sorted = [...reports].sort((a, b) => Number(a.resolved) - Number(b.resolved))
   return (
     <>
       <Heading
         title="Hỗ trợ và an toàn"
-        subtitle="Báo cáo từ trò chơi chỉ ghi nhận lý do và thời gian gửi."
+        subtitle="Kiểm duyệt viên rà soát nội dung. Quản trị viên có thể thu hồi truyện và xác nhận xử lý."
       />
       <section className="panel list-group">
         {sorted.map((r) => (
@@ -18,11 +20,14 @@ export function Support({ reports, onResolve }: { reports: Report[]; onResolve: 
             </span>
             <div className="body">
               <h3>{r.reason}</h3>
-              <p>{formatDate(r.createdAt)}</p>
+              <p>{formatDate(r.createdAt)} · {r.reason === safetyReason ? 'An toàn nội dung' : 'Hỗ trợ'}</p>
+              {r.story && (projects.some(p => p.id === r.story) ?
+                <a className="text-btn" href={'?project=' + encodeURIComponent(r.story)}>Rà soát · {projects.find(p => p.id === r.story)?.title}</a>
+                : <p>Truyện · {r.story}</p>)}
             </div>
             {r.resolved ? (
               <span className="chip">Đã xử lý</span>
-            ) : (
+            ) : user.role === 'admin' ? (
               <Button
                 action={'resolve:' + encodeURIComponent(r.id)}
                 kind="secondary"
@@ -31,7 +36,7 @@ export function Support({ reports, onResolve }: { reports: Report[]; onResolve: 
               >
                 Đánh dấu đã xử lý
               </Button>
-            )}
+            ) : <span>Chờ xử lý</span>}
           </div>
         ))}
         {!reports.length && <p>Chưa có báo cáo.</p>}

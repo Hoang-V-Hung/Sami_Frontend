@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getPublished, listPublished, loadFamily, loginDemo, report, syncFamily } from './game'
+import { getPublished, listPublished, report } from './game'
+
+import { changeFamily, signIn } from './family'
 
 const request = vi.fn()
 
@@ -23,23 +25,31 @@ describe('Cổng người chơi', () => {
 
   it('đăng nhập theo tài khoản gia đình và trả thông báo từ API', async () => {
     request.mockResolvedValueOnce(Response.json({ error: 'Sai mật khẩu' }, { status: 401 }))
-    await expect(loginDemo('be.minh', 'sai')).rejects.toThrow('Sai mật khẩu')
+    await expect(signIn('login', { identity: 'be.minh', password: 'sai' })).rejects.toThrow('Sai mật khẩu')
     const [url, options] = request.mock.calls[0]
     expect(url).toBe('/api/login')
     expect(JSON.parse(options.body)).toEqual({ identity: 'be.minh', password: 'sai' })
   })
 
-  it('không đồng bộ lựa chọn hoặc câu trả lời riêng của trẻ', async () => {
-    const flags = { shared: true, done: true, consent: true }
-    request.mockResolvedValueOnce(Response.json({})).mockResolvedValueOnce(Response.json(flags))
-    const fail = vi.fn()
-    await syncFamily({ ...flags, choice: 1, answers: ['B'], dialogue: 'Riêng tư' }, fail)
-    expect(await loadFamily()).toEqual(flags)
+  it('đăng ký phụ huynh và tạo học sinh bằng phiên phụ huynh', async () => {
+    const parent = { name: 'Mẹ Na', identity: 'me-na', password: 'test-password', guardian: true }
+    const child = { name: 'Na', identity: 'hoc-sinh-na', password: 'sample-child', age: 12, guardian: true }
+    request.mockResolvedValueOnce(Response.json({ token: 'parent' })).mockResolvedValueOnce(Response.json({ children: [] }))
+    const { token } = await signIn('register', parent)
+    await changeFamily(token, { action: 'child', ...child })
+    const [[register, signup], [children, add]] = request.mock.calls
+    expect([register, signup.method, JSON.parse(signup.body)]).toEqual(['/api/family/register', 'POST', parent])
+    expect([children, add.method, JSON.parse(add.body)]).toEqual(['/api/family/children', 'POST', child])
+    expect(add.headers.Authorization).toBe('Bearer parent')
+  })
+
+  it('sends the session only in the header and shares only the chosen flag', async () => {
+    request.mockResolvedValueOnce(Response.json({}))
+    await changeFamily('test-token', { action: 'share', enabled: true })
     const [url, options] = request.mock.calls[0]
     expect(url).toBe('/api/family')
-    expect(options.method).toBe('PUT')
-    expect(JSON.parse(options.body)).toEqual(flags)
-    expect(fail).not.toHaveBeenCalled()
+    expect(options.headers.Authorization).toBe('Bearer test-token')
+    expect(JSON.parse(options.body)).toEqual({ action: 'share', enabled: true })
   })
 
   it('chỉ gửi lý do báo cáo đã chọn', async () => {

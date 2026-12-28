@@ -27,15 +27,17 @@ export async function speak(ctx: Editor, line: Scene['lines'][number], manual = 
   if (ctx.voiceRequest !== request) return
   let msg = 'Chưa tạo được giọng đọc VieNeu.'
   const target = ctx.dlg.querySelector('[data-audio-status]')
-  if (ctx.dlg.open && target) target.textContent = 'Đang tạo giọng VieNeu…'
-  if (manual && !ctx.dlg.open) note(ctx, 'Đang tạo giọng VieNeu…')
+  if (ctx.dlg.open && target) target.textContent = 'Đang chuẩn bị giọng đọc…'
+  if (manual && !ctx.dlg.open) note(ctx, 'Đang chuẩn bị giọng đọc…')
   const ok = await playLine(line.who, line.text, {
     caption: manual ? null : ctx.dlg.querySelector('.narrate'),
     onError: (message) => {
       msg = message
     },
-    onReady: () => {
-      if (request === ctx.voiceRequest && target) target.textContent = 'Giọng đọc do VieNeu tạo.'
+    onReady: (source) => {
+      if (request === ctx.voiceRequest && target) {
+        target.textContent = source === 'device' ? 'Giọng tiếng Việt trên thiết bị.' : 'Giọng đọc do VieNeu tạo.'
+      }
     },
     casting: ctx.doc.casting,
     projectId: ctx.staff?.id,

@@ -91,7 +91,7 @@ export default function UserDropdown() {
       >
         <div id="account-details" className="border-b border-gray-200 px-3 pt-1 pb-3 dark:border-gray-800">
           <p className="text-theme-sm font-medium text-gray-700 dark:text-gray-200">{user.name}</p>
-          <p className="mt-0.5 text-theme-xs text-gray-500 dark:text-gray-400">@{identities[user.role]}</p>
+          <p className="mt-0.5 text-theme-xs text-gray-500 dark:text-gray-400">@{user.identity ?? identities[user.role]}</p>
         </div>
         {error && (
           <p role="alert" className="mt-3 px-3 text-sm text-error-600 dark:text-error-400">

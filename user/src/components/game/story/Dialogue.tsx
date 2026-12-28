@@ -14,19 +14,16 @@ export function Echo({ speech }: { speech: Speech }) {
 export function Dialogue({
   words,
   bindCaption,
-  label,
   animate,
 }: {
   words: string
   bindCaption: Speech['bindCaption']
-  label: string
   animate: boolean
 }) {
   const [shown, show] = useState(false)
   const ms = words.length > 80 ? 86 : words.length > 45 ? 110 : 138
   return (
     <div ref={bindCaption} style={{ '--word-time': ms + 'ms' } as CSSProperties}>
-      <div className="speaker">{label}</div>
       {!animate ? (
         <p className="spoken">{words}</p>
       ) : (

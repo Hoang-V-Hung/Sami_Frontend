@@ -1,3 +1,47 @@
+.cast-avatar {
+  background: #bde3f5;
+  color: #0d4055;
+  width: 43px;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #10364b29;
+}
+.cast-minh {
+  background: #ffda73;
+}
+.cast-an {
+  background: #94e2d5;
+}
+.cast-avatar .figure {
+  top: 2px;
+  bottom: auto;
+}
+.mini-duo,
+.role-band button,
+.role-band button > span:last-child,
+.pick-label,
+.trace > div {
+  display: flex;
+  align-items: center;
+}
+.mini-duo .cast-avatar {
+  border: 2px solid var(--marine);
+  width: 39px;
+}
+.mini-duo .cast-avatar + .cast-avatar {
+  margin-left: -10px;
+}
+.mini-duo.big {
+  justify-content: center;
+}
+.mini-duo.big .cast-avatar {
+  width: 78px;
+}
+
 .book-cards .person-option {
   border: 2px solid #163a52;
   border-radius: 23px;
@@ -71,18 +115,6 @@
   margin-top: 8px;
   color: #244e66;
   font-weight: 700;
-}
-.long-play .scene-dialog .speaker {
-  font-size: 1.02rem;
-}
-.long-play .line-tally {
-  font-weight: 700;
-  margin-right: auto;
-  font-size: 0.98rem;
-  color: #275370;
-}
-.long-play .scene-dialog .dialog-actions {
-  gap: 11px;
 }
 .long-play .performers {
   min-height: 165px;
@@ -168,30 +200,12 @@
     height: 130%;
     bottom: -35%;
   }
-  .long-play .scene-dialog .dialog-actions {
-    gap: 8px;
-  }
   .long-play .stage-floor {
     padding-bottom: 18px;
-  }
-  .long-play .scene-dialog .line-tally {
-    width: 100%;
-    font-size: 0.9rem;
-  }
-  .long-play .scene-dialog .dialog-actions {
-    justify-content: space-between;
-  }
-  .long-play .scene-dialog .dialog-actions .btn {
-    font-size: 1rem;
-    padding: 10px;
   }
   .long-play.scene-4 .dialog-actions {
     display: flex;
     justify-content: center;
-  }
-  .long-play .scene-dialog .speaker {
-    padding: 6px 15px;
-    top: -18px;
   }
 }
 @media (max-width: 680px) {
@@ -225,15 +239,6 @@
   .long-play .scene-status .chapter-track i {
     width: 14px;
   }
-  .long-play .scene-dialog .echo span {
-    display: none;
-  }
-  .long-play .scene-dialog .echo {
-    padding: 9px;
-  }
-  .long-play .scene-dialog .dialog-actions .btn.text svg {
-    display: none;
-  }
   .long-play .scene-dialog .inward {
     font-size: 1rem;
   }
@@ -253,12 +258,6 @@
   }
   .long-play .stage-floor .performers {
     min-height: 122px;
-  }
-  .long-play .dialog-actions .line-tally {
-    font-size: 0.85rem;
-  }
-  .long-play .scene-dialog {
-    padding: 14px 20px;
   }
   .long-play .book-cards .actor-portrait {
     width: 69px;

@@ -1,3 +1,4 @@
+import { speechStatus } from './transport'
 import type { Casting } from '@shared/model'
 interface VoiceLibraryOptions {
   casting?: Casting
@@ -40,7 +41,6 @@ export function openVoiceLibrary({ casting, allowRename = false, onApply }: Voic
     )
     .join('')}
   <p class="vl-status" aria-live="polite">Bạn có thể dùng một giọng cho nhiều vai.</p>
-  <p class="vl-note">VieNeu tạo giọng ngay trên máy chủ của trò chơi. Bạn có thể dùng lại giọng đã chọn cho kịch bản khác.</p>
   <p class="vl-note" data-availability></p>
   </div>
   <div class="vl-bottom"><button type="button" data-close>Hủy</button><button type="button" data-save>Áp dụng</button></div>`
@@ -67,16 +67,18 @@ export function openVoiceLibrary({ casting, allowRename = false, onApply }: Voic
   if (allowRename)
     status.textContent = 'Đổi tên nhân vật trong ô bên cạnh ảnh. Tên và giọng sẽ được lưu với kịch bản.'
   const hint = dialog.querySelector('[data-availability]')!
-  fetch('/api/speech')
-    .then((r) => r.json())
-    .then((result) => {
-      hint.textContent = result.enabled
-        ? 'Lần đọc đầu tiên có thể mất vài giây để tải mô hình.'
-        : 'Máy chủ chưa bật VieNeu. Bạn có thể lưu phân vai trước khi nghe thử.'
-    })
-    .catch(() => {
-      hint.textContent = 'Máy chủ giọng nói chưa kết nối.'
-    })
+  const names = new Map(profiles.map(p => [p.id, p.name]))
+  void speechStatus().then(({ message, voices, device }) => {
+    hint.textContent = message
+    if (!voices && !device) return
+    for (const [index, p] of profiles.entries()) {
+      const name = device ? 'Âm sắc ' + (index + 1) : voices?.[p.id] ?? p.name
+      names.set(p.id, name)
+      for (const option of dialog.querySelectorAll('option[value="' + p.id + '"]')) {
+        option.textContent = device ? name : name + ' · ' + p.tone
+      }
+    }
+  })
   let playing: HTMLButtonElement | null = null
   function stop() {
     if (playing) {
@@ -133,18 +135,19 @@ export function openVoiceLibrary({ casting, allowRename = false, onApply }: Voic
       return
     }
     const { profile, rate } = selection[button.closest<HTMLElement>('.vl-row')!.dataset.role!]
-    const item = profiles.find((p) => p.id === profile)
-    status.textContent = `Đang tạo giọng ${item!.name} · “${voicePreview}”`
+    const name = names.get(profile)
+    status.textContent = `Đang chuẩn bị giọng ${name} · “${voicePreview}”`
     button.textContent = '■ Dừng'
     button.setAttribute('aria-pressed', 'true')
     playing = button
     let problem = 'Không thể phát giọng thử. Kiểm tra thiết bị và kết nối.'
+    let device = false
     const ok = await playSample(profile, rate, (message) => {
       problem = message
-    })
+    }, source => { device = source === 'device' })
     if (playing === button) {
       stop()
-      status.textContent = ok ? `Đã phát giọng ${item!.name}.` : problem
+      status.textContent = !ok ? problem : device ? 'Đã phát giọng trên thiết bị.' : `Đã phát giọng ${name}.`
     }
   })
   dialog.showModal()

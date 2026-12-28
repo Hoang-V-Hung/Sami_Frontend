@@ -1,4 +1,4 @@
-import type { Scene, StudioDoc } from '@shared/model'
+import { actorNames, backgrounds, type Scene, type StudioDoc } from '@shared/model'
 import { createSaver, type Initial } from '../data/storage'
 import { saved } from '../data/persistence'
 
@@ -25,7 +25,7 @@ export function createEditor(initial: Initial, root: HTMLElement, signal: AbortS
     target.addEventListener(type, handler as EventListener, { signal })
   }
   const first = doc.scenes.find((s) => s.type === 'choice') || doc.scenes[0]
-  const defaultNames = ['Minh', 'An', 'Cô Lan']
+  const defaultNames: string[] = [...actorNames]
   const saver = createSaver((next, reason, code) => saved(ctx, next, reason, code), staff)
   const ctx = {
     initial,
@@ -41,7 +41,7 @@ export function createEditor(initial: Initial, root: HTMLElement, signal: AbortS
     dlg: $<HTMLDialogElement>('#popup'),
     defaultNames,
     names: defaultNames,
-    bgNames: ['Lớp học', 'Sân trường', 'Thư viện'],
+    bgNames: backgrounds,
     guideNames: ['Mở lời', 'Lắng nghe', 'Kết nối'],
     statusText: {
       saved: 'Đã lưu',

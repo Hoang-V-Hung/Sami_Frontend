@@ -100,6 +100,42 @@
 .invite-card .actions {
   width: 100%;
 }
+.chapter-list {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 15px;
+  font-size: 0.98rem;
+  font-weight: 750;
+}
+.chapter-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.chapter-list span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffe58f;
+}
+@media (max-height: 850px) {
+  .invite-card:has(.chapter-list) {
+    padding-block: 23px;
+    gap: 11px;
+  }
+}
+@media (max-width: 560px) {
+  .chapter-list {
+    display: grid;
+    text-align: left;
+  }
+}
 .invite-card .btn.outline,
 .scene-dialog .btn.outline {
   min-height: 54px !important;
@@ -110,4 +146,10 @@
 .invite-card .btn.outline:hover:not(:disabled),
 .scene-dialog .btn.outline:hover:not(:disabled) {
   background: var(--sky) !important;
+}
+
+.chapter-box h2,
+.invite-card,
+.guide-step {
+  overflow-wrap: anywhere;
 }

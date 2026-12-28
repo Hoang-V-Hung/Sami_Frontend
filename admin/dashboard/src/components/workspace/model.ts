@@ -1,4 +1,8 @@
-import type { StudioDoc } from '@shared/model'
+import { validEducation, type Education } from '@shared/lessons'
+import { defaultTopic, isTopic } from '@shared/topics'
+import type { ProjectRow, Report, Stage, StoryInfo } from '@shared/project'
+export type { Project, ProjectRow, Report } from '@shared/project'
+
 export const menu = { editor: 'Kịch bản', reviewer: 'Thẩm định', admin: 'Nội dung' }
 export const roleIcon = { editor: 'edit', reviewer: 'shield', admin: 'file' } as const
 export const states = {
@@ -7,7 +11,7 @@ export const states = {
   changes: 'Cần chỉnh sửa',
   approved: 'Đã duyệt',
   published: 'Đã xuất bản',
-}
+} satisfies Record<Stage, string>
 export const checks = [
   'Độ tuổi phù hợp',
   'Mục tiêu giáo dục cảm xúc và xã hội rõ ràng',
@@ -30,26 +34,12 @@ export const confirmations = {
   revise: ['Mở lại để sửa', 'Kịch bản trở về bản nháp và cần được kiểm duyệt lại trước khi xuất bản.'],
 }
 export type Role = keyof typeof menu
-export type Status = keyof typeof states
-export type Page = 'home' | 'cms' | 'backlog' | 'support'
-export type Metadata = { title: string; summary: string }
+export type Status = Stage
+export type Page = 'home' | 'cms' | 'backlog' | 'support' | 'operations'
+export type Metadata = StoryInfo & { template?: string }
 export type Review = { note: string; checks: boolean[] }
 export type EditAction = 'studio' | 'preview' | 'submit' | 'save'
-export type ProjectRow = Metadata & {
-  id: string
-  status: Status
-  sceneCount: number
-  updatedAt: string
-  note: string
-  revision: number
-}
-export type Script = StudioDoc
-export type Project = ProjectRow & {
-  doc: Script
-  history: Array<{ actor: string; at: string; action: string; note: string }>
-}
-export type Report = { id: string; reason: string; resolved: boolean; createdAt: string }
-export type Office = { user: { role: Role; name: string }; projects: ProjectRow[]; reports: Report[] }
+export type Office = { user: { role: Role; identity?: string; name: string }; projects: ProjectRow[]; reports: Report[] }
 export type Confirmation = keyof typeof confirmations
 export type Transition = keyof typeof messages
 export type Modal =
@@ -65,7 +55,24 @@ export function readMetadata(form: HTMLFormElement): Metadata | null {
     field.reportValidity()
     return null
   }
-  return { title: title.value.trim(), summary: summary.value.trim() }
+  const data = new FormData(form)
+  const topic = data.get('topic')
+  let education: Education | undefined
+  if (data.has('goal')) {
+    const value = (name: string) => String(data.get(name) ?? '').trim()
+    function question(key: string) {
+      return { prompt: value(key + 'prompt'), choices: [value(key + 'a'), value(key + 'b')], correct: Number(value(key + 'correct')), why: value(key + 'why') }
+    }
+    education = { goal: value('goal'), notice: value('notice'), minutes: Number(value('minutes')),
+      minimumAge: Number(value('minimumAge')), reflect: value('reflect'), exercise: value('exercise'),
+      before: question('before'), after: [0,1,2].map(i => question('after' + i)) }
+    if (!validEducation(education)) {
+      form.querySelector('details')?.setAttribute('open', '')
+      form.reportValidity()
+      return null
+    }
+  }
+  return { title: title.value.trim(), summary: summary.value.trim(), education, topic: isTopic(topic) ? topic : defaultTopic }
 }
 export function normalize(value: string) {
   return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').trim()

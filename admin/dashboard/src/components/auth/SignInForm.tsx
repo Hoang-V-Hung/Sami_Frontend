@@ -173,7 +173,7 @@ export default function SignInForm() {
             {loading ? 'Đang đăng nhập…' : 'Đăng nhập'}
           </button>
         </form>
-        <div className="mt-7 border-t border-gray-200 pt-5 dark:border-gray-800">
+        {process.env.NODE_ENV === 'development' && <div className="mt-7 border-t border-gray-200 pt-5 dark:border-gray-800">
           <h2 className="text-sm font-medium text-gray-700 dark:text-gray-200">Điền nhanh tài khoản mẫu</h2>
           <div className="mt-3 grid gap-2 xsm:grid-cols-3">
             {demoAccounts.map((account) => (
@@ -193,7 +193,7 @@ export default function SignInForm() {
             Mật khẩu mẫu{' '}
             <strong className="font-medium text-gray-700 dark:text-gray-200">{demoPassword}</strong>
           </p>
-        </div>
+        </div>}
       </div>
     </section>
   )

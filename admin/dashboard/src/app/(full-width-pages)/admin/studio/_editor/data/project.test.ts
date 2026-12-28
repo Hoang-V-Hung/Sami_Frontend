@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bookDocument } from '@shared/blue-chair/document'
+import { bookDocument } from '@shared/story'
 import { loadProject } from './project'
 import { createSaver } from './storage'
 

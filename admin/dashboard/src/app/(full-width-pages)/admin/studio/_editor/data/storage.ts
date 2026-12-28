@@ -9,7 +9,7 @@ export interface Initial {
   useServer?: () => void
 }
 type Notify = (next: SaveStatus, message?: string | null, status?: number) => void
-import { bookDocument } from '@shared/blue-chair/document'
+import { bookDocument } from '@shared/story'
 import { valid } from '@shared/schema'
 import { projectError } from './project'
 import { staffHeaders } from '@/lib/staff'

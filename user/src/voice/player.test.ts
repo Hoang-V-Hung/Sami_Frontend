@@ -138,7 +138,7 @@ it('reveals the caption on playing and adjusts word timing to playback speed', a
   expect(await done).toBe(true)
 })
 
-it('uses the prepared WAV immediately for public lines and invalidates it when the cast changes', async () => {
+it('uses the prefetched WAV immediately for public lines and invalidates it when the cast changes', async () => {
   const options = { source: 'story' } as const
   fetchSpeech.mockImplementation(async () => wav())
   await player.prepareLine(-1, opening, options)
@@ -163,18 +163,21 @@ it('stopping during prefetch never starts the old line', async () => {
 it('prepares a line once without playing it and rechecks access on playback', async () => {
   const options = { projectId: 'demo' }
   player.setVoiceSession(() => ({ Authorization: 'Bearer private' }))
-  fetchSpeech.mockResolvedValueOnce(new Response(null, { status: 204 }))
+  fetchSpeech.mockResolvedValueOnce(wav())
   const first = player.prepareLine(-1, opening, options)
   expect(player.prepareLine(-1, opening, options)).toBe(first)
   await first
   expect(fetchSpeech).toHaveBeenCalledTimes(1)
   expect(fetchSpeech.mock.calls[0][1].headers).toMatchObject({
-    Prefer: 'return=minimal',
     Authorization: 'Bearer private',
   })
   expect(sources).toHaveLength(0)
   fetchSpeech.mockResolvedValueOnce(new Response(null, { status: 403 }))
   expect(await player.playLine(-1, opening, options)).toBe(false)
+  expect(fetchSpeech.mock.calls[1][1].headers).toMatchObject({
+    Authorization: 'Bearer private',
+    Prefer: 'validate-only',
+  })
   expect(sources).toEqual([])
 })
 
@@ -204,4 +207,42 @@ it('unblocks the caption and ignores late audio if synthesis stalls', async () =
   delayed.resolve(wav())
   expect(await result).toBe(false)
   expect(sources).toEqual([])
+})
+
+it('revalidates a new project line before using the prefetched cloud audio', async () => {
+  const options = { projectId: 'new-story', published: true }
+  const text = 'Cùng nhau chăm sóc vườn hoa nhé.'
+  fetchSpeech.mockResolvedValueOnce(new Response(new Uint8Array([1, 2, 3]), {
+    headers: { 'Content-Type': 'audio/mpeg' },
+  })).mockResolvedValueOnce(new Response(null, { status: 204 }))
+  await player.prepareLine(2, text, options)
+  expect(await player.playLine(2, text, options)).toBe(true)
+  const [[url, synthesize], [, validate]] = fetchSpeech.mock.calls
+  expect(url).toBe('/api/speech')
+  expect(JSON.parse(synthesize.body)).toEqual({ project: 'new-story', profile: 'teacher', text })
+  expect(validate.headers.Prefer).toBe('validate-only')
+  expect(validate.headers.Authorization).toBeUndefined()
+  expect(sources).toHaveLength(1)
+})
+
+it('uses the local Vietnamese device voice only when authorized and cancels it on scene change', async () => {
+  const local = { lang: 'vi-VN', localService: true }
+  const speak = vi.fn(utterance => utterance.onstart())
+  const cancel = vi.fn()
+  vi.stubGlobal('window', { speechSynthesis: {
+    getVoices: () => [{ lang: 'en', localService: true }, { lang: 'vi-VN', localService: false }, local],
+    speak, cancel,
+  } })
+  vi.stubGlobal('SpeechSynthesisUtterance', class { constructor(public text: string) {} })
+  const onReady = vi.fn()
+  fetchSpeech.mockResolvedValueOnce(Response.json({ device: true }))
+  const result = player.playLine(-1, opening, { projectId: 'new-story', onReady })
+  await vi.waitFor(() => expect(onReady).toHaveBeenCalledWith('device'))
+  expect(speak.mock.calls[0][0]).toMatchObject({ text: opening, lang: 'vi-VN', voice: local })
+  player.stopLine()
+  expect(await result).toBe(false)
+  expect(cancel).toHaveBeenCalledTimes(1)
+  fetchSpeech.mockResolvedValueOnce(new Response(null, { status: 403 }))
+  expect(await player.playLine(-1, opening, { projectId: 'new-story' })).toBe(false)
+  expect(speak).toHaveBeenCalledTimes(1)
 })

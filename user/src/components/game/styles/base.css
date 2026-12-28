@@ -185,10 +185,7 @@ img {
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
   flex-wrap: wrap;
-}
-.actions {
   margin-top: 12px;
   gap: 12px;
 }

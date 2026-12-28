@@ -1,0 +1,66 @@
+import { useRef, useState } from 'react'
+import type { ChildView } from '@shared/family'
+import { initial, restore, turn, type Script, type Progress } from '@shared/progress'
+import type { Update } from '../account/useFamily'
+import type { StoryCard } from '../library/stories'
+import type { Screen } from './Intermission'
+
+export function useJourney(script: Script, card: StoryCard, send: Update, child?: ChildView) {
+  const [screen, go] = useState<Screen>(child ? 'start' : 'consent')
+  const [p, move] = useState(() => initial(script))
+  const [saving, wait] = useState(false)
+  const [unsaved, retry] = useState(false)
+  const story = card.id
+  const record = child?.journeys.find(j => j.story === story && j.revision === card.revision)
+  const attempt = useRef('')
+  const path = useRef('')
+  const sequence = useRef(0)
+  function jump(position: Progress, route: string, id: string) {
+    path.current = route
+    attempt.current = id
+    retry(false)
+    move(position)
+    go('story')
+  }
+  async function begin(before?: boolean) {
+    if (saving) return
+    if (!child) return jump(initial(script), '', '')
+    wait(true)
+    const result = await send({ action: 'begin', story, revision: card.revision, assent: true, before })
+    wait(false)
+    const started = result?.role === 'child' && result.journeys.find(j => j.story === story)
+    if (started) jump(initial(script), '', started.attempt)
+  }
+  const resume = record?.active ? async () => {
+    if (saving) return
+    wait(true)
+    const result = await send({ action: 'resume', story, attempt: record.attempt })
+    wait(false)
+    const fresh = result?.role === 'child' && result.journeys.find(j => j.story === story)
+    if (!fresh) return
+    const position = restore(script, fresh.path)
+    if (position) jump(position, fresh.path, fresh.attempt)
+  } : undefined
+  async function sync() {
+    if (!child || !attempt.current) return
+    const ticket = ++sequence.current
+    wait(true)
+    const result = await send({ action: 'progress', story, attempt: attempt.current, path: path.current })
+    if (ticket === sequence.current) {
+      wait(false)
+      retry(!result)
+    }
+  }
+  function update(next: Progress) {
+    const symbol = turn(p, next)
+    move(next)
+    if (child && symbol) {
+      path.current += symbol
+      void sync()
+    }
+  }
+  function quiz(score: number, total: number) {
+    if (child) void send({ action: 'quiz', story, attempt: attempt.current, score, total })
+  }
+  return { p, screen, go, update, begin, resume, quiz, saving, unsaved, sync }
+}

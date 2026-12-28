@@ -1,21 +1,19 @@
 import { useState, type CSSProperties } from 'react'
-import type { Published } from '../../../lib/api/game'
-import { Button, Modal } from './Controls'
+import type { Browse } from '../library/stories'
+import { HowToPlay } from './HowToPlay'
+import { Button, Modal, Tools } from './Controls'
 import { Icon } from './Icon'
-import { Tools } from './Settings'
 import type { Preferences } from './useSettings'
-import { report } from '../../../lib/api/game'
+import { standalone } from '../../../lib/api/game'
 
 interface Props {
   prefs: Preferences
   account?: string
-  title: string
-  published: Published[]
-  play: (id?: string) => void
+  browse: (view: Browse) => void
   profile: () => void
   info: () => void
 }
-export function Home({ prefs, account, title, published, play, profile, info }: Props) {
+export function Home({ prefs, account, browse, profile, info }: Props) {
   const [help, show] = useState(false)
   const [message, notify] = useState('')
   const [full, setFull] = useState(false)
@@ -26,7 +24,6 @@ export function Home({ prefs, account, title, published, play, profile, info }: 
       setFull(!!document.fullscreenElement)
     } catch {
       notify('Trình duyệt chưa hỗ trợ toàn màn hình.')
-      show(true)
     }
   }
   return (
@@ -50,10 +47,12 @@ export function Home({ prefs, account, title, published, play, profile, info }: 
           <button className="hud-icon" data-a="game-full" aria-label="Toàn màn hình" onClick={fullscreen}>
             <Icon name={full ? 'shrink' : 'expand'} />
           </button>
-          <button className="menu-choice user-pill" data-a={account ? 'profile' : 'login'} onClick={profile}>
-            <Icon name="user" />
-            <span>{account ?? 'Đăng nhập'}</span>
-          </button>
+          {!standalone && (
+            <button className="menu-choice user-pill" data-a={account ? 'profile' : 'login'} onClick={profile}>
+              <Icon name="user" />
+              <span>{account ?? 'Đăng nhập'}</span>
+            </button>
+          )}
         </Tools>
       </header>
       <div className="game-title">
@@ -61,56 +60,34 @@ export function Home({ prefs, account, title, published, play, profile, info }: 
           <img src="/game/title.webp" width="2166" height="724" alt="Dấu Chân" />
         </h1>
         <nav aria-label="Menu trò chơi" className="main-choices">
-          <button className="menu-choice gold" data-a="book-open" onClick={() => play()}>
+          <button className="menu-choice gold" data-a="choose" onClick={() => browse('choose')}>
             <Icon name="play" size={28} />
-            <span>{title}</span>
+            <span>Chơi ngay</span>
+          </button>
+          <button className="menu-choice" data-a="library" onClick={() => browse('library')}>
+            <Icon name="book" />
+            <span>Thư viện</span>
           </button>
           <button className="menu-choice" data-a="guide" onClick={() => show(true)}>
             <Icon name="controller" />
             <span>Cách chơi</span>
           </button>
-          {published.map((item) => (
-            <button className="menu-choice" key={item.id} onClick={() => play(item.id)}>
-              <Icon name="book" />
-              <span>{item.title}</span>
-            </button>
-          ))}
         </nav>
       </div>
       <footer className="game-foot">
         <div className="edition">
           <Icon name="book" size={18} />
-          <span>Đổi vai · 3 chương</span>
+          <span>Bản thử nghiệm · 10–15 tuổi</span>
         </div>
         <Button kind="text" icon="info" onClick={info}>
-          Dành cho phụ huynh
+          <span className="parent-prefix">Thông tin cho </span>phụ huynh
         </Button>
       </footer>
-      {help && (
-        <Modal title="Cách chơi" close={() => show(false)}>
-          <p>
-            Chọn {title}, cùng phụ huynh đọc phần giới thiệu rồi bấm bắt đầu. Sau khi nghe câu chuyện, chọn
-            vai Minh hoặc An và thử một cách ứng xử.
-          </p>
-          <p>Bấm Đổi vai để nghe suy nghĩ của bạn kia. Bạn có thể tạm dừng hoặc thoát bất kỳ lúc nào.</p>
-          <details>
-            <summary>Gửi báo cáo</summary>
-            {['Nội dung chưa phù hợp', 'Lỗi khi chơi', 'Cần hỗ trợ khác'].map((reason) => (
-              <Button
-                key={reason}
-                kind="text"
-                onClick={() => {
-                  void report(reason)
-                    .then(() => notify('Đã gửi báo cáo.'))
-                    .catch(() => notify('Chưa gửi được báo cáo.'))
-                }}
-              >
-                {reason}
-              </Button>
-            ))}
-          </details>
-          <p role="status">{message}</p>
-          <Button onClick={() => show(false)}>Đã hiểu</Button>
+      {help && <HowToPlay close={() => show(false)} play={() => browse('choose')} />}
+      {message && (
+        <Modal title="Toàn màn hình" close={() => notify('')}>
+          <p>{message}</p>
+          <Button onClick={() => notify('')}>Đóng</Button>
         </Modal>
       )}
     </main>

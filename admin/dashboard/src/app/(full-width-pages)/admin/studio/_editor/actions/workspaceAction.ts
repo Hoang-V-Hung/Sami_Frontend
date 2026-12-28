@@ -8,7 +8,7 @@ import { showSaveError, saveNow, leaveStudio, launchGame } from '../data/persist
 import { pane, go, editTab } from '../core/navigation'
 import { project } from '../dialogs/dialogs'
 import { exportFile, confirmReplace } from '../data/files'
-import { bookDocument } from '@shared/blue-chair/document'
+import { bookDocument } from '@shared/story'
 import { newDocument } from '@shared/document'
 import { type Editor } from '../core/context'
 import { type Scene } from '@shared/model'

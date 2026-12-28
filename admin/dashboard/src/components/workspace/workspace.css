@@ -4,3 +4,10 @@
 @import './styles/review.css';
 @import './styles/dialogs.css';
 @import './styles/responsive.css';
+
+.operations .list-item { flex-wrap: wrap; overflow-wrap: anywhere; }
+.operations .list-item .body { flex-basis: 180px; }
+.operations .stat { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .operations .stat-grid { grid-template-columns: minmax(0,1fr); }
+}

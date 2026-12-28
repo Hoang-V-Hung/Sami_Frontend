@@ -26,6 +26,7 @@ const config: NextConfig = {
     return config
   },
   async rewrites() {
+    if (process.env.VERCEL === '1' && !process.env.API_ORIGIN) return []
     return ['staff/:path*', 'studio', 'speech'].map((route) => ({
       source: `/api/${route}`,
       destination: `${origin.origin}/api/${route}`,

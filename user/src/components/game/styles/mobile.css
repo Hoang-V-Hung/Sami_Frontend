@@ -159,11 +159,6 @@
   .scene-dialog p {
     font-size: 1.05rem;
   }
-  .scene-dialog .speaker {
-    font-size: 1rem;
-    top: -22px;
-    padding: 8px 18px;
-  }
   .scene-dialog .spoken {
     font-size: 1.19rem;
     min-height: 3em;
@@ -183,16 +178,12 @@
   }
   .scene-caption {
     font-size: 0.94rem;
+    margin: 0;
   }
-  .scene-3 .dialog-actions,
-  .scene-4 .dialog-actions {
+  .dialog-actions:has(.scene-caption) {
     display: grid;
     text-align: center;
     justify-content: stretch;
-  }
-  .scene-3 .scene-caption,
-  .scene-4 .scene-caption {
-    margin: 0;
   }
   .scene-dialog .actions.equal {
     display: grid;
@@ -204,9 +195,6 @@
   }
   .scene-dialog .actions.equal .btn svg {
     display: none;
-  }
-  .scene-2 .dialog-actions .btn {
-    padding: 9px 12px !important;
   }
   .clear-floor {
     padding-top: 24px;
@@ -244,5 +232,76 @@
   .page-login .login-caption {
     font-size: 1.12rem;
     padding: 42px 20px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .game-head .game-tools {
+    gap: 7px;
+  }
+  .game-head .game-tools .hud-icon {
+    width: 37px;
+    min-height: 37px;
+    height: 37px;
+  }
+  .title-screen .game-head {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .game-head .game-tools .user-pill {
+    min-height: 37px;
+    font-size: 0.87rem;
+    padding: 7px 10px;
+  }
+  .draft-game .scene-status h1 {
+    max-width: 48vw;
+  }
+}
+@media (max-width: 415px) {
+  .game-head .game-tools .user-pill svg {
+    display: none;
+  }
+  .game-head .game-tools {
+    gap: 6px;
+  }
+  .game-head .game-tools .hud-icon {
+    width: 34px;
+    min-height: 34px;
+    height: 34px;
+  }
+  .game-head .game-tools .user-pill {
+    min-height: 34px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .title-screen .game-head {
+    padding-inline: 8px;
+  }
+}
+.title-screen .game-head .game-tools {
+  flex-wrap: nowrap;
+}
+.title-screen .game-tools .user-pill {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .title-screen .game-tools .hud-icon[data-a='game-full'] {
+    display: none;
+  }
+  .game-foot .edition,
+  .game-foot .btn.text {
+    white-space: nowrap;
+  }
+  .title-screen .game-head .game-tools .menu-choice.user-pill {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 9px;
+  }
+}
+@media (hover: hover) {
+  .title-screen .game-head .game-tools :is(button, a):hover {
+    transform: none;
+    filter: brightness(0.95);
   }
 }

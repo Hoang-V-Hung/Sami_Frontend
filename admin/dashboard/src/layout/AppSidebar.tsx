@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 
 import Image from 'next/image'
+import { states } from '../components/workspace/model'
 import { useStaff } from '../context/StaffContext'
 import { useSidebar } from '../context/SidebarContext'
 import { ChevronDownIcon, GridIcon, HorizontaLDots, ListIcon, DocsIcon, AlertIcon } from '../icons'
@@ -10,13 +11,14 @@ type NavItem = {
   name: string
   icon: React.ReactNode
   path?: string
-  subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[]
+  subItems?: { name: string; path: string }[]
 }
 
 const AppSidebar: React.FC = () => {
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar()
   const { office, page } = useStaff()
   const { role } = office.user
+  const expanded = isExpanded || isHovered || isMobileOpen
   const navItems: NavItem[] = [
     { name: 'Tổng quan', icon: <GridIcon />, path: '/admin' },
     {
@@ -24,14 +26,13 @@ const AppSidebar: React.FC = () => {
       icon: <ListIcon />,
       subItems: [
         { name: 'Tất cả kịch bản', path: '/admin?page=cms' },
-        ...(role !== 'reviewer' ? [{ name: 'Bản nháp', path: '/admin?page=cms&status=draft' }] : []),
-        { name: 'Chờ kiểm duyệt', path: '/admin?page=cms&status=review' },
-        { name: 'Cần chỉnh sửa', path: '/admin?page=cms&status=changes' },
-        { name: 'Đã duyệt', path: '/admin?page=cms&status=approved' },
-        { name: 'Đã xuất bản', path: '/admin?page=cms&status=published' },
+        ...Object.entries(states)
+          .filter(([key]) => role !== 'reviewer' || key !== 'draft')
+          .map(([key, name]) => ({ name, path: '/admin?page=cms&status=' + key })),
       ],
     },
-    ...(role === 'admin'
+    ...(role === 'admin' ? [{ name: 'Gia đình và vận hành', icon: <GridIcon />, path: '/admin?page=operations' }] : []),
+    ...(role !== 'editor'
       ? [{ name: 'Báo cáo hỗ trợ', icon: <AlertIcon />, path: '/admin?page=support' }]
       : []),
     { name: 'Danh sách chức năng', icon: <DocsIcon />, path: '/admin?page=backlog' },
@@ -42,107 +43,6 @@ const AppSidebar: React.FC = () => {
     page === 'home'
       ? '/admin'
       : '/admin?page=' + page + (status ? '&status=' + encodeURIComponent(status) : '')
-  const renderMenuItems = () => (
-    <ul className="flex flex-col gap-4">
-      {navItems.map((nav, index) => (
-        <li key={nav.name}>
-          {nav.subItems ? (
-            <button
-              type="button"
-              aria-label={nav.name}
-              aria-expanded={openSubmenu === index}
-              onClick={() => handleSubmenuToggle(index)}
-              className={`menu-item group  ${
-                openSubmenu === index ? 'menu-item-active' : 'menu-item-inactive'
-              } cursor-pointer ${!isExpanded && !isHovered ? 'lg:justify-center' : 'lg:justify-start'}`}
-            >
-              <span
-                className={` ${openSubmenu === index ? 'menu-item-icon-active' : 'menu-item-icon-inactive'}`}
-              >
-                {nav.icon}
-              </span>
-              {(isExpanded || isHovered || isMobileOpen) && (
-                <span className={`menu-item-text`}>{nav.name}</span>
-              )}
-              {(isExpanded || isHovered || isMobileOpen) && (
-                <ChevronDownIcon
-                  className={`ml-auto w-5 h-5 transition-transform duration-200  ${
-                    openSubmenu === index ? 'rotate-180 text-brand-500' : ''
-                  }`}
-                />
-              )}
-            </button>
-          ) : (
-            nav.path && (
-              <a
-                aria-label={nav.name}
-                href={nav.path}
-                className={`menu-item group ${
-                  isActive(nav.path) ? 'menu-item-active' : 'menu-item-inactive'
-                }`}
-              >
-                <span
-                  className={`${isActive(nav.path) ? 'menu-item-icon-active' : 'menu-item-icon-inactive'}`}
-                >
-                  {nav.icon}
-                </span>
-                {(isExpanded || isHovered || isMobileOpen) && (
-                  <span className={`menu-item-text`}>{nav.name}</span>
-                )}
-              </a>
-            )
-          )}
-          {nav.subItems && (isExpanded || isHovered || isMobileOpen) && (
-            <div
-              className={`grid transition-[grid-template-rows] duration-300 ${openSubmenu === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-            >
-              <div className="min-h-0 overflow-hidden">
-                <ul className="mt-2 space-y-1 ml-9">
-                  {nav.subItems.map((subItem) => (
-                    <li key={subItem.name}>
-                      <a
-                        href={subItem.path}
-                        className={`menu-dropdown-item ${
-                          isActive(subItem.path) ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive'
-                        }`}
-                      >
-                        {subItem.name}
-                        <span className="flex items-center gap-1 ml-auto">
-                          {subItem.new && (
-                            <span
-                              className={`ml-auto ${
-                                isActive(subItem.path)
-                                  ? 'menu-dropdown-badge-active'
-                                  : 'menu-dropdown-badge-inactive'
-                              } menu-dropdown-badge `}
-                            >
-                              new
-                            </span>
-                          )}
-                          {subItem.pro && (
-                            <span
-                              className={`ml-auto ${
-                                isActive(subItem.path)
-                                  ? 'menu-dropdown-badge-active'
-                                  : 'menu-dropdown-badge-inactive'
-                              } menu-dropdown-badge `}
-                            >
-                              pro
-                            </span>
-                          )}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
-  )
-
   const [clickedSubmenu, setClickedSubmenu] = useState<{
     pathname: string
     index: number
@@ -159,15 +59,15 @@ const AppSidebar: React.FC = () => {
 
   return (
     <aside
-      className={`fixed mt-16 flex flex-col lg:mt-0 top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200 
-        ${isExpanded || isMobileOpen ? 'w-[290px]' : isHovered ? 'w-[290px]' : 'w-[90px]'}
+      className={`fixed mt-16 flex flex-col lg:mt-0 top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200
+        ${expanded ? 'w-[290px]' : 'w-[90px]'}
         ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'}
         lg:translate-x-0`}
       onMouseEnter={() => !isExpanded && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="flex justify-center py-8">
-        {!isExpanded && !isHovered && !isMobileOpen && (
+        {!expanded && (
           <a href="/admin" aria-label="Trang quản trị">
             <Image src="/favicon.svg" unoptimized alt="" width={32} height={32} />
           </a>
@@ -180,9 +80,56 @@ const AppSidebar: React.FC = () => {
               !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start'
             }`}
           >
-            {isExpanded || isHovered || isMobileOpen ? 'Danh mục' : <HorizontaLDots />}
+            {expanded ? 'Danh mục' : <HorizontaLDots />}
           </h2>
-          {renderMenuItems()}
+          <ul className="flex flex-col gap-4">
+            {navItems.map(({ name, icon, path, subItems }, index) => {
+              const active = path ? isActive(path) : openSubmenu === index
+              const style = 'menu-item group ' + (active ? 'menu-item-active' : 'menu-item-inactive')
+              const label = <>
+                <span className={active ? 'menu-item-icon-active' : 'menu-item-icon-inactive'}>{icon}</span>
+                {expanded && <span className="menu-item-text">{name}</span>}
+              </>
+              return (
+                <li key={name}>
+                  {subItems ? (
+                    <button
+                      type="button"
+                      aria-label={name}
+                      aria-expanded={active}
+                      onClick={() => handleSubmenuToggle(index)}
+                      className={style + ' cursor-pointer ' + (expanded ? 'lg:justify-start' : 'lg:justify-center')}
+                    >
+                      {label}
+                      {expanded && (
+                        <ChevronDownIcon className={'ml-auto w-5 h-5 transition-transform duration-200 ' +
+                          (active ? 'rotate-180 text-brand-500' : '')} />
+                      )}
+                    </button>
+                  ) : (
+                    <a aria-label={name} href={path} className={style}>{label}</a>
+                  )}
+                  {subItems && expanded && (
+                    <div inert={!active} className={'grid transition-[grid-template-rows] duration-300 ' +
+                      (active ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
+                      <div className="min-h-0 overflow-hidden">
+                        <ul className="mt-2 space-y-1 ml-9">
+                          {subItems.map(item => (
+                            <li key={item.path}>
+                              <a href={item.path} className={'menu-dropdown-item ' +
+                                (isActive(item.path) ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive')}>
+                                {item.name}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
         </nav>
       </div>
     </aside>

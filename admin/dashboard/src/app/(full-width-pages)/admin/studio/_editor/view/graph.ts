@@ -1,5 +1,5 @@
 import { list, find, seq } from '../core/selection'
-import { edges } from '@shared/branches'
+import { destinations } from '@shared/branches'
 import { esc, letter } from './controls'
 import { thumb } from './canvas'
 import { badge } from './sidebar'
@@ -14,7 +14,7 @@ export function graph(ctx: Editor) {
     const [n, l] = queue.shift()!
     if (!find(ctx, n) || lev.has(n)) continue
     lev.set(n, l)
-    edges(find(ctx, n)!).forEach((t) => queue.push([t, l + 1]))
+    destinations(ctx.doc, find(ctx, n)!).forEach((t) => queue.push([t, l + 1]))
   }
   const isolated = Math.max(...lev.values()) + 1
   list(ctx).forEach((s) => {
@@ -36,7 +36,7 @@ export function graph(ctx: Editor) {
       a = x + 154,
       b = y + 62
     nodes += `<button style="top:${y}px;left:${x}px" class="node ${s.id === ctx.id ? 'here' : ''}" data-do="scene:${s.id}" title="${esc(s.title)}">${thumb(ctx, s)}<strong>${seq(ctx, s.id)} · ${esc(s.title)}</strong>${badge(s)}</button>`
-    const targets = edges(s)
+    const targets = destinations(ctx.doc, s)
     targets.forEach((n, j) => {
       const sourceY = b + (j - (targets.length - 1) / 2) * 22,
         loc = pts.get(n),

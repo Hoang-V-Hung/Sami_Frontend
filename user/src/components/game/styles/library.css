@@ -1,0 +1,150 @@
+.story-browser {
+  min-height: 100dvh;
+  padding: clamp(16px, 3.5vh, 32px) clamp(18px, 4vw, 80px) 48px;
+  background-color: #265877;
+}
+.story-browser:before {
+  background-image: linear-gradient(#12335273, #0c2e4a93), url('/game/campus.webp');
+  filter: blur(5px);
+}
+.story-toolbar,
+.sami-mark,
+.story-filters,
+.story-options,
+.story-search,
+.sami-mark span {
+  display: flex;
+  align-items: center;
+}
+.story-toolbar,
+.story-options {
+  justify-content: space-between;
+  gap: 16px;
+}
+.sami-mark {
+  font-size: clamp(1.7rem, 2.3vw, 2.8rem);
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 3px 3px #06254373;
+  -webkit-text-stroke: 0.03em;
+  gap: 10px;
+  letter-spacing: -0.055em;
+}
+.sami-mark span {
+  width: 1.3em;
+  aspect-ratio: 1;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--marine);
+  background: white;
+  box-shadow: 0 2px 0 #ffffff75;
+}
+.sami-mark svg { width: 65%; height: 65%; }
+.story-home {
+  border-radius: 28px;
+  padding: 0 20px;
+  min-height: 46px;
+}
+.story-content {
+  width: min(100%, 72vw + 120px, 1380px);
+  margin: clamp(24px, 5vh, 50px) auto 0;
+}
+.library .story-content {
+  background: var(--paper);
+  border: 2px solid var(--marine);
+  border-radius: clamp(20px, 2vw, 36px);
+  padding: clamp(24px, 2.4vw, 48px);
+  box-shadow: 0 6px var(--marine), 0 14px 44px #03274533;
+}
+.library h1 {
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  margin-bottom: 8px;
+}
+.library .story-content > p,
+.story-options {
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
+}
+.story-options {
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.story-filters { gap: 9px; flex-wrap: wrap; }
+.story-filters button,
+.story-search {
+  border-radius: 30px;
+  background: white;
+  color: #34554e;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0.58em 1.08em;
+  border: 1px solid #afc4cb;
+}
+.story-filters button[aria-pressed='true'] {
+  background: var(--marine);
+  color: white;
+  border-color: var(--marine);
+}
+.story-filters button[aria-pressed='false']:hover { background: var(--soft); }
+.story-search {
+  min-width: 0;
+  width: min(100%, 305px);
+  gap: 10px;
+}
+.story-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  outline: none;
+  color: var(--marine);
+  font-weight: 400;
+}
+.story-search:focus-within { outline: 3px solid var(--focus); }
+.story-message {
+  padding: 16px;
+  border-radius: 16px;
+  color: var(--marine);
+  background: var(--paper);
+  text-align: center;
+  margin: 0 auto 18px;
+}
+.story-message button { font-weight: bold; text-decoration: underline; margin-left: 8px; }
+.choose .story-content {
+  width: min(100%, 67vw + 110px, 1280px);
+  margin-block: auto;
+  padding: clamp(12px, 2vh, 28px) 0;
+}
+.choose h1 {
+  text-align: center;
+  color: #fff7cf;
+  font-size: clamp(2.6rem, min(4.25vw, 7.2vh), 4.9rem);
+  text-shadow: 0 0.075em 0 var(--marine), 0 0.13em 0 #074758, 0 0.17em 12px #022d5060;
+  margin-bottom: clamp(27px, 5vh, 50px);
+}
+.choose .story-search { margin: 0 auto; }
+@media (max-width: 1000px) {
+  .story-content, .choose .story-content { width: 100%; }
+}
+@media (max-width: 680px) {
+  .story-browser { padding: 16px 14px 36px; }
+  .story-toolbar { gap: 6px; }
+  .story-home { min-height: 44px; padding: 0 13px; font-size: 0.95rem; gap: 6px; }
+  .story-toolbar .game-tools { flex-wrap: nowrap; }
+  .sami-mark { gap: 6px; font-size: 1.35rem; }
+  .library .story-content { padding: 22px 15px; }
+  .library h1 { font-size: clamp(1.5rem, 6.3vw, 2rem); }
+  .choose h1 { font-size: clamp(1.85rem, 8vw, 2.55rem); }
+  .choose .story-content { padding-top: 28px; }
+  .story-filters { gap: 6px; width: 100%; }
+  .story-filters button { padding: 7px 12px; font-size: 0.94rem; }
+  .story-options { margin: 16px 0 20px; }
+  .story-search { width: 100%; }
+}
+@media (max-width: 460px) {
+  .story-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+@media (max-width: 345px) {
+  .story-home svg { display: none; }
+  .sami-mark { font-size: 1.12rem; }
+}

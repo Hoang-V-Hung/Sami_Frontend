@@ -1,5 +1,49 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import type { Preferences } from './useSettings'
+import { readerAges } from '@shared/lessons'
 import { Icon, type IconName } from './Icon'
+
+export function AgeOptions({ unit = false }: { unit?: boolean }) {
+  return readerAges.map(age => <option key={age} value={age}>{age}{unit && ' tuổi'}</option>)
+}
+
+export function StoryToolbar({ home, avatar = 'plane', disabled, children }: {
+  home: () => void; avatar?: IconName; disabled?: boolean; children?: ReactNode
+}) {
+  return <header className="story-toolbar">
+    <div className="sami-mark"><span><Icon name={avatar} size={25}/></span>SAMI</div>
+    <div className="game-tools">
+      {children}
+      <button className="menu-choice story-home" data-a="home" onClick={home} disabled={disabled}>
+        <Icon name="home"/>Về trang chủ
+      </button>
+    </div>
+  </header>
+}
+
+function ToolButton({ icon, label, action, onClick, pressed }: {
+  icon: IconName; label: string; action: string; onClick: () => void; pressed?: boolean
+}) {
+  return <button type="button" className="hud-icon" data-a={action} aria-label={label}
+    aria-pressed={pressed} onClick={onClick}><Icon name={icon}/></button>
+}
+
+export function SettingsButton({ prefs }: { prefs: Preferences }) {
+  return <ToolButton icon="settings" action="game-prefs" label="Cài đặt trải nghiệm" onClick={() => prefs.show(true)}/>
+}
+
+export function Tools({ prefs, children, help }: { prefs: Preferences; children?: ReactNode; help?: () => void }) {
+  const voice = prefs.values.voice
+  return (
+    <div className="game-tools">
+      <ToolButton icon={voice ? 'sound' : 'muted'} action="game-voice" pressed={voice}
+        label={voice ? 'Tắt giọng kể' : 'Bật giọng kể'} onClick={() => prefs.toggle('voice')}/>
+      <SettingsButton prefs={prefs}/>
+      {help && <ToolButton icon="help" action="help-story" label="Cần trợ giúp" onClick={help}/>}
+      {children}
+    </div>
+  )
+}
 
 export function Button({
   children,
@@ -42,7 +86,9 @@ export function Avatar({ who }: { who: number }) {
   )
 }
 
-export function Modal({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+export function Dialog({ labelledBy, children, close, className }: {
+  labelledBy: string; children: ReactNode; close: () => void; className?: string
+}) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const el = ref.current!
@@ -50,7 +96,15 @@ export function Modal({ title, children, close }: { title: string; children: Rea
     return () => el.close()
   }, [])
   return (
-    <dialog id="modal" ref={ref} aria-labelledby="modal-title" onCancel={close}>
+    <dialog ref={ref} className={className} aria-labelledby={labelledBy} onCancel={close}>
+      {children}
+    </dialog>
+  )
+}
+
+export function Modal({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+  return (
+    <Dialog labelledBy="modal-title" close={close}>
       <header>
         <h2 id="modal-title">{title}</h2>
         <button aria-label="Đóng" className="icon-btn" onClick={close}>
@@ -58,6 +112,6 @@ export function Modal({ title, children, close }: { title: string; children: Rea
         </button>
       </header>
       <div className="modal-body">{children}</div>
-    </dialog>
+    </Dialog>
   )
 }

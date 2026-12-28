@@ -1,7 +1,7 @@
 @import './styles/base.css';
 @import './styles/forms.css';
-@import './styles/dialogs.css';
 @import './styles/theme.css';
+@import './styles/dialogs.css';
 @import './styles/home.css';
 @import './styles/consent.css';
 @import './styles/stage.css';
@@ -9,5 +9,7 @@
 @import './styles/mobile.css';
 @import './styles/compact.css';
 @import './styles/dialogue.css';
-@import './styles/settings.css';
 @import './styles/roles.css';
+@import './styles/library.css';
+@import './styles/tiles.css';
+@import './styles/family.css';

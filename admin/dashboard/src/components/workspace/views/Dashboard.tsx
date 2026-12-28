@@ -1,5 +1,5 @@
 import { Heading } from '../Controls'
-import { Icon, type IconName } from '../Icon'
+import { Icon, type IconName } from '@game/ui/Icon'
 import { roleIcon, type Status } from '../model'
 import { Row, CreateButton, type ViewProps } from './ProjectRow'
 

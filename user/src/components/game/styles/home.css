@@ -118,7 +118,8 @@
   height: auto;
 }
 .main-choices {
-  width: min(79%, 410px);
+  width: min(79%, 510px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-width: min(345px, 100%);
   display: grid;
   gap: 16px;
@@ -130,6 +131,9 @@
   padding: 12px 15px;
   position: relative;
   font-size: 1.1rem;
+}
+.main-choices .gold {
+  grid-column: 1 / -1;
 }
 .menu-choice.gold {
   background: linear-gradient(#ffe981 0%, #ffd54d 38%, #ffbf27 100%);
@@ -246,4 +250,13 @@ body.page-login:before {
     url('/game/campus.webp') center/cover;
   filter: blur(4px);
   z-index: -1;
+}
+
+@media (max-width: 540px) {
+  .main-choices .menu-choice:not(.gold) { padding-inline: 6px; gap: 5px; }
+  .game-foot .parent-prefix { display: none; }
+  .game-foot .btn.text > span::first-letter { text-transform: uppercase; }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .main-choices .menu-choice:not(.gold) { padding-inline: 5px; gap: 4px; }
 }

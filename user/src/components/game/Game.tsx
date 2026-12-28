@@ -1,167 +1,88 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { valid } from '@shared/schema'
-import type { Book } from '@shared/model'
-import {
-  getStory,
-  listPublished,
-  getPublished,
-  syncFamily,
-  type Family,
-  type Published,
-} from '../../lib/api/game'
+import { useState, useEffect, useMemo } from 'react'
+import dynamic from 'next/dynamic'
+import type { Script } from '@shared/progress'
+import { usePublished } from './library/usePublished'
+import { openStory, storyGuide, storyCards, type Browse, type ShelfSelection, type StoryCard } from './library/stories'
 import { Home } from './ui/Home'
 import { Button, Modal } from './ui/Controls'
-import { SettingsDialog } from './ui/Settings'
 import { useSettings } from './ui/useSettings'
-import { Login, type Household } from './account/Login'
-import { FamilyPanel } from './account/Family'
-import { Player } from './Player'
-import { warm } from './story/useSpeech'
-import type { Script } from './story/progress'
+import { useFamily } from './account/useFamily'
+
+const loading = () => <div className="waiting" role="status">Đang mở…</div>
+const StoryBrowser = dynamic(() => import('./library/StoryBrowser').then(m => m.StoryBrowser), { loading })
+const SettingsDialog = dynamic(() => import('./ui/Settings').then(m => m.SettingsDialog))
+const Login = dynamic(() => import('./account/Login').then(m => m.Login), { loading })
+const FamilyPanel = dynamic(() => import('./account/Family').then(m => m.FamilyPanel), { loading })
+const Player = dynamic(() => import('./Player').then(m => m.Player), { loading })
 
 export default function Game() {
-  const [book, setBook] = useState<Book>()
-  const [published, setPublished] = useState<Published[]>([])
-  const [script, play] = useState<Script>()
-  const [account, enter] = useState<Household>()
+  const [view, browse] = useState<Browse>()
+  const [selection, select] = useState<ShelfSelection>({ topic: 'all', query: '' })
+  const [opening, setOpening] = useState<string>()
+  const [game, play] = useState<{ source: Script; card: StoryCard; owner?: string }>()
   const [panel, show] = useState<'info' | 'login' | 'account'>()
-  const [error, warn] = useState('')
+  const { account, send, enter, ready, warn, error, signOut, recovery, hideCode } = useFamily()
+  const playing = game && game.owner === account?.id
+  const shelf = usePublished(!playing && (!!view || panel === 'info' || panel === 'account'))
   const prefs = useSettings()
   const close = () => show(undefined)
-  useEffect(() => {
-    let active = true
-    getStory()
-      .catch(async () => (await import('@shared/story')).story)
-      .then((data) => {
-        if (active) setBook(data)
-      })
-      .catch(() => warn('Chưa tải được câu chuyện.'))
-    return () => {
-      active = false
-    }
-  }, [])
-  useEffect(() => {
-    if (!book || script || !prefs.values.voice || prefs.open) return
-    warm({ book }, book.chaptersByRole.minh[0].lines[0])
-  }, [book, script, prefs.open, prefs.values.voice])
-  useEffect(() => {
-    if (script) return
-    let active = true
-    function refresh() {
-      void listPublished()
-        .then((data) => {
-          if (active) setPublished(data)
-        })
-        .catch(() => {})
-    }
-    refresh()
-    window.addEventListener('focus', refresh)
-    return () => {
-      active = false
-      window.removeEventListener('focus', refresh)
-    }
-  }, [script])
+  const home = () => {
+    close()
+    browse(undefined)
+    select({ topic: 'all', query: '' })
+    window.scrollTo(0, 0)
+  }
   useEffect(() => {
     document.body.classList.toggle('page-login', panel === 'login')
     return () => document.body.classList.remove('page-login')
   }, [panel])
-  function save(patch: Partial<Family>) {
-    if (!account) return
-    const family = { ...account.family, ...patch }
-    enter({ ...account, family })
-    void syncFamily(family, () => warn('Chưa lưu được thay đổi trên máy chủ.'))
-  }
-  async function start(projectId?: string) {
-    if (!book) return
-    if (account?.user.role === 'child' && !account.family.consent) {
-      warn('Phụ huynh cần đăng nhập và đồng ý để con tham gia trong Hồ sơ.')
-      return
-    }
-    close()
-    if (!projectId) return play({ book })
+
+  async function start(card: StoryCard) {
+    if (opening) return
+    setOpening(card.id)
     try {
-      const doc = await getPublished(projectId)
-      if (!valid(doc)) throw Error()
-      play({ doc, projectId, published: true })
+      const [source] = await Promise.all([openStory(card), import('./Player')])
+      play({ source, card, owner: account?.id })
     } catch {
       warn('Kịch bản chưa sẵn sàng hoặc đã ngừng phát hành.')
-    }
+    } finally { setOpening(undefined) }
   }
-  return (
-    <>
-      <a className="skip" href="#main">
-        Đến nội dung chính
-      </a>
-      <div id="root">
-        {!book ? (
-          <div className="waiting" role="status">
-            {error ? <a href="/">Thử lại</a> : 'Đang mở Dấu Chân…'}
-          </div>
-        ) : script ? (
-          <Player
-            source={script}
-            prefs={prefs}
-            quit={() => play(undefined)}
-            consent={account?.user.role === 'child' && account.family.consent}
-            complete={() => {
-              if (script.book && account?.user.role === 'child') save({ done: true })
-            }}
-          />
-        ) : panel === 'login' ? (
-          <Login
-            back={close}
-            play={() => start()}
-            enter={(a) => {
-              enter(a)
-              show(a.user.role === 'parent' ? 'account' : undefined)
-            }}
-          />
-        ) : (
-          <>
-            <Home
-              prefs={prefs}
-              title={book.bookTitle}
-              account={account?.user.name}
-              published={published}
-              play={start}
-              profile={() => show(account ? 'account' : 'login')}
-              info={() => show('info')}
-            />
-            {prefs.open && <SettingsDialog prefs={prefs} />}
-            {panel === 'account' && account && (
-              <Modal title="Hồ sơ và riêng tư" close={close}>
-                <FamilyPanel
-                  account={account}
-                  save={save}
-                  guide={book.bookGuide}
-                  logout={() => {
-                    enter(undefined)
-                    close()
-                  }}
-                />
-              </Modal>
-            )}
-            {panel === 'info' && (
-              <Modal title={book.bookTitle} close={close}>
-                <p>{book.bookSummary}</p>
-                <p>
-                  Trẻ có thể trải nghiệm cả hai góc nhìn và dừng bất cứ lúc nào. Sau truyện có ba gợi ý trò
-                  chuyện cho gia đình.
-                </p>
-                <Button onClick={close}>Đã hiểu</Button>
-              </Modal>
-            )}
-          </>
-        )}
-        {error && (
-          <Modal title="Thông báo" close={() => warn('')}>
-            <p>{error}</p>
-            <Button onClick={() => warn('')}>Đóng</Button>
-          </Modal>
-        )}
-      </div>
-    </>
-  )
+  const age = account?.role === 'child' ? account.age : 15
+  const cards = useMemo(() => storyCards(shelf.stories).filter(c => c.minimumAge <= age), [shelf.stories, age])
+  return <>
+    <a className="skip" href="#main">Đến nội dung chính</a>
+    <div id="root">
+      {!ready ? (
+        <div className="waiting" role="status">{error ? <a href="/">Thử lại</a> : 'Đang mở Dấu Chân…'}</div>
+      ) : playing ? (
+        <Player {...game} prefs={prefs} quit={() => play(undefined)}
+          child={account?.role === 'child' ? account : undefined} send={send} />
+      ) : panel === 'login' ? (
+        <Login back={home} play={() => { close(); browse('choose') }}
+          enter={access => { play(undefined); enter(access); show('account') }}/>
+      ) : panel === 'info' || (panel === 'account' && account) ? (
+        <FamilyPanel account={panel === 'account' ? account : undefined} cards={cards} send={send} close={home}
+          logout={() => { void signOut(); home() }} login={() => show(account ? 'account' : 'login')} start={start}
+          prompts={storyGuide}/>
+      ) : <>
+        {view ? <StoryBrowser items={cards} shelf={shelf} account={account} view={view} prefs={prefs}
+          selection={selection} select={select} home={home} start={start} pending={opening}
+          save={story => void send({ action: 'save', story })} /> :
+          <Home prefs={prefs} account={account?.role === 'child' ? 'Hành trình' : account ? 'Gia đình' : undefined}
+            browse={browse} profile={() => show(account ? 'account' : 'login')}
+            info={() => show(account?.role === 'parent' ? 'account' : 'info')}/>}
+        {prefs.open && <SettingsDialog prefs={prefs} />}
+      </>}
+      {recovery && <Modal title="Lưu mã khôi phục" close={hideCode}>
+        <p>Ghi mã này ở nơi riêng tư. Bạn sẽ cần mã để đặt lại mật khẩu phụ huynh. Mã chỉ hiển thị một lần.</p>
+        <code className="family-note">{recovery}</code>
+        <Button onClick={hideCode}>Tôi đã lưu mã</Button>
+      </Modal>}
+      {error && <Modal title="Thông báo" close={() => warn('')}>
+        <p>{error}</p><Button onClick={() => warn('')}>Đóng</Button>
+      </Modal>}
+    </div>
+  </>
 }

@@ -25,7 +25,8 @@ export async function loadWorkspace(): Promise<Workspace> {
       ? 'cms'
       : requested === 'backlog'
         ? 'backlog'
-        : requested === 'support' && office.user.role === 'admin'
+        : requested === 'operations' && office.user.role === 'admin' ? 'operations'
+        : requested === 'support' && office.user.role !== 'editor'
           ? 'support'
           : 'home'
   return { office, project, page, selected: params.get('status') || '' }

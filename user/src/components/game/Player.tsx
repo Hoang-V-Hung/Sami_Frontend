@@ -1,13 +1,18 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { advance, chapter, current, initial, switchRole, type Script } from './story/progress'
+import { advance, chapter, current, switchRole, type Script } from '@shared/progress'
 import { useSpeech } from './story/useSpeech'
 import { Roles } from './story/Choices'
 import { Stage } from './story/Stage'
-import { Intermission, type Screen } from './story/Intermission'
-import { Avatar, Button, Modal } from './ui/Controls'
-import { SettingsDialog, Tools } from './ui/Settings'
+import { Help } from './account/Support'
+import type { StoryCard } from './library/stories'
+import type { ChildView } from '@shared/family'
+import type { Update } from './account/useFamily'
+import { useJourney } from './story/useJourney'
+import { Intermission } from './story/Intermission'
+import { Avatar, Button, Modal, Tools } from './ui/Controls'
+import { SettingsDialog } from './ui/Settings'
 import type { Preferences } from './ui/useSettings'
 import { Icon } from './ui/Icon'
 
@@ -15,8 +20,9 @@ interface Props {
   source: Script
   prefs: Preferences
   quit: () => void
-  consent?: boolean
-  complete?: () => void
+  card: StoryCard
+  child?: ChildView
+  send: Update
 }
 const dialogs = {
   switch: 'Bạn muốn nhìn từ phía ai?',
@@ -26,18 +32,16 @@ const dialogs = {
   broken: 'Cảnh chưa được nối',
 }
 
-export function Player({ source, prefs, quit, consent, complete }: Props) {
+export function Player({ source, prefs, quit, card, child, send }: Props) {
   const [script, setScript] = useState(source)
-  const [screen, go] = useState<Screen>(consent ? 'start' : 'consent')
-  const [p, update] = useState(() => initial(script))
+  const { screen, go, p, update, begin, resume, quiz, saving, unsaved, sync } = useJourney(script, card, send, child)
   const [modal, open] = useState<keyof typeof dialogs>()
   const { book, doc } = script
   const speech = useSpeech(script, p, screen === 'story', prefs.values.voice, !!modal || prefs.open)
-  const ch = chapter(p)
+  const ch = book ? chapter(p, book) : 0
   function next() {
     const to = advance(script, p)
     if (!to) return open('broken')
-    if (to.stage === 'end') complete?.()
     update(to)
   }
   const close = () => open(undefined)
@@ -54,7 +58,7 @@ export function Player({ source, prefs, quit, consent, complete }: Props) {
       } else if (e.key === 'ArrowRight' && advance(script, p)) {
         e.preventDefault()
         next()
-      } else if (e.key === 'ArrowLeft' && p.index > 0) update({ ...p, index: p.index - 1, selected: -1 })
+      } else if (e.key === 'ArrowLeft' && p.stage === 'scene' && p.index > 0) update({ ...p, index: p.index - 1, selected: -1 })
     }
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
@@ -65,7 +69,7 @@ export function Player({ source, prefs, quit, consent, complete }: Props) {
         <div className="scene-status">
           <h1 id="page-title" tabIndex={-1}>
             {book ? (p.stage === 'end' ? book.bookTitle : book.chapters[ch]) : current(script, p).title}
-            <span>{book ? ch + 1 + '/3' : script.published ? 'Đã phát hành' : 'Xem trước'}</span>
+            <span>{book ? (ch + 1) + '/' + book.chapters.length : script.published ? 'Đã phát hành' : 'Bản mẫu'}</span>
           </h1>
           {book && (
             <div className="chapter-track">
@@ -75,15 +79,7 @@ export function Player({ source, prefs, quit, consent, complete }: Props) {
             </div>
           )}
         </div>
-        <Tools prefs={prefs}>
-          <button
-            className="hud-icon"
-            data-a="help-story"
-            aria-label="Cần trợ giúp"
-            onClick={() => open('help')}
-          >
-            <Icon name="help" />
-          </button>
+        <Tools prefs={prefs} help={() => open('help')}>
           <Button icon="pause" action="pause" kind="outline" onClick={() => open('pause')}>
             Tạm dừng
           </Button>
@@ -91,6 +87,8 @@ export function Player({ source, prefs, quit, consent, complete }: Props) {
             Thoát
           </Button>
         </Tools>
+        {child && (saving || unsaved) && <div className="save-status" role="status">{saving ? 'Đang lưu…' :
+          <button onClick={() => void sync()}>Chưa lưu · Thử lại</button>}</div>}
       </header>
       {book && p.role && p.stage !== 'end' && (
         <div className="role-band">
@@ -111,14 +109,15 @@ export function Player({ source, prefs, quit, consent, complete }: Props) {
         <Stage
           {...{ script, p, update, next, speech, header, quit }}
           settings={prefs.values}
-          handover={() => go('handover')}
-          replay={() => {
-            update(initial(script))
-            go('start')
-          }}
+          handover={() => go('guide')}
+          practice={() => go('practice')}
+          invite={child ? () => void send({ action: 'invite', story: card.id }) : undefined}
+          invited={child?.invited === card.id}
+          replay={() => go('start')}
         />
       ) : (
-        <Intermission {...{ screen, script, prefs, go, quit }} />
+        <Intermission {...{ screen, script, card, prefs, go, quit, begin, resume, quiz, saving }}
+          child={!!child} help={() => open('help')} />
       )}
       {modal && (
         <Modal title={dialogs[modal]} close={close}>
@@ -135,13 +134,10 @@ export function Player({ source, prefs, quit, consent, complete }: Props) {
               />
             </>
           )}
-          {modal === 'help' && (
-            <p>
-              Bạn có thể dừng lại bất kỳ lúc nào. Nếu cần, hãy tìm một người lớn mà bạn tin tưởng để trò
-              chuyện.
-            </p>
-          )}
-          {modal === 'exit' && <p>Các lựa chọn sẽ không được lưu khi rời lượt chơi.</p>}
+          {modal === 'help' && <Help story={card.id}/>}
+          {modal === 'exit' && <p>{child ? unsaved || saving ? 'Lượt này chưa lưu xong. Nếu rời đi, bạn có thể mất phần mới nhất.' :
+            'Bạn có thể trở lại từ vị trí đã lưu trong Hành trình.' : 'Lượt chơi thử sẽ không được lưu.'}</p>}
+          {modal === 'pause' && <Button kind="outline" onClick={() => open('help')}>Trợ giúp và báo cáo</Button>}
           {modal === 'broken' && <p>Chọn cảnh đích trong mục Liên kết của Studio để chơi tiếp.</p>}
           <div className="actions">
             <Button action="dismiss" onClick={close}>
@@ -158,15 +154,13 @@ export function Player({ source, prefs, quit, consent, complete }: Props) {
       {prefs.open && (
         <SettingsDialog
           prefs={prefs}
-          casting={doc?.casting}
+          casting={doc?.casting ?? book?.casting}
           onApply={(casting) => {
             if (script.doc) setScript({ ...script, doc: { ...script.doc, casting } })
+            else if (script.published !== undefined) setScript({ ...script, book: { ...script.book, casting } })
           }}
         />
       )}
-      <div id="toast" role="status" className={speech.message ? 'visible' : ''}>
-        {speech.message}
-      </div>
     </>
   )
 }

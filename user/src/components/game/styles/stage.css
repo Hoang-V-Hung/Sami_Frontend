@@ -107,6 +107,8 @@
 }
 .scene-dialog {
   background: var(--paper);
+  min-width: 0;
+  overflow-wrap: anywhere;
   width: min(96%, 1030px);
   border: 2.5px solid var(--marine);
   border-radius: 26px;
@@ -130,40 +132,42 @@
 }
 .scene-dialog .speaker {
   position: absolute;
-  top: -24px;
+  top: 0;
   left: 5%;
-  font-size: 1.14rem;
+  font-size: 1.02rem;
   background: #ffcf45;
   padding: 9px 25px;
   font-weight: 800;
   min-width: 120px;
+  max-width: 90%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   text-align: center;
   border: 2px solid var(--marine);
   box-shadow: 0 2px 0 var(--marine);
   border-radius: 16px;
-  transform: rotate(-2deg);
+  transform: translateY(-50%) rotate(-2deg);
 }
 .scene-dialog .spoken {
-  font-size: clamp(1.24rem, 1.6vw, 1.48rem);
-  font-weight: 650;
-  color: var(--marine);
   margin-top: 12px;
-  line-height: 1.48;
-  animation: rise 0.24s ease-out;
+  max-width: 100%;
 }
 .dialog-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-.dialog-actions {
+  gap: 11px;
   justify-content: flex-end;
   flex-wrap: wrap;
 }
-.scene-caption {
+.line-tally {
+  font-weight: 700;
   margin-right: auto;
+  font-size: 0.98rem;
+  color: #275370;
 }
 .scene-caption {
+  margin-right: auto;
   color: #48626d;
   font-size: 1rem;
 }
@@ -182,6 +186,7 @@ body .scene-dialog .btn.primary:not(:disabled):hover {
   background: #ffe07b;
 }
 .scene-dialog .answer {
+  min-width: 0;
   min-height: 53px;
   padding: 9px 14px;
   line-height: 1.38;
@@ -255,34 +260,16 @@ body .scene-dialog .btn.primary:not(:disabled):hover {
 .large .scene-dialog .scene-caption {
   font-size: 1.1rem;
 }
-body.page-login {
-  isolation: isolate;
-  min-height: 100dvh;
+.draft-game .player-cutout.draft-actor {
+  left: clamp(10%, var(--at), 90%);
+  transform: translateX(-50%) scale(var(--scale));
+  transform-origin: center bottom;
 }
-.page-login #root {
-  display: grid;
-  min-height: 100dvh;
-  place-items: center;
-  padding: 28px 15px;
+.draft-game .scene-status h1 {
+  max-width: min(42vw, 640px);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.page-login .login-view {
-  width: min(100%, 1010px);
-  margin: 0;
-  box-shadow: 0 18px 65px #0419323b;
-}
-.page-login .login-form {
-  gap: 17px;
-  padding: 32px clamp(22px, 3vw, 42px);
-}
-.page-login .login-visual .hero-img {
-  object-position: 48% 50%;
-}
-.page-login .login-form > .btn.text {
-  justify-self: start;
-  align-self: flex-start;
-  margin: -6px 0 -5px -8px;
-}
-.page-login .login-caption {
-  font-size: 1.4rem;
-  font-weight: 700;
-}
+.draft-game .scene-status h1 span { margin-left: 0.5rem; }

@@ -12,11 +12,17 @@ if (
   throw new Error('API_ORIGIN phải là địa chỉ máy chủ, không kèm đường dẫn hoặc thông tin đăng nhập.')
 }
 
+const standalone = process.env.VERCEL === '1' && !process.env.API_ORIGIN
 const config: NextConfig = {
+  env: {
+    NEXT_PUBLIC_STANDALONE: standalone ? '1' : '0',
+  },
   devIndicators: false,
   poweredByHeader: false,
   async rewrites() {
-    return ['story', 'family', 'login', 'published', 'published/:id', 'reports', 'speech'].map((route) => ({
+    // A standalone Vercel build may run the public story without an API.
+    if (standalone) return []
+    return ['story', 'family', 'family/:action', 'login', 'published', 'published/:id', 'reports', 'speech'].map((route) => ({
       source: `/api/${route}`,
       destination: `${origin.origin}/api/${route}`,
     }))

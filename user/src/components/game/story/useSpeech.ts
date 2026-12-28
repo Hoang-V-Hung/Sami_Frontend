@@ -1,14 +1,14 @@
 import { useCallback, useLayoutEffect, useEffect, useRef, useState } from 'react'
 import { playLine, prepareLine, stopLine, type PlaybackOptions } from '@/voice/player'
-import { advance, cue, type Line, type Script, type Progress } from './progress'
+import { advance, cue, type Line, type Script, type Progress } from '@shared/progress'
 
 function options(script: Script, who: number): PlaybackOptions {
-  if (script.doc)
-    return { casting: script.doc.casting, projectId: script.projectId, published: script.published }
+  if (script.published !== undefined)
+    return { casting: script.doc?.casting ?? script.book?.casting, projectId: script.projectId, published: script.published }
   return { source: who === -1 ? 'story' : 'dialogue' }
 }
 
-export function warm(script: Script, line?: Line) {
+function warm(script: Script, line?: Line) {
   if (line?.text) void prepareLine(line.who, line.text, options(script, line.who))
 }
 
@@ -39,11 +39,8 @@ export function useSpeech(script: Script, p: Progress, playing: boolean, voice: 
   }, [key, who, text, script, active, voice, replay])
   useEffect(() => {
     if (!voice || blocked) return
-    if (!playing) {
-      warm(script, cue(script, p))
-      return
-    }
-    const next = advance(script, p)
+    // Load the opening only once the player has actually selected this story.
+    const next = playing ? advance(script, p) : p
     if (next) warm(script, cue(script, next))
   }, [script, p, playing, voice, blocked])
   return {

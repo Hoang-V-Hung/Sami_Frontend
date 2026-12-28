@@ -1,6 +1,8 @@
-import { useEffect, type ReactNode } from 'react'
-import { Icon, type IconName } from './Icon'
-import { states, type Status, type Metadata } from './model'
+import { LessonFields } from './views/LessonFields'
+import { defaultTopic, isTopic, topics } from '@shared/topics'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Icon, type IconName } from '@game/ui/Icon'
+import { states, type Status, type Project } from './model'
 
 type ButtonProps = {
   children: ReactNode
@@ -57,7 +59,8 @@ export function Badge({ status }: { status: Status }) {
   return <span className={'chip state-' + status}>{states[status]}</span>
 }
 
-export function Fields({ value, disabled }: { value?: Metadata; disabled: boolean }) {
+export function Fields({ value, disabled }: { value?: Project; disabled: boolean }) {
+  const [topic, choose] = useState(value?.topic ?? defaultTopic)
   return (
     <>
       <div className="form-row">
@@ -74,6 +77,14 @@ export function Fields({ value, disabled }: { value?: Metadata; disabled: boolea
         />
       </div>
       <div className="form-row">
+        <label htmlFor="draftTopic">Chủ đề trong thư viện</label>
+        <select id="draftTopic" name="topic" value={topic} onChange={e => { if (isTopic(e.target.value)) choose(e.target.value) }} disabled={disabled}>
+          {Object.entries(topics).map(([key, label]) => (
+            <option value={key} key={key}>{label}</option>
+          ))}
+        </select>
+      </div>
+      <div className="form-row">
         <label htmlFor="draftBody">Mô tả bối cảnh</label>
         <textarea
           id="draftBody"
@@ -86,6 +97,7 @@ export function Fields({ value, disabled }: { value?: Metadata; disabled: boolea
           onChange={(event) => event.target.setCustomValidity('')}
         />
       </div>
+      {value && <LessonFields value={value} topic={topic} locked={disabled}/>}
     </>
   )
 }

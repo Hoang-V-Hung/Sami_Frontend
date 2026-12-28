@@ -28,6 +28,9 @@ export function header(ctx: Editor) {
  <button class="project" data-do="project" title="Quản lý kịch bản"><strong>${esc(ctx.doc.title)}</strong>${ic('down', 16)}</button>
  <button class="save" data-do="save" aria-live="polite"></button>
  <div class="grow"></div><div class="pair">${btn('undo', 'undo', '', '', 'Hoàn tác (Ctrl Z)', ctx.undo.length ? '' : 'disabled')}${btn('redo', 'redo', '', '', 'Làm lại (Ctrl Shift Z)', ctx.redo.length ? '' : 'disabled')}</div>
- ${btn('check', 'checkList', '<span>Kiểm tra</span>', 'border test', 'Kiểm tra kịch bản')}${btn('play', 'play', '<span>Xem thử</span>', 'purple', 'Xem thử từ đầu')}${btn('launch', 'go', '<span>Vào game</span>', 'border launch', 'Lưu và mở trong trò chơi')}`
+ ${btn('check', 'checkList', '<span>Kiểm tra</span>', 'border test', 'Kiểm tra kịch bản')}${ctx.doc.chapters
+   ? btn('launch', 'play', '<span>Thử hai vai</span>', 'purple', 'Lưu và chơi thử các chương với cả hai vai')
+   : btn('play', 'play', '<span>Xem thử</span>', 'purple', 'Xem thử từ đầu') +
+     btn('launch', 'go', '<span>Vào game</span>', 'border launch', 'Lưu và mở trong trò chơi')}`
   updateSaveIndicator(ctx)
 }
