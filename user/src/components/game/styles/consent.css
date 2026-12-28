@@ -1,0 +1,121 @@
+.world-screen .game-stamp {
+  color: white;
+  text-shadow: 0 2px 3px #234;
+}
+.world-screen .game-stamp i {
+  background: white;
+  color: var(--marine);
+}
+.world-content {
+  width: min(100%, 1160px);
+  margin: auto;
+  padding: 36px 28px 55px;
+}
+.family-paper,
+.invite-card {
+  border: 2px solid var(--marine);
+  border-radius: 28px;
+  box-shadow:
+    0 6px 0 #0c2e46,
+    0 24px 68px #001b3540;
+  background: var(--paper);
+  animation: rise 0.32s;
+}
+.family-paper {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  overflow: hidden;
+  max-width: 985px;
+  margin: auto;
+}
+.paper-art {
+  background:
+    linear-gradient(0deg, #092841fa, #06243caa 22%, transparent 66%),
+    url('/game/school.webp') center 43% / cover;
+  display: flex;
+  align-items: flex-end;
+  color: white;
+  min-height: 240px;
+}
+.chapter-box {
+  padding: 35px 28px;
+  display: grid;
+  gap: 12px;
+}
+.chapter-box p,
+.chapter-box span {
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+.chapter-box h2 {
+  font-size: 2rem;
+  line-height: 1.14;
+}
+.paper-copy {
+  display: grid;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 46px);
+  align-content: center;
+}
+.paper-copy h1,
+.invite-card h1 {
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  line-height: 1.17;
+}
+.paper-copy .check-row {
+  font-weight: 700;
+  color: #123f46;
+  background: #e9f5ed;
+  border-color: #aacfc5;
+  align-items: center;
+}
+.paper-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  line-height: 1.45;
+  font-size: 1.05rem;
+}
+.paper-row svg {
+  color: #126568;
+}
+.paper-copy .actions {
+  margin: 0;
+}
+.kicker {
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: #126569;
+}
+.invite-card {
+  width: min(650px, 100%);
+  padding: clamp(24px, 4vw, 50px);
+  text-align: center;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  margin: auto;
+}
+.invite-card p {
+  font-size: 1.16rem;
+  max-width: 45ch;
+}
+.invite-card .actions {
+  width: 100%;
+}
+.invite-card .btn.outline,
+.scene-dialog .btn.outline {
+  min-height: 54px !important;
+  border: 2px solid var(--marine);
+  box-shadow: 0 3px var(--marine);
+  background: #fffefb !important;
+}
+.invite-card .btn.outline:hover:not(:disabled),
+.scene-dialog .btn.outline:hover:not(:disabled) {
+  background: var(--sky) !important;
+}

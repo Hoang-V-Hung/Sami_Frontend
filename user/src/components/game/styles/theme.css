@@ -1,0 +1,110 @@
+@font-face {
+  font-family: NunitoS;
+  src: url(/game/nunito-regular.ttf) format('truetype');
+  font-weight: 400 549;
+  font-display: swap;
+}
+@font-face {
+  font-family: NunitoS;
+  src: url(/game/nunito-bold.ttf) format('truetype');
+  font-weight: 550 950;
+  font-display: swap;
+}
+:root {
+  --marine: #092e49;
+  --ocean: #115576;
+  --sky: #d9f3fe;
+  --paper: #fffdf3;
+  --honey: #ffcf48;
+  --leaf: #0c716a;
+  --night: #092840;
+}
+body {
+  font-family: NunitoS, system-ui, sans-serif;
+  --ink: #122e48;
+  --muted: #405972;
+  --brand: #0b6272;
+  --brand2: #0c4659;
+  --soft: #d9f1f2;
+  --line: #c9d9db;
+  --bg: #eff6f5;
+  --shadow: 0 5px 18px #1730480d;
+  --focus: #b34209;
+}
+body h1,
+body h2 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+body :is(h1, h2, .btn, .answer, .menu-choice, .nav-item, .step-num, .game-stamp, .kicker, .speaker) {
+  -webkit-text-stroke: 0.015em;
+}
+body .btn {
+  font-size: 1rem;
+  min-height: 46px;
+  line-height: 1.25;
+}
+body .btn.primary {
+  background: #0e596c;
+  color: white;
+  border: 1.5px solid #0d4056;
+  box-shadow: 0 3px 0 #0a354a;
+}
+body .btn.primary:hover:not(:disabled) {
+  background: #116a79;
+}
+body .btn.outline {
+  border-color: #91aeae;
+  color: var(--marine);
+}
+body .btn:disabled {
+  opacity: 1;
+  background: #e3e8e9;
+  color: #546576;
+  box-shadow: none;
+  border-color: #c6d2d6;
+}
+body button:focus-visible,
+body summary:focus-visible {
+  outline: 3px solid #ffeb82;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #0b3859;
+}
+body #main:focus,
+body #page-title:focus {
+  outline: none;
+}
+body dialog {
+  border: 2px solid var(--marine);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow:
+    0 6px 0 #0c2e44,
+    0 14px 50px #081c3355;
+  width: min(94vw, 530px);
+}
+body dialog::backdrop {
+  background: #081e35a6;
+  backdrop-filter: blur(6px);
+}
+body dialog header,
+body dialog footer {
+  border: 0;
+  padding: 15px 24px;
+}
+body dialog header {
+  padding-bottom: 4px;
+}
+body dialog header h2 {
+  font-size: 1.45rem;
+}
+body dialog .modal-body {
+  padding: 12px 24px;
+}
+body dialog .setting {
+  padding: 18px 0;
+}
+body dialog footer .btn {
+  flex: 1;
+}

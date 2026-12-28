@@ -10,8 +10,8 @@
     "test": "vitest run --pool threads --configLoader native",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src",
-    "prebuild": "node scripts/prepare-assets.mjs",
-    "predev": "node scripts/prepare-assets.mjs"
+    "prebuild": "node scripts/prepare-assets.ts",
+    "predev": "node scripts/prepare-assets.ts"
   },
   "dependencies": {
     "next": "16.5.3",

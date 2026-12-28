@@ -4,14 +4,15 @@ import { staffRequest, staffHeaders, signInAgain } from '@/lib/staff'
 import { StaffContext } from '@/context/StaffContext'
 import AdminLayout from '@/layout/AdminLayout'
 import { Button } from './Controls'
-import { Dashboard, Listing, Support } from './WorkspaceViews'
+import { Dashboard } from './views/Dashboard'
+import { Listing } from './views/Listing'
+import { Support } from './views/Support'
+import { loadWorkspace, failure, projectPath, type Workspace } from './loadWorkspace'
 import ProjectDetail from './ProjectDetail'
 import WorkspaceDialog from './WorkspaceDialog'
 import {
   messages,
-  type Office,
   type Project,
-  type Page,
   type Review,
   type Transition,
   type Modal,
@@ -21,35 +22,6 @@ import {
 import './workspace.css'
 
 const Backlog = lazy(() => import('./Backlog'))
-type Workspace = { office: Office; project?: Project; page: Page; selected: string }
-const projectPath = (id: string) => '/projects/' + encodeURIComponent(id)
-function failure(e: unknown) {
-  const status = e instanceof Error && 'status' in e ? Number(e.status) : 0
-  return {
-    status,
-    message: status && e instanceof Error ? e.message : 'Không kết nối được với máy chủ. Vui lòng thử lại.',
-  }
-}
-async function loadWorkspace(): Promise<Workspace> {
-  const params = new URLSearchParams(location.search)
-  const id = params.get('project')
-  const office = await staffRequest<Office>('')
-  if (id && office.user.role === 'reviewer' && !office.projects.some((p) => p.id === id)) {
-    history.replaceState(null, '', '?page=cms')
-    return { office, page: 'cms', selected: '' }
-  }
-  const project = id ? await staffRequest<Project>(projectPath(id)) : undefined
-  const requested = params.get('page')
-  const page =
-    project || requested === 'cms'
-      ? 'cms'
-      : requested === 'backlog'
-        ? 'backlog'
-        : requested === 'support' && office.user.role === 'admin'
-          ? 'support'
-          : 'home'
-  return { office, project, page, selected: params.get('status') || '' }
-}
 
 export default function AdminWorkspace() {
   const [workspace, setWorkspace] = useState<Workspace | null>(null)

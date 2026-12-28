@@ -1,97 +1,20 @@
 import { useMemo, useRef } from 'react'
-import { roles, profiles } from '@shared/catalog.js'
-import { kinds } from '@shared/schema.js'
-import { validate } from '@shared/branches.js'
+import { ScriptPanel } from './views/ScriptPanel'
+import { Timeline } from './views/Timeline'
+import { validate } from '@shared/branches'
 import { Icon } from './Icon'
 import { Badge, Heading, Button, Fields } from './Controls'
 import {
   checks,
-  formatDate,
   menu,
   readMetadata,
   type Confirmation,
   type Project,
   type Role,
-  type Script,
   type Review,
   type EditAction,
   type Metadata,
 } from './model'
-
-function ScriptPanel({ doc }: { doc: Script }) {
-  const names = new Map(doc.scenes.map((s) => [s.id, s.title]))
-  const sceneName = (id: number) => names.get(id) || 'Chưa nối cảnh'
-  const cast = roles.map((role) => {
-    const chosen = doc.casting?.[role.who]
-    const profile = profiles.find((p) => p.id === (chosen?.profile || role.defaultId))
-    return { who: role.who, label: chosen?.label || role.label, voice: profile?.name }
-  })
-  return (
-    <section className="panel script">
-      <h2>Nội dung kịch bản</h2>
-      <p className="meta">{cast.map((c) => c.label + ' · ' + c.voice).join('   /   ')}</p>
-      {doc.scenes.map((scene, i) => (
-        <details className="scene" key={scene.id}>
-          <summary>
-            {i + 1}. {scene.title || 'Chưa đặt tên'} <span className="meta">{kinds[scene.type][0]}</span>
-          </summary>
-          {scene.lines.map((line, index) => (
-            <p key={index}>
-              <b>{cast.find((c) => c.who === line.who)?.label}</b> &nbsp;{line.text}
-            </p>
-          ))}
-          {scene.type === 'choice' ? (
-            <>
-              <p>
-                <b>{scene.question}</b>
-              </p>
-              <ol type="A">
-                {scene.options.map((option, index) => (
-                  <li key={index}>
-                    {option.text} → <strong>{sceneName(option.to)}</strong>
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : (
-            scene.type !== 'end' && (
-              <p>
-                Tiếp theo → <strong>{sceneName(scene.to)}</strong>
-              </p>
-            )
-          )}
-        </details>
-      ))}
-      <details className="scene">
-        <summary>Hướng dẫn phụ huynh</summary>
-        <ol>
-          {doc.guide.map((value, index) => (
-            <li key={index}>{value}</li>
-          ))}
-        </ol>
-      </details>
-    </section>
-  )
-}
-
-function Timeline({ history }: { history: Project['history'] }) {
-  return (
-    <section className="panel timeline">
-      <h2>Lịch sử phiên bản</h2>
-      <ol>
-        {history.map((item, index) => (
-          <li key={index}>
-            <strong>{item.action}</strong>
-            <p className="meta">
-              {item.actor} · {formatDate(item.at)}
-            </p>
-            {item.note && <p>{item.note}</p>}
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
 
 const description = {
   draft: 'Bản thảo đang được biên tập.',

@@ -1,0 +1,129 @@
+.studio-editor .popbody > * {
+  flex-shrink: 0;
+}
+.studio-editor .actions {
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+}
+.studio-editor .actions .muted {
+  margin-right: auto;
+}
+.studio-editor .fileactions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.studio-editor .fileactions .btn {
+  font-size: 0.83rem;
+  min-height: 45px;
+}
+.studio-editor .result {
+  color: #137c64;
+  background: #e3f8f2;
+  gap: 11px;
+  padding: 15px;
+  border-radius: 11px;
+}
+.studio-editor .issues {
+  background: #fff3e5;
+  color: #ac6223;
+}
+.studio-editor .problem {
+  justify-content: flex-start;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 14px;
+  line-height: 1.5;
+}
+.studio-editor .problem b {
+  color: var(--v);
+  width: 28px;
+}
+.studio-editor .problem svg {
+  margin-left: auto;
+}
+.studio-editor .inherit {
+  justify-content: flex-start;
+  font-size: 0.9rem;
+}
+.studio-editor .inherit input {
+  width: 17px;
+  height: 17px;
+}
+.studio-editor .center {
+  text-align: center;
+  padding: 10px;
+  display: grid;
+  gap: 13px;
+  justify-items: center;
+}
+.studio-editor .center svg {
+  color: var(--v);
+}
+.studio-editor .center .btn svg {
+  color: white;
+}
+.studio-editor dialog.preview {
+  width: min(706px, 95vw);
+}
+.studio-editor .preview .popbody {
+  background: var(--bg);
+  padding: 17px;
+}
+.studio-editor .preview .frame {
+  width: 100%;
+}
+.studio-editor .preview .mobile {
+  max-width: 384px;
+}
+.studio-editor .preview .answer {
+  min-height: 48px;
+}
+.studio-editor #toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 15px);
+  background: #312b53;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  z-index: 13;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+.studio-editor #toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.studio-editor #shade,
+.studio-editor .onlysmall,
+.studio-editor .onlyright {
+  display: none;
+}
+@media (min-width: 1550px) {
+  .studio-editor .tile {
+    padding: 13px 10px;
+    gap: 12px;
+  }
+  .studio-editor .tiletext strong {
+    font-size: 0.938rem;
+  }
+  .studio-editor #props {
+    gap: 16px;
+  }
+  .studio-editor .entry textarea {
+    font-size: 0.95rem;
+  }
+  .studio-editor .entry {
+    gap: 12px;
+  }
+  .studio-editor .tabs .btn {
+    font-size: 0.92rem;
+  }
+  .studio-editor .destination select {
+    font-size: 0.9rem;
+  }
+}

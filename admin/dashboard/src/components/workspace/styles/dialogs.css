@@ -1,0 +1,77 @@
+/* Reference table, dialogs and notifications */
+.content-workspace .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--edge);
+  border-radius: 0.75rem;
+}
+.content-workspace table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.content-workspace :is(th, td) {
+  vertical-align: top;
+  padding: 0.875rem 1rem;
+}
+.content-workspace th {
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--subtle);
+}
+.content-workspace td {
+  border-top: 1px solid var(--divider);
+}
+.content-workspace tbody tr:hover {
+  background: var(--subtle);
+}
+.content-workspace td:first-child {
+  color: var(--accent);
+  font-weight: 500;
+}
+.content-workspace dialog {
+  color: var(--ink);
+  margin: auto;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-theme-xl, 0 12px 36px #10182833);
+  background: var(--surface);
+  overflow: auto;
+}
+.content-workspace dialog::backdrop {
+  background: rgb(16 24 40 / 0.55);
+}
+.content-workspace .dialog-inner {
+  padding: clamp(1rem, 5vw, 1.75rem);
+}
+.content-workspace .dialog-inner h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+.content-workspace .dialog-inner form {
+  margin-top: 1.25rem;
+}
+.content-workspace .dialog-inner .actions {
+  justify-content: flex-end;
+}
+.content-workspace .error:not(:empty) {
+  margin-top: 1rem;
+  color: var(--danger);
+}
+.content-workspace #toast {
+  z-index: 999999;
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  color: var(--heading);
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-left: 4px solid var(--brand);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  box-shadow: var(--shadow-theme-lg, 0 6px 20px #10182822);
+  max-width: min(27rem, calc(100vw - 2rem));
+  pointer-events: none;
+}

@@ -1,0 +1,107 @@
+/* Trice dashboard surfaces. Limit component styles to the workspace, never the shell or Studio. */
+.content-workspace {
+  --surface: var(--color-white, #fff);
+  --subtle: var(--color-gray-50, #f9fafb);
+  --edge: var(--color-gray-200, #e4e7ec);
+  --divider: var(--color-gray-100, #f2f4f7);
+  --control: var(--color-gray-300, #d0d5dd);
+  --heading: var(--color-gray-900, #101828);
+  --ink: var(--color-gray-700, #344054);
+  --muted: var(--color-gray-500, #667085);
+  --brand: var(--color-brand-500, #465fff);
+  --accent: var(--color-brand-600, #3641f5);
+  --accent-bg: var(--color-brand-50, #ecf3ff);
+  --success: var(--color-success-700, #027a48);
+  --success-bg: var(--color-success-50, #ecfdf3);
+  --danger: var(--color-error-700, #b42318);
+  --danger-bg: var(--color-error-50, #fef3f2);
+  --warn: var(--color-warning-700, #b54708);
+  --warn-bg: var(--color-warning-50, #fffaeb);
+  --outline-shadow: var(--shadow-theme-xs, 0 1px 2px rgb(16 24 40 / 0.05));
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dark .content-workspace {
+  color-scheme: dark;
+  --surface: var(--color-gray-900, #101828);
+  --subtle: var(--color-gray-dark, #1a2231);
+  --edge: var(--color-gray-800, #1d2939);
+  --divider: var(--color-gray-800, #1d2939);
+  --control: var(--color-gray-700, #344054);
+  --heading: #fff;
+  --ink: var(--color-gray-300, #d0d5dd);
+  --muted: var(--color-gray-400, #98a2b3);
+  --accent: var(--color-brand-300, #9cb9ff);
+  --accent-bg: rgb(70 95 255 / 0.15);
+  --success: var(--color-success-400, #32d583);
+  --success-bg: rgb(18 183 106 / 0.15);
+  --danger: var(--color-error-400, #f97066);
+  --danger-bg: rgb(240 68 56 / 0.15);
+  --warn: var(--color-warning-400, #fdb022);
+  --warn-bg: rgb(247 144 9 / 0.15);
+}
+
+main.content-workspace {
+  container: workspace / inline-size;
+}
+.content-workspace.standalone {
+  max-width: 34rem;
+  margin: 8vh auto;
+  padding: 1rem;
+}
+.content-workspace .skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 999999;
+  transform: translateY(-160%);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.content-workspace .skip:focus {
+  transform: none;
+}
+.content-workspace :is(button, a, summary, [tabindex='0']):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.content-workspace #page-heading:focus {
+  outline: none;
+}
+.content-workspace .inline-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+.content-workspace .heading-row {
+  margin-bottom: 1.5rem;
+}
+.content-workspace .heading-row > div {
+  min-width: 0;
+}
+.content-workspace .heading-row > :is(.btn, .chip) {
+  flex: none;
+}
+.content-workspace h2,
+.content-workspace.standalone h1 {
+  color: var(--heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.content-workspace :is(.meta, .caption, .empty) {
+  color: var(--muted);
+}
+.content-workspace .empty {
+  text-align: center;
+  padding-block: 2rem;
+}
+.content-workspace :is(b, strong) {
+  font-weight: 600;
+}

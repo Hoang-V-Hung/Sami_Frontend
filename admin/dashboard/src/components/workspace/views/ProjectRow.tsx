@@ -1,0 +1,30 @@
+import { Badge, Button } from '../Controls'
+import { Icon } from '../Icon'
+import { formatDate, type Office, type Role, type ProjectRow } from '../model'
+
+export function Row({ item }: { item: ProjectRow }) {
+  const color = item.status === 'changes' ? 'pink' : item.status === 'published' ? 'green' : 'blue'
+  return (
+    <a href={'/admin?project=' + encodeURIComponent(item.id)} className="list-item project-row">
+      <span className={'topic-icon ' + color}>
+        <Icon name="file" />
+      </span>
+      <div className="body">
+        <h3>{item.title}</h3>
+        <p>
+          {item.sceneCount} cảnh · {formatDate(item.updatedAt)}
+        </p>
+      </div>
+      <Badge status={item.status} />
+    </a>
+  )
+}
+
+export type ViewProps = { office: Office; onCreate: () => void }
+export function CreateButton({ role, onCreate }: { role: Role; onCreate: () => void }) {
+  return role === 'reviewer' ? null : (
+    <Button action="new" icon="edit" onClick={onCreate}>
+      Tạo kịch bản
+    </Button>
+  )
+}

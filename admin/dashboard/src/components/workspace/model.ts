@@ -1,4 +1,4 @@
-import type { kinds } from '@shared/schema.js'
+import type { StudioDoc } from '@shared/model'
 export const roleNames = { editor: 'Biên tập viên', reviewer: 'Kiểm duyệt viên', admin: 'Quản trị viên' }
 export const menu = { editor: 'Kịch bản', reviewer: 'Thẩm định', admin: 'Nội dung' }
 export const roleIcon = { editor: 'edit', reviewer: 'shield', admin: 'file' } as const
@@ -44,20 +44,7 @@ export type ProjectRow = Metadata & {
   note: string
   revision: number
 }
-export type Script = {
-  title: string
-  guide: string[]
-  casting?: Record<number, { label: string; profile: string; rate: number }>
-  scenes: Array<{
-    id: number
-    title: string
-    type: keyof typeof kinds
-    question: string
-    to: number
-    lines: Array<{ who: number; text: string }>
-    options: Array<{ text: string; to: number }>
-  }>
-}
+export type Script = StudioDoc
 export type Project = ProjectRow & {
   doc: Script
   history: Array<{ actor: string; at: string; action: string; note: string }>

@@ -1,0 +1,265 @@
+import type { CSSProperties, ReactNode } from 'react'
+import { Avatar, Button, Figure } from '../ui/Controls'
+import type { Settings } from '../ui/useSettings'
+import { current, opposite, switchRole, type Script, type Progress } from './progress'
+import { Answers, Roles } from './Choices'
+import { Dialogue, Echo } from './Dialogue'
+import type { Speech } from './useSpeech'
+
+interface Props {
+  script: Script
+  p: Progress
+  update: (p: Progress) => void
+  next: () => void
+  speech: Speech
+  settings: Settings
+  header: ReactNode
+  quit: () => void
+  handover: () => void
+  replay: () => void
+}
+const actors = ['Minh', 'An', 'Cô Lan']
+const places = ['Lớp học', 'Sân trường', 'Thư viện']
+
+export function Stage(props: Props) {
+  const { script, p, update, next, speech, settings, header, quit, handover, replay } = props
+  const { book, doc } = script
+  const { line, bindCaption } = speech
+  const scene = current(script, p)
+  const last = p.index === scene.lines.length - 1
+  const choice = p.stage === 'scene' && scene.type === 'choice' && last
+  const reflect = book && p.stage === 'scene' && scene.type === 'end'
+  const thinking = p.stage === 'thought'
+  const clear = p.stage === 'end' || p.stage === 'roles'
+  const state = clear ? (p.stage === 'end' ? 7 : 1) : choice ? 3 : thinking ? 4 : reflect ? 5 : 2
+  const name = p.role && book?.bookNames[p.role]
+  const prefix = book ? 'book' : 'draft'
+  const who = line?.who ?? -1
+  const actor = doc?.casting?.[who]?.label || actors[who] || places[scene.bg]
+  const cast =
+    book && (choice || thinking || reflect)
+      ? [{ who: p.role === 'minh' ? 0 : 1, x: 50, size: 100 }]
+      : scene.cast
+  const speaker = cast.find((v) => v.who === who)
+  const bubble = !!(
+    settings.balloons &&
+    speaker &&
+    !choice &&
+    !clear &&
+    !thinking &&
+    !line?.inner &&
+    line &&
+    line.text.length < 78 &&
+    (doc || cast.length === 2)
+  )
+  const saying = (
+    <Dialogue
+      key={speech.key}
+      label={actor + (line?.inner ? ' nghĩ thầm' : '')}
+      words={line?.text ?? ''}
+      bindCaption={bindCaption}
+      animate={settings.print && !settings.calm}
+    />
+  )
+  const echo = <Echo speech={speech} />
+  const answers = (
+    <Answers
+      scene={scene}
+      prefix={prefix}
+      selected={p.selected}
+      select={(selected) => update({ ...p, selected })}
+    />
+  )
+  let copy: ReactNode
+  if (p.stage === 'end') {
+    copy = (
+      <>
+        <div className="kicker">{book?.bookTitle ?? doc?.title} · Hết truyện</div>
+        <h2>{book ? 'Chừa một chỗ cho nhau' : 'Bạn đã đi hết câu chuyện!'}</h2>
+        {book && (
+          <>
+            <div className="trace">
+              {p.steps.map((step, i) => (
+                <div key={i}>
+                  <Avatar who={step.role === 'minh' ? 0 : 1} />
+                  <span>
+                    <small>
+                      {book.bookNames[step.role]} · Chương {i + 1}
+                    </small>
+                    <strong>{step.title}</strong>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p>Người muốn ngồi cạnh bạn và người muốn ngồi riêng đều có thể góp phần vào tấm bản đồ.</p>
+          </>
+        )}
+        <div className="actions">
+          <Button action="handover" icon="people" onClick={handover}>
+            Bàn giao thiết bị
+          </Button>
+          <Button action={book ? 'book-again' : 'draft-replay'} kind="outline" onClick={replay}>
+            Chơi lại từ đầu
+          </Button>
+          <Button action="quit" kind="text" onClick={quit}>
+            Kết thúc
+          </Button>
+        </div>
+      </>
+    )
+  } else if (book && p.stage === 'roles') {
+    copy = (
+      <>
+        <div className="kicker">Khoảnh khắc đầu tiên</div>
+        <h2>Bạn muốn là ai?</h2>
+        <p>Chọn một bạn để khám phá điều bạn ấy đang nghĩ. Sau đó, bạn có thể đổi vai.</p>
+        <Roles book={book} p={p} pick={(role) => update(switchRole(p, role))} />
+      </>
+    )
+  } else if (book && choice) {
+    copy = (
+      <>
+        <div className="speaker">{name} nghĩ thầm</div>
+        <p className="inward">“{scene.lines[0].text}”</p>
+        <div className="speak-heading">
+          <h2>{scene.question}</h2>
+          {echo}
+        </div>
+        {answers}
+        <div className="dialog-actions">
+          <span className="scene-caption">Bạn có thể chọn lại trước khi tiếp tục.</span>
+          <Button action="book-commit" disabled={p.selected < 0} icon="play" onClick={next}>
+            Xem điều xảy ra
+          </Button>
+        </div>
+      </>
+    )
+  } else if (book && thinking && p.role) {
+    const other = opposite(p.role)
+    copy = (
+      <>
+        {saying}
+        <div className="dialog-actions">
+          {echo}
+          <Button
+            action="book-role-flip"
+            kind="outline"
+            icon="people"
+            onClick={() => update(switchRole(p, other))}
+          >
+            Xem phía {book.bookNames[other]}
+          </Button>
+          <Button action="book-go" icon="play" onClick={next}>
+            Tiếp tục
+          </Button>
+        </div>
+      </>
+    )
+  } else if (reflect) {
+    copy = (
+      <>
+        <div className="speak-heading">
+          <div ref={bindCaption}>
+            <h2>{line?.text}</h2>
+          </div>
+          {echo}
+        </div>
+        <p>Bạn có thể nghĩ trong đầu hoặc bỏ qua. Không cần kể chuyện của mình.</p>
+        <div className="actions equal">
+          <Button action="book-go" onClick={next}>
+            Tiếp tục
+          </Button>
+          <Button kind="outline" onClick={next}>
+            Bỏ qua
+          </Button>
+        </div>
+      </>
+    )
+  } else {
+    const label = !last
+      ? 'Tiếp tục'
+      : book && p.id === 2
+        ? 'Chọn vai'
+        : book && scene.type === 'effect'
+          ? 'Xem suy nghĩ'
+          : book && p.id === 19
+            ? 'Suy ngẫm'
+            : 'Tiếp tục'
+    copy = (
+      <>
+        {!bubble && saying}
+        {choice && (
+          <>
+            <h2>{scene.question}</h2>
+            {answers}
+          </>
+        )}
+        <div className="dialog-actions">
+          <span className="line-tally">
+            {scene.title} · {p.index + 1}/{scene.lines.length}
+          </span>
+          {echo}
+          {p.index > 0 && (
+            <Button
+              action={prefix + '-back'}
+              kind="text"
+              icon="back"
+              onClick={() => update({ ...p, index: p.index - 1, selected: -1 })}
+            >
+              Câu trước
+            </Button>
+          )}
+          <Button
+            action={book ? 'book-go' : 'draft-next'}
+            disabled={choice && p.selected < 0}
+            icon="play"
+            onClick={next}
+          >
+            {label}
+          </Button>
+        </div>
+      </>
+    )
+  }
+  return (
+    <main
+      id="main"
+      className={
+        'visual-novel ' +
+        (book ? 'long-play' : 'draft-game') +
+        ' scene-' +
+        state +
+        (bubble ? ' balloon-mode' : '')
+      }
+    >
+      <div className={'set-back bg' + scene.bg} aria-hidden="true" />
+      {header}
+      <div className={'stage-floor ' + (clear ? 'clear-floor' : '')}>
+        {bubble && (
+          <section className={'quote-box who-' + (speaker!.x > 50 ? 1 : 0)} aria-live="polite">
+            {saying}
+          </section>
+        )}
+        <div className="performers" aria-hidden="true">
+          {!clear &&
+            cast.map((a, i) => (
+              <div
+                key={a.who}
+                className={
+                  'player-cutout ' +
+                  (doc ? 'draft-actor' : cast.length === 1 ? 'solo' : i ? 'right' : 'left') +
+                  (speaker && speaker !== a ? ' faded' : '')
+                }
+                style={{ '--at': a.x + '%', '--scale': a.size / 100 } as CSSProperties}
+              >
+                <Figure who={a.who} />
+              </div>
+            ))}
+        </div>
+        <section className="scene-dialog" aria-live="polite" aria-atomic="true">
+          {copy}
+        </section>
+      </div>
+    </main>
+  )
+}

@@ -1,0 +1,254 @@
+body:has(.studio-editor) {
+  margin: 0;
+}
+body:has(.studio-editor) #voice-library {
+  --v: #6746dc;
+  --ink: #23263b;
+  font-family: 'Studio Inter', Arial, sans-serif;
+  box-sizing: border-box;
+}
+body:has(.studio-editor) #voice-library * {
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: 'Studio Inter';
+  src: url('/game/inter-regular.woff');
+  font-weight: 400 549;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Studio Inter';
+  src: url('/game/inter-bold.woff');
+  font-weight: 550 900;
+  font-display: swap;
+}
+.studio-editor {
+  --v: #6746dc;
+  --vd: #5232c7;
+  --soft: #f0ecff;
+  --ink: #23263b;
+  --muted: #5d6276;
+  --line: #e4e5ed;
+  --bg: #f6f7fb;
+  --left: clamp(250px, 19.5vw, 308px);
+  --right: clamp(332px, 25.5vw, 420px);
+  --top: 68px;
+  --pad: 22px;
+  font:
+    16px 'Studio Inter',
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: white;
+}
+.studio-editor * {
+  box-sizing: border-box;
+}
+.studio-editor,
+.studio-editor h1,
+.studio-editor h2,
+.studio-editor h3,
+.studio-editor p {
+  margin: 0;
+}
+.studio-editor {
+  overflow: hidden;
+}
+.studio-editor,
+.studio-editor button,
+.studio-editor input,
+.studio-editor textarea,
+.studio-editor select {
+  font-family: 'Studio Inter', Arial, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.studio-editor button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: inherit;
+  font-size: 0.875rem;
+  gap: 8px;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.13s,
+    color 0.13s,
+    border-color 0.13s;
+}
+.studio-editor button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.studio-editor button:focus-visible,
+.studio-editor select:focus-visible,
+.studio-editor input:focus-visible,
+.studio-editor textarea:focus-visible {
+  outline: 3px solid #bdb0ff;
+  outline-offset: 1px;
+}
+.studio-editor svg {
+  flex-shrink: 0;
+}
+.studio-editor h2 {
+  font-size: 1.0625rem;
+  letter-spacing: -0.035em;
+}
+.studio-editor h3 {
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.studio-editor strong,
+.studio-editor b,
+.studio-editor .btn {
+  font-weight: 650;
+}
+.studio-editor small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.studio-editor p {
+  font-size: 0.9375rem;
+  color: #5f6279;
+  line-height: 1.58;
+}
+.studio-editor * {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d7e3 transparent;
+}
+.studio-editor .row,
+.studio-editor #bar,
+.studio-editor .pair,
+.studio-editor .brand,
+.studio-editor .save,
+.studio-editor #tools,
+.studio-editor .segment,
+.studio-editor .meta,
+.studio-editor .scene-title,
+.studio-editor .tags,
+.studio-editor .hint,
+.studio-editor .entry,
+.studio-editor .destination,
+.studio-editor .actions,
+.studio-editor .result,
+.studio-editor .pager {
+  display: flex;
+  align-items: center;
+}
+.studio-editor .row {
+  justify-content: space-between;
+  gap: 8px;
+}
+.studio-editor .grow {
+  flex: 1;
+}
+.studio-editor .btn {
+  border: 1px solid transparent;
+  padding: 0 14px;
+  min-height: 38px;
+  line-height: 1.25;
+  border-radius: 9px;
+  white-space: nowrap;
+  letter-spacing: -0.015em;
+  color: #484b63;
+}
+.studio-editor .btn:hover:not(:disabled) {
+  background: #f1f2f7;
+  color: var(--v);
+}
+.studio-editor .square {
+  padding: 0;
+  width: 35px;
+  min-height: 35px;
+  flex-shrink: 0;
+}
+.studio-editor .mini {
+  min-height: 28px;
+  width: 28px;
+  color: #767a92;
+  padding: 0;
+}
+.studio-editor .mini svg {
+  width: 16px;
+  height: 16px;
+}
+.studio-editor .border {
+  border-color: #dcdeea;
+  background: white;
+  box-shadow: 0 1px 2px #1b184109;
+}
+.studio-editor .purple {
+  background: var(--v);
+  color: white;
+  box-shadow: 0 2px 4px #32107815;
+  padding: 0 19px;
+}
+.studio-editor .purple:hover:not(:disabled) {
+  background: var(--vd);
+  color: white;
+}
+.studio-editor .purple svg {
+  width: 15px;
+}
+.studio-editor .soft {
+  background: var(--soft);
+  color: var(--v);
+}
+.studio-editor .dashed {
+  border: 1px dashed #c9ccdd;
+  color: #666987;
+  font-weight: 550;
+  background: white;
+  min-height: 42px;
+}
+.studio-editor .dashed:hover {
+  border-color: var(--v);
+}
+.studio-editor .wide {
+  width: 100%;
+}
+.studio-editor .danger,
+.studio-editor .del:hover:not(:disabled) {
+  color: #c43c50;
+  background: #fff2f5;
+}
+.studio-editor .danger {
+  margin-right: auto;
+}
+.studio-editor #bar {
+  height: var(--top);
+  padding: 0 24px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+  background: white;
+}
+.studio-editor .brand {
+  gap: 9px;
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+  margin-right: 4px;
+  font-size: 1.25rem;
+  white-space: nowrap;
+  letter-spacing: -0.055em;
+}
+.studio-editor .brand span {
+  color: var(--v);
+}
+.studio-editor .project {
+  padding: 6px 5px;
+  min-width: 0;
+  border-radius: 7px;
+  font-size: 0.975rem;
+  letter-spacing: -0.02em;
+}
+.studio-editor .project:hover {
+  background: var(--bg);
+}

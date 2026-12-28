@@ -1,0 +1,175 @@
+@media (max-height: 805px) {
+  .studio-editor {
+    --top: 60px;
+  }
+  .studio-editor .tile {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 3px;
+  }
+  .studio-editor .strip {
+    min-height: 58px;
+  }
+  .studio-editor #tools {
+    min-height: 66px;
+  }
+  .studio-editor .hint {
+    margin-top: 12px;
+  }
+  .studio-editor .scene-title {
+    margin-bottom: 9px;
+  }
+  .studio-editor #props {
+    padding-top: 16px;
+    gap: 11px;
+  }
+  .studio-editor .editCard {
+    padding: 10px 11px;
+    gap: 8px;
+  }
+  .studio-editor .destination {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .studio-editor .responses {
+    gap: 8px;
+    padding: 16px 20px 18px;
+  }
+  .studio-editor .answer {
+    min-height: 43px;
+    padding: 6px 11px;
+  }
+  .studio-editor .work {
+    max-width: calc(168dvh - 600px);
+  }
+  .studio-editor #right .strip {
+    min-height: 52px;
+  }
+}
+@media (max-width: 1270px) {
+  .studio-editor {
+    --pad: 16px;
+    --left: 230px;
+    --right: 312px;
+  }
+  .studio-editor .number {
+    font-size: 0.72rem;
+  }
+  .studio-editor #scenes {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .studio-editor .tile {
+    gap: 7px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .studio-editor .tiletext strong {
+    font-size: 0.82rem;
+  }
+  .studio-editor .thumb {
+    width: 50px;
+    height: 39px;
+  }
+  .studio-editor .tabs {
+    padding: 0 11px;
+  }
+  .studio-editor .tabs .btn {
+    font-size: 0.815rem;
+    gap: 4px;
+  }
+  .studio-editor .parent {
+    font-size: 0.82rem;
+    padding: 0 13px;
+  }
+  .studio-editor .scene-title {
+    gap: 4px;
+  }
+  .studio-editor #desk,
+  .studio-editor #tools {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .studio-editor .save {
+    font-size: 0.77rem;
+  }
+  .studio-editor .brand {
+    padding-right: 16px;
+    margin-right: 0;
+  }
+  .studio-editor .segment .btn {
+    padding: 0 10px;
+  }
+  .studio-editor .segment .square {
+    padding: 0;
+  }
+  .studio-editor .strip h2 {
+    font-size: 1rem;
+  }
+  .studio-editor .compact > .mini {
+    width: 24px;
+  }
+  .studio-editor .entry textarea {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 1100px) {
+  .studio-editor {
+    --left: 254px;
+  }
+  .studio-editor .onlysmall {
+    display: inline-flex;
+  }
+  .studio-editor #layout,
+  .studio-editor #layout.mapping {
+    grid-template-columns: minmax(0, 1fr) var(--right);
+  }
+  .studio-editor #layout.mapping {
+    grid-template-columns: 1fr;
+  }
+  .studio-editor #left {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 12;
+    width: min(305px, 90vw);
+    display: none;
+  }
+  .studio-editor[data-pane='left'] #left,
+  .studio-editor[data-pane='left'] #shade {
+    display: flex;
+  }
+  .studio-editor #shade {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+  }
+  .studio-editor .tiletext strong {
+    font-size: 0.9rem;
+  }
+  .studio-editor .tile {
+    gap: 11px;
+  }
+  .studio-editor .thumb {
+    width: 64px;
+    height: 45px;
+  }
+  .studio-editor #left .strip .soft {
+    margin-left: auto;
+  }
+  .studio-editor .save {
+    display: none;
+  }
+  .studio-editor #bar {
+    padding: 0 16px;
+    gap: 9px;
+  }
+  .studio-editor .brand {
+    font-size: 1.13rem;
+  }
+  .studio-editor .pair {
+    padding-right: 8px;
+  }
+  .studio-editor .project {
+    font-size: 0.88rem;
+  }
+}

@@ -1,0 +1,76 @@
+/* Vietnamese speech settings */
+#modal .pick-cast {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  border: 1px solid #b3d8d9;
+  background: #e6f5f4;
+  padding: 12px 14px;
+  border-radius: 15px;
+  min-height: 56px;
+  color: #0c4857;
+  text-align: left;
+  width: 100%;
+}
+.pick-cast svg {
+  flex: none;
+}
+.pick-cast strong {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+.pick-cast small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #325669;
+}
+#cast-status:empty {
+  display: none;
+}
+.cast-avatar {
+  background: #bde3f5;
+  color: #0d4055;
+  width: 43px;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #10364b29;
+}
+.cast-minh {
+  background: #ffda73;
+}
+.cast-an {
+  background: #94e2d5;
+}
+.cast-avatar .figure {
+  top: 2px;
+  bottom: auto;
+}
+.mini-duo,
+.role-band button,
+.role-band button > span:last-child,
+.pick-label,
+.trace > div {
+  display: flex;
+  align-items: center;
+}
+.mini-duo .cast-avatar {
+  border: 2px solid var(--marine);
+  width: 39px;
+}
+.mini-duo .cast-avatar + .cast-avatar {
+  margin-left: -10px;
+}
+.mini-duo.big {
+  justify-content: center;
+}
+.mini-duo.big .cast-avatar {
+  width: 78px;
+}

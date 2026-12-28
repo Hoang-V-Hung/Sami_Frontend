@@ -1,0 +1,150 @@
+@media (max-width: 400px) {
+  .visual-novel .play-hud .game-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .scene-status {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 13px;
+  }
+  .scene-status .chapter-track {
+    margin: 0;
+  }
+  .game-head .game-tools {
+    gap: 6px;
+  }
+  .game-head .game-stamp {
+    font-size: 1.18rem;
+  }
+  .title-screen .game-tools .user-pill {
+    font-size: 0.9rem !important;
+  }
+  .scene-dialog .answers {
+    gap: 7px;
+  }
+  .game-foot .edition svg {
+    display: none;
+  }
+  .game-foot .edition,
+  .game-foot .btn.text {
+    font-size: 0.81rem;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .game-title {
+    width: 42vw;
+    gap: 16px;
+    margin: 10px 0 12px 5vw;
+  }
+  .title-art {
+    width: min(98%, 69vh);
+  }
+  .main-choices {
+    width: min(40vw, 340px);
+    min-width: 0;
+    gap: 11px;
+  }
+  .game-head {
+    padding-top: 10px;
+  }
+  .title-screen .side-choices .menu-choice:not(.gold) {
+    font-size: 0.95rem;
+    padding: 8px;
+    gap: 5px;
+    min-height: 45px;
+    border-radius: 15px;
+  }
+  .menu-choice.gold {
+    min-height: 51px;
+    font-size: 1.16rem;
+    padding: 8px 12px;
+    border-radius: 18px;
+  }
+  .game-foot {
+    padding-bottom: 5px;
+  }
+  .game-foot .btn.text,
+  .edition {
+    font-size: 0.85rem;
+  }
+  .player-cutout {
+    height: min(39vh, 28vw);
+  }
+  .performers {
+    min-height: 110px;
+  }
+  .scene-dialog {
+    padding: 16px 21px;
+    gap: 8px;
+  }
+  .scene-dialog .spoken {
+    font-size: 1.06rem;
+  }
+  .play-hud {
+    padding-top: 9px;
+  }
+  .scene-3 .stage-floor {
+    display: grid;
+    align-items: end;
+    grid-template-columns: 26% 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .scene-3 .performers {
+    height: 95%;
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+  .scene-3 .performers .player-cutout {
+    height: 62%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: none;
+  }
+  .scene-3 .performers .right {
+    display: none;
+  }
+  .scene-dialog .answer {
+    font-size: 1rem;
+    min-height: 44px;
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 360px) {
+  .title-screen .game-tools .hud-icon[data-a='game-full'] {
+    display: none;
+  }
+  .game-title .menu-choice.gold {
+    font-size: 1.18rem;
+  }
+  .title-screen .side-choices .menu-choice:not(.gold) {
+    padding: 8px;
+    gap: 6px;
+  }
+}
+.quiet *,
+.quiet *:before,
+.quiet *:after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.quiet .summer {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .summer {
+    display: none;
+  }
+}

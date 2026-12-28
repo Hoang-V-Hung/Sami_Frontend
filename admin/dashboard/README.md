@@ -26,6 +26,8 @@ Mật khẩu mẫu là `12giay-demo`. Khi muốn đổi tài khoản, mở menu 
 | `kiemduyet` | Đọc, xem thử bản gửi duyệt, đề nghị chỉnh sửa hoặc duyệt sau khi hoàn thành sáu tiêu chí |
 | `quantri` | Thực hiện toàn bộ quy trình, xuất bản, gỡ bài, đưa về bản nháp và xử lý báo cáo |
 
+Khi chưa có dữ liệu, danh sách chỉ có bản nháp **Chiếc ghế xanh** theo góc nhìn Minh. Dự án mới bắt đầu với một cảnh trống. Khi duyệt cần kiểm tra mọi nhánh đã nối đến cảnh kết và có đủ ba gợi ý cho phụ huynh.
+
 ### Thử một vòng xuất bản
 
 1. Dùng `bientap`, chọn **Tạo kịch bản**, nhập tiêu đề và bối cảnh. Mở Studio, sửa một câu, kiểm tra nhánh và trở về trang kịch bản để gửi duyệt.
@@ -52,7 +54,6 @@ Trong **Lời thoại → Thư viện giọng nói**, đổi tên ba vai nhân v
 | `src/app/(full-width-pages)/admin/studio/_editor` | Công cụ biên tập, kiểm tra phiên bản, lưu và khôi phục |
 | `src/icons`, `src/components/ui` | SVG và thành phần trình bày dùng lại |
 
-Giữ nguyên vị trí của ba ứng dụng. `@shared/*` trỏ đến `be/shared`. `@game/*` và `@/voice/*` trỏ đến mã hiển thị truyện và giọng đọc ở `fe/user/src`. Lệnh `predev` và `prebuild` chạy `scripts/prepare-assets.mjs` để sao chép ảnh từ `fe/user/public`. Chỉnh tài nguyên gốc bên người chơi rồi chạy lại lệnh dev hoặc build để cập nhật.
+Giữ nguyên vị trí của ba ứng dụng. `@shared/*` trỏ đến `be/shared`. `@game/*` và `@/voice/*` trỏ đến mã hiển thị truyện và giọng đọc ở `fe/user/src`. Lệnh `predev` và `prebuild` chạy `scripts/prepare-assets.ts` để sao chép ảnh từ `fe/user/public`. Chỉnh tài nguyên gốc bên người chơi rồi chạy lại lệnh dev hoặc build để cập nhật.
 
 Dùng `npm.cmd run lint`, `npm.cmd run typecheck` và `npm.cmd test` để kiểm tra. Dùng `npm.cmd run build` rồi `npm.cmd start` để chạy bản đã biên dịch. Chỉ chạy một máy chủ Next.js tại cổng 3001.
-

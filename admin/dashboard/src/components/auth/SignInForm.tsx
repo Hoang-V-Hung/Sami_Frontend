@@ -64,8 +64,7 @@ export default function SignInForm() {
       <div className="mx-auto w-full max-w-md">
         <div className="mb-8 flex items-center justify-between lg:mb-0">
           <div className="flex items-center gap-3 text-lg font-bold text-gray-900 dark:text-white lg:hidden">
-            <Image width={36} height={36} src="/favicon.svg" unoptimized alt="" />
-            12 Giây
+
           </div>
           <button
             type="button"

@@ -57,8 +57,7 @@ const AppHeader: React.FC = () => {
           </button>
 
           <a href="/admin" className="flex min-w-0 items-center gap-2 lg:hidden">
-            <Image src="/favicon.svg" alt="" width={32} height={32} className="shrink-0" unoptimized />
-            <span className="truncate text-lg font-bold text-gray-900 dark:text-white">12 Giây</span>
+
           </a>
 
           <button
@@ -78,9 +77,8 @@ const AppHeader: React.FC = () => {
           </button>
         </div>
         <div
-          className={`${
-            isApplicationMenuOpen ? 'flex' : 'hidden'
-          } items-center justify-between w-full gap-4 px-5 py-4 lg:flex shadow-theme-md lg:justify-end lg:px-0 lg:shadow-none`}
+          className={`${isApplicationMenuOpen ? 'flex' : 'hidden'
+            } items-center justify-between w-full gap-4 px-5 py-4 lg:flex shadow-theme-md lg:justify-end lg:px-0 lg:shadow-none`}
         >
           <div className="flex items-center gap-2 2xsm:gap-3">
             {/* <!-- Dark Mode Toggler --> */}

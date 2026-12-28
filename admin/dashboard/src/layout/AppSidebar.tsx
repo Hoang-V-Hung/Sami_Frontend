@@ -170,8 +170,7 @@ const AppSidebar: React.FC = () => {
         <a href="/admin" className="flex items-center gap-3">
           {isExpanded || isHovered || isMobileOpen ? (
             <>
-              <Image src="/favicon.svg" unoptimized alt="Logo" width={40} height={40} />
-              <span className="text-xl font-bold text-gray-900 dark:text-white">12 Giây</span>
+
             </>
           ) : (
             <Image src="/favicon.svg" unoptimized alt="Logo" width={32} height={32} />

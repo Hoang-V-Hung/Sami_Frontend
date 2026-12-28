@@ -1,0 +1,118 @@
+/* Dashboard metrics and project lists */
+.content-workspace :is(.stat-grid, .two-col, .stack, .project-filters) {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.content-workspace .two-col {
+  align-items: start;
+  gap: 1.25rem;
+}
+.content-workspace .stack {
+  gap: 1.25rem;
+}
+.content-workspace .stat-grid {
+  margin-bottom: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.content-workspace .project-filters {
+  grid-template-columns: 1.5fr 1fr;
+  margin-bottom: 1rem;
+}
+.content-workspace :is(.panel, .stat) {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  box-shadow: var(--outline-shadow);
+  border-radius: 1rem;
+}
+.content-workspace .stat:hover {
+  border-color: var(--control);
+  box-shadow: var(--shadow-theme-sm, var(--outline-shadow));
+}
+.content-workspace .panel.resource {
+  color: var(--muted);
+}
+.content-workspace .resource .topic-icon {
+  margin-bottom: 1rem;
+}
+.content-workspace .resource h2 {
+  margin-bottom: 0.5rem;
+}
+.content-workspace .topic-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+}
+.content-workspace .list-item {
+  min-width: 0;
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+  padding-block: 1rem;
+}
+.content-workspace .list-item + .list-item {
+  border-top: 1px solid var(--divider);
+}
+.content-workspace .project-row:hover {
+  background: var(--subtle);
+}
+.content-workspace .project-row:hover h3 {
+  color: var(--accent);
+}
+.content-workspace .list-item .body {
+  min-width: 0;
+  flex: 1;
+}
+.content-workspace .list-item h3 {
+  color: var(--heading);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.content-workspace .list-item p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+.content-workspace .chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.content-workspace .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  padding: 0.1875rem 0.625rem;
+}
+.content-workspace :is(.chip, .topic-icon, .notice.blue) {
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+.content-workspace :is(.chip.neutral, .state-draft) {
+  color: var(--ink);
+  background: var(--divider);
+}
+.content-workspace :is(.state-review, .metric-clock, .notice) {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+.content-workspace
+  :is(.state-published, .topic-icon.green, .metric-shield, .list-item:not(.project-row) .chip) {
+  color: var(--success);
+  background: var(--success-bg);
+}
+.content-workspace :is(.state-changes, .topic-icon.pink, .metric-alert) {
+  color: var(--danger);
+  background: var(--danger-bg);
+}

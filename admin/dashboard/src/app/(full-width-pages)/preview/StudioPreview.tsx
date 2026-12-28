@@ -2,38 +2,56 @@
 
 import { staffRequest, staffHeaders, signInAgain } from '@/lib/staff'
 import { useEffect, useState } from 'react'
+import { Player } from '@game/Player'
+import { useSettings } from '@game/ui/useSettings'
+import { setVoiceSession } from '@/voice/player'
+import type { Script } from '@game/story/progress'
+import { valid } from '@shared/schema'
+import type { Project } from '@/components/workspace/model'
 
 export default function StudioPreview() {
-  const [failed, setFailed] = useState(false)
+  const [script, setScript] = useState<Script>()
+  const [failed, fail] = useState(false)
+  const prefs = useSettings()
   useEffect(() => {
-    const controller = new AbortController()
-    const { signal } = controller
-    void Promise.all([import('@game/main.js'), import('@/voice/player.js'), staffRequest('')])
-      .then(([{ initGame }, voice]) => {
-        voice.setVoiceSession(staffHeaders)
-        if (!signal.aborted) return initGame(signal, (path: string) => staffRequest(path))
-      })
-      .catch((error: unknown) => {
-        if (!signal.aborted && error instanceof Error && 'status' in error && error.status === 401) {
-          signInAgain()
-          return
-        }
-        if (!signal.aborted) setFailed(true)
-      })
-    return () => controller.abort()
+    let active = true
+    setVoiceSession(staffHeaders)
+    async function load() {
+      const params = new URLSearchParams(location.search)
+      const id = params.get('preview')
+      if (id && !/^[\w-]+$/.test(id)) throw Error()
+      const doc = id ? (await staffRequest<Project>('/projects/' + id)).doc : await staffRequest('/sandbox')
+      if (!valid(doc)) throw Error()
+      if (active) setScript({ doc, published: false, projectId: id ?? undefined })
+    }
+    load().catch((error) => {
+      if (!active) return
+      if (error.status === 401) signInAgain()
+      else fail(true)
+    })
+    return () => {
+      active = false
+      setVoiceSession(() => ({}))
+    }
   }, [])
+  function quit() {
+    const id = script?.doc && script.projectId
+    location.assign(id ? '/admin?project=' + encodeURIComponent(id) : '/admin/studio')
+  }
   return (
     <>
       <a className="skip" href="#main">
         Đến nội dung chính
       </a>
       <div id="root">
-        <div className="waiting" role="status">
-          {failed ? <a href="/">Chưa mở được Dấu Chân. Bấm để thử lại.</a> : 'Đang mở Dấu Chân…'}
-        </div>
+        {script ? (
+          <Player source={script} prefs={prefs} quit={quit} />
+        ) : (
+          <div className="waiting" role="status">
+            {failed ? <a href="/admin">Chưa mở được kịch bản. Về quản trị</a> : 'Đang mở Dấu Chân…'}
+          </div>
+        )}
       </div>
-      <dialog id="modal" aria-labelledby="modal-title" />
-      <div id="toast" role="status" aria-live="polite" />
     </>
   )
 }

@@ -8,6 +8,5 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src/', import.meta.url)),
     },
   },
-  test: { include: ['src/**/*.test.{js,ts,tsx}'] },
+  test: { include: ['src/**/*.test.{ts,tsx}'] },
 })
-
