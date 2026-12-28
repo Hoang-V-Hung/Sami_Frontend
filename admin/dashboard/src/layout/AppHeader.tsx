@@ -3,7 +3,6 @@ import { ThemeToggleButton } from '@/components/common/ThemeToggleButton'
 import NotificationDropdown from '@/components/header/NotificationDropdown'
 import UserDropdown from '@/components/header/UserDropdown'
 import { useSidebar } from '@/context/SidebarContext'
-import Image from 'next/image'
 
 import React, { useState } from 'react'
 
@@ -53,12 +52,7 @@ const AppHeader: React.FC = () => {
                 />
               </svg>
             )}
-            {/* Cross Icon */}
           </button>
-
-          <a href="/admin" className="flex min-w-0 items-center gap-2 lg:hidden">
-
-          </a>
 
           <button
             onClick={toggleApplicationMenu}

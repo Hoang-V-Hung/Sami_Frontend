@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 export const labels = {
   voice: 'Tự đọc lời kể và lời thoại',
-  balloons: 'Bong bóng lời thoại',
   print: 'Hiện lần lượt từng từ',
   sound: 'Âm thanh khi bấm',
   type: 'Chữ lớn trong câu chuyện',
@@ -12,7 +11,6 @@ export type Settings = Record<keyof typeof labels, boolean>
 export function useSettings() {
   const [values, set] = useState<Settings>({
     voice: true,
-    balloons: true,
     print: true,
     sound: false,
     type: false,

@@ -5,8 +5,7 @@
 .player-cutout.faded {
   filter: brightness(0.78) saturate(0.7);
 }
-.scene-dialog .spoken,
-.quote-box .spoken {
+.scene-dialog .spoken {
   font-family: inherit;
   font-weight: 700;
   color: var(--marine);
@@ -62,118 +61,11 @@
   gap: 10px;
   justify-content: space-between;
 }
-@keyframes speak {
-  from {
-    transform: scaleY(0.33);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
 .voice-note {
   font-size: 0.92rem;
   background: #e9f4f4;
   padding: 11px 13px;
   border-radius: 10px;
-}
-.quote-box {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 29%;
-  transform: translate(-50%, -50%);
-  background: var(--paper);
-  padding: 30px 25px 23px;
-  border: 2.5px solid var(--marine);
-  border-radius: 25px;
-  box-shadow:
-    0 5px 0 var(--marine),
-    0 11px 19px #12283a29;
-  width: min(28vw, 430px);
-  animation: pop-in 0.23s ease-out;
-  display: grid;
-}
-@keyframes pop-in {
-  from {
-    transform: translate(-50%, -46%) scale(0.96);
-  }
-}
-.quote-box .speaker {
-  position: absolute;
-  top: -26px;
-  left: 20px;
-  background: #ffcf46;
-  border: 2px solid var(--marine);
-  box-shadow: 0 2px 0 var(--marine);
-  border-radius: 15px;
-  color: var(--marine);
-  padding: 6px 23px;
-  font-size: 1.1rem;
-  text-align: center;
-  font-weight: 800;
-  transform: rotate(-3deg);
-}
-.quote-box.who-1 .speaker {
-  background: #85e3d4;
-  left: auto;
-  right: 20px;
-  transform: rotate(3deg);
-}
-.quote-box:before,
-.quote-box:after {
-  position: absolute;
-  content: '';
-  width: 0;
-  height: 0;
-  top: 57%;
-  border-top: 5px solid transparent;
-  border-bottom: 20px solid transparent;
-  border-right: 28px solid var(--marine);
-  left: -28px;
-}
-.quote-box:after {
-  left: -20px;
-  border-top-width: 4px;
-  border-bottom-width: 16px;
-  border-right: 22px solid var(--paper);
-  margin-top: 1px;
-}
-.quote-box.who-1:before,
-.quote-box.who-1:after {
-  transform: scaleX(-1);
-  left: auto;
-  right: -28px;
-}
-.quote-box.who-1:after {
-  right: -20px;
-}
-.quote-box .spoken {
-  text-align: center;
-  font-size: clamp(1.23rem, 1.82vw, 1.66rem);
-  line-height: 1.38;
-  text-wrap: balance;
-  -webkit-text-stroke: 0.012em;
-}
-.large .quote-box .spoken {
-  font-size: 1.65rem;
-}
-.balloon-mode .scene-dialog {
-  padding: 16px 26px;
-}
-.balloon-mode .player-cutout {
-  height: min(95%, 40vw, 72dvh);
-}
-.balloon-mode .player-cutout.left {
-  left: 4%;
-}
-.balloon-mode .player-cutout.right {
-  right: 4%;
-}
-.balloon-mode .performers {
-  width: min(100%, 1280px);
-}
-.balloon-mode .quote-box {
-  top: 35%;
 }
 .scene-2 .performers,
 .scene-4 .performers {
@@ -182,68 +74,6 @@
 .scene-2 .scene-dialog,
 .scene-4 .scene-dialog {
   width: min(100%, 1110px);
-}
-.balloon-mode .player-cutout {
-  max-height: 680px;
-}
-@media (min-width: 851px) and (max-aspect-ratio: 1.24/1) {
-  .balloon-mode .quote-box {
-    top: 45%;
-  }
-}
-@media (max-width: 850px) and (orientation: portrait) {
-  .balloon-mode .quote-box {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    margin: 48px auto 0;
-    width: min(88%, 440px);
-    padding: 21px 17px 16px;
-    animation: rise 0.2s;
-  }
-  .quote-box:before,
-  .quote-box:after,
-  .quote-box.who-1:before,
-  .quote-box.who-1:after {
-    top: auto;
-    left: 24%;
-    bottom: -24px;
-    transform: none;
-    border: 0;
-    border-left: 9px solid transparent;
-    border-right: 13px solid transparent;
-    border-top: 24px solid var(--marine);
-  }
-  .quote-box:after,
-  .quote-box.who-1:after {
-    bottom: -16px;
-    border-top: 19px solid var(--paper);
-    margin: 0;
-  }
-  .quote-box.who-1:before,
-  .quote-box.who-1:after {
-    left: 73%;
-    right: auto;
-  }
-  .quote-box .speaker {
-    top: -22px;
-    font-size: 1rem;
-    padding: 5px 20px;
-  }
-  .balloon-mode .player-cutout {
-    height: min(95%, 69vw, 64vh);
-  }
-  .balloon-mode .player-cutout.left {
-    left: 0;
-  }
-  .balloon-mode .player-cutout.right {
-    right: 0;
-  }
-  .balloon-mode .performers {
-    min-height: 162px;
-    max-height: min(81vw, 53dvh);
-  }
 }
 @media (max-width: 750px) {
   .visual-novel .play-hud {
@@ -298,14 +128,6 @@
   .scene-4 .dialog-actions .btn {
     flex: 1;
   }
-  .balloon-mode .scene-dialog {
-    padding: 13px 11px;
-  }
-  .balloon-mode .dialog-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: 5px;
-  }
   .scene-2 .dialog-actions .btn {
     font-size: 0.95rem !important;
     padding: 9px !important;
@@ -313,8 +135,7 @@
   .scene-2 .dialog-actions .btn.text svg {
     display: none;
   }
-  .scene-dialog .spoken,
-  .quote-box .spoken {
+  .scene-dialog .spoken {
     font-size: 1.17rem;
   }
   .scene-dialog .word-reveal {
@@ -334,26 +155,6 @@
   }
   .play-hud .scene-status .chapter-track {
     margin: 5px 0 0;
-  }
-  .balloon-mode .quote-box {
-    width: 31vw;
-    top: 40%;
-    padding: 17px 9px 13px;
-  }
-  .quote-box .spoken {
-    font-size: 1.05rem;
-  }
-  .quote-box .speaker {
-    top: -22px;
-    min-width: 0;
-    padding: 3px 16px;
-    font-size: 1rem;
-  }
-  .balloon-mode .scene-dialog {
-    padding: 9px 18px;
-  }
-  .balloon-mode .player-cutout {
-    height: min(91%, 38vw);
   }
   .scene-2 .performers {
     min-height: 158px;

@@ -26,7 +26,7 @@ export function sceneForm(ctx: Editor, k = 'metadata', from = -2) {
    create
      ? `<label class="row inherit"><input type="checkbox" checked id="inherit">Dùng lại nền và nhân vật của cảnh ${seq(ctx, ctx.id)}</label><p>${from >= 0 ? 'Tự nối phương án ' + letter(from) + ' đến cảnh mới.' : from === -1 ? (s.to ? 'Chèn giữa cảnh này và cảnh đích hiện tại.' : 'Nối tự động từ cảnh ' + seq(ctx, ctx.id) + ' đến cảnh mới.') : 'Bạn có thể nối cảnh mới trong phần Lựa chọn hoặc Nối cảnh.'}</p>`
      : `<label class="field">Vị trí trong danh sách<select id="position">${list(ctx)
-         .map((e, i) => option(i, i === 0 ? '01 · Mở đầu' : pad(i + 1), list(ctx).indexOf(s)))
+         .map((_, i) => option(i, i === 0 ? '01 · Mở đầu' : pad(i + 1), list(ctx).indexOf(s)))
          .join(
            '',
          )}</select></label><p>Thứ tự danh sách không thay đổi các liên kết. Cảnh 01 luôn mở đầu câu chuyện.</p>`
@@ -38,7 +38,7 @@ export function sceneForm(ctx: Editor, k = 'metadata', from = -2) {
   ctx.$('#stitle').focus()
 }
 
-export function freshId(ctx: Editor) {
+function freshId(ctx: Editor) {
   return Math.max(...list(ctx).map((s) => s.id)) + 1
 }
 

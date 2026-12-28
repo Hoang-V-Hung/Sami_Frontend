@@ -3,20 +3,6 @@
   bottom: auto;
   height: 170%;
 }
-.studio-editor .speech {
-  text-wrap: balance;
-}
-@container (max-width:455px) {
-  .studio-editor .speech,
-  .studio-editor .speech.n {
-    max-height: none;
-    overflow: visible;
-  }
-  .studio-editor .speech.r:after,
-  .studio-editor .speech.l:after {
-    top: calc(100% - 9px);
-  }
-}
 @media (max-height: 675px) {
   .studio-editor #desk:not(.graph) .work {
     margin-top: 3px;

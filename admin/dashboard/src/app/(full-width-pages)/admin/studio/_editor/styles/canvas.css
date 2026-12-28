@@ -99,59 +99,6 @@
 .studio-editor .art .chosen {
   filter: drop-shadow(1px 0 1px white) drop-shadow(-1px 0 2px #6e4cff);
 }
-.studio-editor .speech {
-  position: absolute;
-  top: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 38.5%;
-  background: #fff;
-  border: 1px solid #4b392815;
-  box-shadow: 0 4px 14px #42351124;
-  padding: 2.2cqw 3cqw 2.5cqw;
-  border-radius: 3.1cqw;
-  color: #26233d;
-  line-height: 1.42;
-  font-size: clamp(0.9rem, 2.7cqw, 1.28rem);
-  font-weight: 600;
-  letter-spacing: -0.022em;
-  overflow-wrap: anywhere;
-}
-.studio-editor .speech strong {
-  display: block;
-  font-size: 0.86em;
-  letter-spacing: 0.01em;
-  color: var(--v);
-  margin-bottom: 0.45cqw;
-}
-.studio-editor .speech.r:after,
-.studio-editor .speech.l:after {
-  content: '';
-  position: absolute;
-  right: 1%;
-  top: calc(100% - 3cqw);
-  width: 4.5cqw;
-  height: 4.8cqw;
-  background: white;
-  clip-path: polygon(0 0, 75% 0, 100% 100%, 34% 60%);
-}
-.studio-editor .speech.l:after {
-  right: auto;
-  left: 1%;
-  transform: scaleX(-1);
-}
-.studio-editor .speech.n {
-  width: 49%;
-  text-align: center;
-  font-size: clamp(0.86rem, 2.45cqw, 1.18rem);
-}
-.studio-editor .speech:not(.n) span {
-  position: relative;
-  z-index: 1;
-}
-.studio-editor .art:not(.live) .speech:hover {
-  outline: 2px solid #815cf2;
-}
 .studio-editor .responses {
   display: grid;
   gap: 10px;
@@ -167,12 +114,25 @@
   cursor: text;
 }
 .studio-editor .narrate {
-  padding: 18px 24px 0;
-  line-height: 1.55;
+  padding: clamp(14px, 2.8cqw, 22px) clamp(18px, 3.65cqw, 32px);
+  background: #f8f7ff;
+  border-bottom: 1px solid #e9e4ff;
+  color: #26233d;
+  font-size: clamp(1rem, 2.6cqw, 1.18rem);
+  line-height: 1.5;
   overflow-wrap: anywhere;
+}
+.studio-editor .narrate strong {
+  display: block;
+  color: var(--v);
+  font-size: 0.86em;
+  margin-bottom: 4px;
 }
 .studio-editor .narrate[data-do] {
   cursor: text;
+}
+.studio-editor .narrate[data-do]:hover {
+  box-shadow: inset 0 0 0 2px #815cf2;
 }
 .studio-editor .answer {
   border: 1px solid #dde0eb;

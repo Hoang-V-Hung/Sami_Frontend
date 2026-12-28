@@ -8,9 +8,6 @@
 .studio-editor .mobile .art {
   aspect-ratio: 1.55;
 }
-.studio-editor .mobile .speech {
-  font-size: 0.85rem;
-}
 .studio-editor .mobile .responses {
   padding: 20px 18px 22px;
   gap: 12px;
@@ -22,13 +19,6 @@
 @container (max-width:455px) {
   .studio-editor .art {
     aspect-ratio: 1.55;
-  }
-  .studio-editor .speech,
-  .studio-editor .speech.n {
-    padding: 10px 10px 12px;
-    font-size: 0.83rem;
-    max-height: 85%;
-    overflow: auto;
   }
   .studio-editor .answer {
     padding: 9px;

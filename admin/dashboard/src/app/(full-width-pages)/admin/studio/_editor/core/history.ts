@@ -3,7 +3,7 @@ import { type Editor, type Snapshot } from './context'
 import { save } from '../data/persistence'
 import { render } from '../view/render'
 
-export function state(ctx: Editor) {
+function state(ctx: Editor) {
   return { doc: clone(ctx.doc), id: ctx.id, line: ctx.line, tab: ctx.tab }
 }
 

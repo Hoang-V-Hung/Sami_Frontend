@@ -17,8 +17,7 @@ dialog::backdrop {
   background: #152d415e;
   backdrop-filter: blur(3px);
 }
-dialog header,
-dialog footer {
+dialog header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,12 +25,6 @@ dialog footer {
   padding: 13px 20px;
   border-bottom: 1px solid var(--line);
   flex: none;
-}
-dialog footer {
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
-  justify-content: flex-end;
-  flex-wrap: wrap;
 }
 dialog .modal-body {
   padding: 20px;
@@ -59,43 +52,12 @@ dialog .modal-body {
   opacity: 1;
   transform: translate(-50%, 0);
 }
-@media (max-width: 1250px) {
-  .props {
-    padding: 11px;
-  }
-}
 @media (max-width: 1050px) {
-  .main {
-    padding: 24px;
-  }
-  #side {
-    position: fixed;
-    inset: 0 auto 0 0;
-    height: 100%;
-    width: min(300px, 90vw);
-    box-shadow: 0 8px 42px #172c3f33;
-    display: none;
-  }
   .login-view {
     margin: 25px 18px;
   }
 }
 @media (max-width: 760px) {
-  .main,
-  .staff .main {
-    padding: 18px 14px;
-    gap: 17px;
-  }
-  .panel,
-  .staff .panel {
-    padding: 17px;
-  }
-  .bubble {
-    font-size: 0.83rem;
-    padding: 9px;
-    border-radius: 12px;
-    width: 41%;
-  }
   .answer {
     font-size: 1rem;
     padding: 11px;
@@ -131,12 +93,6 @@ dialog .modal-body {
   .login-form {
     padding: 22px;
     gap: 16px;
-  }
-  .props {
-    padding: 15px;
-  }
-  .setting p {
-    font-size: 0.85rem;
   }
   .switch {
     height: 32px;

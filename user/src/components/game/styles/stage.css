@@ -194,8 +194,7 @@ body .scene-dialog .btn.primary:not(:disabled):hover {
     background 0.15s,
     transform 0.16s;
 }
-.scene-dialog .answer.selected,
-.scene-dialog .person-option.selected {
+.scene-dialog .answer.selected {
   border-color: var(--marine) !important;
   background: #ffedac !important;
   box-shadow: 0 2px var(--marine);
@@ -282,10 +281,6 @@ body.page-login {
   justify-self: start;
   align-self: flex-start;
   margin: -6px 0 -5px -8px;
-}
-.page-login .login-form .caption {
-  font-size: 0.88rem;
-  margin: 0;
 }
 .page-login .login-caption {
   font-size: 1.4rem;

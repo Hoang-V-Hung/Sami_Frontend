@@ -41,17 +41,6 @@ export function Stage(props: Props) {
       ? [{ who: p.role === 'minh' ? 0 : 1, x: 50, size: 100 }]
       : scene.cast
   const speaker = cast.find((v) => v.who === who)
-  const bubble = !!(
-    settings.balloons &&
-    speaker &&
-    !choice &&
-    !clear &&
-    !thinking &&
-    !line?.inner &&
-    line &&
-    line.text.length < 78 &&
-    (doc || cast.length === 2)
-  )
   const saying = (
     <Dialogue
       key={speech.key}
@@ -187,7 +176,7 @@ export function Stage(props: Props) {
             : 'Tiếp tục'
     copy = (
       <>
-        {!bubble && saying}
+        {saying}
         {choice && (
           <>
             <h2>{scene.question}</h2>
@@ -222,24 +211,10 @@ export function Stage(props: Props) {
     )
   }
   return (
-    <main
-      id="main"
-      className={
-        'visual-novel ' +
-        (book ? 'long-play' : 'draft-game') +
-        ' scene-' +
-        state +
-        (bubble ? ' balloon-mode' : '')
-      }
-    >
+    <main id="main" className={'visual-novel ' + (book ? 'long-play' : 'draft-game') + ' scene-' + state}>
       <div className={'set-back bg' + scene.bg} aria-hidden="true" />
       {header}
       <div className={'stage-floor ' + (clear ? 'clear-floor' : '')}>
-        {bubble && (
-          <section className={'quote-box who-' + (speaker!.x > 50 ? 1 : 0)} aria-live="polite">
-            {saying}
-          </section>
-        )}
         <div className="performers" aria-hidden="true">
           {!clear &&
             cast.map((a, i) => (

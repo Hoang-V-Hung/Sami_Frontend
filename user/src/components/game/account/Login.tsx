@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { loadFamily, loginDemo, type Account, type Family } from '../../../lib/api/game'
-import { Brand, Button } from '../ui/Controls'
+import { Button } from '../ui/Controls'
 
 export interface Household {
   user: Account
@@ -40,7 +40,6 @@ export function Login({
         <div className="login-caption">Một bước nhỏ để hiểu nhau hơn.</div>
       </div>
       <section className="login-form">
-        <Brand />
         <Button kind="text" onClick={back} icon="home">
           Về màn hình chính
         </Button>

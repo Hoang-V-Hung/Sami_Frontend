@@ -1,5 +1,4 @@
 import type { StudioDoc } from '@shared/model'
-export const roleNames = { editor: 'Biên tập viên', reviewer: 'Kiểm duyệt viên', admin: 'Quản trị viên' }
 export const menu = { editor: 'Kịch bản', reviewer: 'Thẩm định', admin: 'Nội dung' }
 export const roleIcon = { editor: 'edit', reviewer: 'shield', admin: 'file' } as const
 export const states = {
@@ -30,7 +29,7 @@ export const confirmations = {
   unpublish: ['Thu hồi', 'Người chơi sẽ không thể mở kịch bản này cho đến khi bạn xuất bản lại.'],
   revise: ['Mở lại để sửa', 'Kịch bản trở về bản nháp và cần được kiểm duyệt lại trước khi xuất bản.'],
 }
-export type Role = keyof typeof roleNames
+export type Role = keyof typeof menu
 export type Status = keyof typeof states
 export type Page = 'home' | 'cms' | 'backlog' | 'support'
 export type Metadata = { title: string; summary: string }

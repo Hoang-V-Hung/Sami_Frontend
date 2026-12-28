@@ -3,7 +3,7 @@ import { bookQuestion } from '@shared/narration'
 
 export type Script =
   { book: Book; doc?: never } | { doc: StudioDoc; book?: never; projectId?: string; published: boolean }
-export interface Step {
+interface Step {
   role: Role
   option: number
   result: number

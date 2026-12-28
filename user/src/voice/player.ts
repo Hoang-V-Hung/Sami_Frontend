@@ -55,9 +55,6 @@ export function stopLine() {
   current?.abort()
   current = null
 }
-export function isPlaying() {
-  return Boolean(current)
-}
 
 function play(audio: HTMLAudioElement, signal: AbortSignal, onReady: (seconds: number) => void) {
   return new Promise<boolean>((resolve) => {

@@ -17,9 +17,6 @@
   .game-head .game-tools {
     gap: 6px;
   }
-  .game-head .game-stamp {
-    font-size: 1.18rem;
-  }
   .title-screen .game-tools .user-pill {
     font-size: 0.9rem !important;
   }
@@ -50,13 +47,6 @@
   }
   .game-head {
     padding-top: 10px;
-  }
-  .title-screen .side-choices .menu-choice:not(.gold) {
-    font-size: 0.95rem;
-    padding: 8px;
-    gap: 5px;
-    min-height: 45px;
-    border-radius: 15px;
   }
   .menu-choice.gold {
     min-height: 51px;
@@ -120,10 +110,6 @@
   }
   .game-title .menu-choice.gold {
     font-size: 1.18rem;
-  }
-  .title-screen .side-choices .menu-choice:not(.gold) {
-    padding: 8px;
-    gap: 6px;
   }
 }
 .quiet *,

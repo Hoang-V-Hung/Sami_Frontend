@@ -17,9 +17,6 @@
   gap: 12px;
   border-bottom: 1px solid var(--line);
 }
-.setting p {
-  font-size: 0.9rem;
-}
 .switch {
   width: 56px;
   min-width: 56px;
@@ -74,8 +71,7 @@ label {
   gap: 8px;
 }
 input:not([type='checkbox']):not([type='range']),
-select,
-textarea {
+select {
   padding: 11px 12px;
   border: 1px solid #aebdb7;
   border-radius: 10px;
@@ -85,14 +81,6 @@ textarea {
   font-size: 0.95rem;
   font-weight: 400;
   min-width: 0;
-}
-input[type='range'] {
-  width: 100%;
-  accent-color: var(--brand);
-  min-height: 35px;
-}
-textarea {
-  resize: vertical;
 }
 select {
   appearance: auto;
@@ -198,46 +186,4 @@ select {
   border: 1px solid #b65257;
   border-radius: 8px;
   font-size: 0.9rem;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 0.9rem;
-  text-align: left;
-  background: white;
-}
-th,
-td {
-  padding: 13px 15px;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
-}
-th {
-  background: #f0f3f8;
-  color: #41516b;
-  font-size: 0.84rem;
-  font-weight: 650;
-  white-space: nowrap;
-}
-tr:last-child td {
-  border-bottom: 0;
-}
-td p,
-td small {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.82rem;
-}
-td b {
-  font-size: 0.9rem;
-}
-td .btn {
-  white-space: nowrap;
-}
-.props {
-  padding: 15px;
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  min-width: 0;
 }

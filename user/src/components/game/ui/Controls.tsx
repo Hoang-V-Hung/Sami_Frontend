@@ -41,9 +41,6 @@ export function Avatar({ who }: { who: number }) {
     </span>
   )
 }
-export function Brand() {
-  return <span className="game-stamp"></span>
-}
 
 export function Modal({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)

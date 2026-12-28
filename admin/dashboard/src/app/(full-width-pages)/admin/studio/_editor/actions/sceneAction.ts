@@ -12,7 +12,7 @@ import { redraw } from '../view/canvas'
 import { type Editor } from '../core/context'
 import { type Scene, type SceneKind } from '@shared/model'
 
-export function sceneAction(ctx: Editor, k: string, x: string, y: string, i: number, s: Scene) {
+export function sceneAction(ctx: Editor, k: string, i: number, s: Scene) {
   switch (k) {
     case 'rename':
     case 'metadata':

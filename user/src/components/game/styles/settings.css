@@ -28,9 +28,6 @@
   line-height: 1.35;
   color: #325669;
 }
-#cast-status:empty {
-  display: none;
-}
 .cast-avatar {
   background: #bde3f5;
   color: #0d4055;

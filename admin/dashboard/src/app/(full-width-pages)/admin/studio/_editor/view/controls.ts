@@ -36,7 +36,6 @@ const icons: Record<string, string> = {
   move: 'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3',
   fit: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
   warn: 'M12 3 2 21h20zM12 10v4m0 3v.2',
-  flag: 'M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0',
   pin: 'M4 4h16v16H4zM4 9h16m-5 0v11',
 }
 export function ic(k: string, n = 18) {

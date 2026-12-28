@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Avatar, Button, Brand } from '../ui/Controls'
+import { Avatar, Button } from '../ui/Controls'
 import { Icon } from '../ui/Icon'
 import { Tools } from '../ui/Settings'
 import type { Preferences } from '../ui/useSettings'
@@ -26,9 +26,6 @@ export function Intermission({ screen, script, prefs, go, quit }: Props) {
   return (
     <div className="world-screen">
       <header className="game-head">
-        <button className="back-home" aria-label="12 Giây · Trang chính" onClick={quit}>
-          <Brand />
-        </button>
         <Tools prefs={prefs}>{back}</Tools>
       </header>
       <main id="main" className="world-content">

@@ -156,7 +156,6 @@ it('stopping during prefetch never starts the old line', async () => {
   player.prepareLine(-1, opening, options)
   const playing = player.playLine(-1, opening, options)
   player.stopLine()
-  expect(player.isPlaying()).toBe(false)
   expect(await playing).toBe(false)
   expect(sources).toHaveLength(0)
 })
@@ -173,7 +172,7 @@ it('prepares a line once without playing it and rechecks access on playback', as
     Prefer: 'return=minimal',
     Authorization: 'Bearer private',
   })
-  expect(player.isPlaying()).toBe(false)
+  expect(sources).toHaveLength(0)
   fetchSpeech.mockResolvedValueOnce(new Response(null, { status: 403 }))
   expect(await player.playLine(-1, opening, options)).toBe(false)
   expect(sources).toEqual([])

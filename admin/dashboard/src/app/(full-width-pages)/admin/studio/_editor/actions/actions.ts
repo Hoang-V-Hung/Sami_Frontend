@@ -98,7 +98,7 @@ export function bindActions(ctx: Editor) {
       case 'bg':
       case 'person':
       case 'hide':
-        return sceneAction(ctx, k, x, y, i, s)
+        return sceneAction(ctx, k, i, s)
     }
   })
 }

@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useState, type FormEvent } from 'react'
 import { useTheme } from '@/context/ThemeContext'
 import { loginStaff } from '@/lib/staff'
@@ -62,10 +61,7 @@ export default function SignInForm() {
   return (
     <section className="flex w-full flex-1 flex-col justify-center px-6 py-8 sm:px-8 lg:w-1/2">
       <div className="mx-auto w-full max-w-md">
-        <div className="mb-8 flex items-center justify-between lg:mb-0">
-          <div className="flex items-center gap-3 text-lg font-bold text-gray-900 dark:text-white lg:hidden">
-
-          </div>
+        <div className="mb-8 flex items-center justify-end lg:mb-0">
           <button
             type="button"
             aria-label={theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối'}

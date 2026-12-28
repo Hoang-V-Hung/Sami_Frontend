@@ -30,7 +30,7 @@ export async function speak(ctx: Editor, line: Scene['lines'][number], manual = 
   if (ctx.dlg.open && target) target.textContent = 'Đang tạo giọng VieNeu…'
   if (manual && !ctx.dlg.open) note(ctx, 'Đang tạo giọng VieNeu…')
   const ok = await playLine(line.who, line.text, {
-    caption: manual ? null : ctx.dlg.querySelector('.speech, .narrate'),
+    caption: manual ? null : ctx.dlg.querySelector('.narrate'),
     onError: (message) => {
       msg = message
     },

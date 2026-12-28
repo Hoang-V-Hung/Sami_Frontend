@@ -19,22 +19,25 @@ export function tools(ctx: Editor) {
  <div class="grow"></div>${ctx.mode === 'edit' ? `<div class="segment devices">${btn('desktop', 'screen', '', ctx.phone ? '' : 'sel', 'Khung máy tính')}${btn('phone', 'phone', '', ctx.phone ? 'sel' : '', 'Khung điện thoại')}</div>${btn('config', 'pin', '', 'onlyright border', 'Chỉnh sửa cảnh')}` : btn('smaller', 'minus', '', '', 'Thu nhỏ') + btn('fit', 'fit', '', '', 'Vừa màn hình') + btn('bigger', 'add', '', '', 'Phóng to')}`
 }
 
-export function artwork(ctx: Editor, s: Scene, i: number, play = false) {
-  const l = s.lines[i],
-    who = l.who,
-    person = s.cast.find((a) => a.who === who)
-  const long =
-      l.text.length > (who === -1 ? 44 : ctx.phone || window.innerWidth < 560 ? 48 : 74) ||
-      s.cast.some((a) => Math.abs(50 - a.x) < 18),
-    dir = person ? (person.x >= 50 ? 'r' : 'l') : 'n'
-  return `<div class="scenery art bg${s.bg} ${play ? 'live' : ''}" ${play ? '' : 'data-do="backdrop"'}>${s.cast.map((a) => sprite(ctx, a, !play && ctx.tab === 'visual' && ctx.actor === a.who)).join('')}
- ${!long ? `<div class="speech ${dir}" ${play ? '' : 'data-do="words"'}>${who !== -1 ? `<strong>${esc(ctx.names[who])}</strong>` : ''}<span>${esc(l.text || (play ? '…' : 'Nhập lời thoại…'))}</span></div>` : ''}</div>
- ${long ? `<div class="narrate" ${play ? '' : 'data-do="words"'}>${who !== -1 ? `<b>${esc(ctx.names[who])} </b>` : ''}${esc(l.text)}</div>` : ''}`
+function artwork(ctx: Editor, s: Scene, play: boolean) {
+  const actors = s.cast
+    .map((actor) => sprite(ctx, actor, !play && ctx.tab === 'visual' && ctx.actor === actor.who))
+    .join('')
+  return `<div class="scenery art bg${s.bg} ${play ? 'live' : ''}" ${play ? '' : 'data-do="backdrop"'}>${actors}</div>`
+}
+
+function dialogue(ctx: Editor, line: Scene['lines'][number], play: boolean) {
+  const name = line.who === -1 ? ctx.doc.casting?.[-1]?.label || 'Người kể' : ctx.names[line.who]
+  const text = line.text || (play ? '…' : 'Nhập lời thoại…')
+  return `<div class="narrate" ${play ? '' : 'data-do="words"'}><strong>${esc(name)}</strong>${esc(text)}</div>`
 }
 
 export function frame(ctx: Editor, s: Scene, i: number, play = false) {
   const show = i === s.lines.length - 1
-  return `<div class="frame ${ctx.phone ? 'mobile' : ''}">${artwork(ctx, s, i, play)}<div class="responses">
+  return `<div class="frame ${ctx.phone ? 'mobile' : ''}">
+ ${artwork(ctx, s, play)}
+ ${dialogue(ctx, s.lines[i], play)}
+ <div class="responses">
  ${
    show && s.type === 'choice'
      ? `<h3 ${play ? '' : 'data-do="question"'}>${esc(s.question || 'Nhập câu hỏi…')}</h3>

@@ -166,16 +166,12 @@ const AppSidebar: React.FC = () => {
       onMouseEnter={() => !isExpanded && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className={`py-8 flex  ${!isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start'}`}>
-        <a href="/admin" className="flex items-center gap-3">
-          {isExpanded || isHovered || isMobileOpen ? (
-            <>
-
-            </>
-          ) : (
-            <Image src="/favicon.svg" unoptimized alt="Logo" width={32} height={32} />
-          )}
-        </a>
+      <div className="flex justify-center py-8">
+        {!isExpanded && !isHovered && !isMobileOpen && (
+          <a href="/admin" aria-label="Trang quản trị">
+            <Image src="/favicon.svg" unoptimized alt="" width={32} height={32} />
+          </a>
+        )}
       </div>
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
         <nav className="mb-6">

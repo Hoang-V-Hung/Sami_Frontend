@@ -5,7 +5,7 @@ import { type Editor } from '../core/context'
 import { sprite } from './canvas'
 import { type Scene } from '@shared/model'
 
-export function target(ctx: Editor, to: number, i = -1) {
+function target(ctx: Editor, to: number, i = -1) {
   return `<div class="destination">${ic('fork', 17)}<select data-field="to:${i}" aria-label="Cảnh đích ${i >= 0 ? letter(i) : ''}">${option(0, 'Chọn cảnh đích', to)}${list(
     ctx,
   )
@@ -16,7 +16,7 @@ export function target(ctx: Editor, to: number, i = -1) {
     )}${option(-1, '＋ Tạo cảnh đích mới', to)}</select>${btn('scene:' + to, 'go', '', 'mini', 'Mở cảnh đích', find(ctx, to) ? '' : 'disabled')}</div>`
 }
 
-export function linkPanel(ctx: Editor, s: Scene) {
+function linkPanel(ctx: Editor, s: Scene) {
   if (s.type === 'end')
     return `<h3>Kết thúc tình huống</h3><p>Trẻ có thể suy ngẫm hoặc bỏ qua câu hỏi. Cả hai cách đều dẫn đến bước bàn giao thiết bị cho phụ huynh.</p>${btn('words', 'pen', 'Sửa câu hỏi', 'border wide')}${btn('guide', 'book', 'Hướng dẫn phụ huynh', 'border wide')}`
   if (s.type !== 'choice')
@@ -27,7 +27,7 @@ export function linkPanel(ctx: Editor, s: Scene) {
  ${s.options.length < 6 ? btn('add-option', 'add', 'Thêm phương án', 'dashed wide') : ''}`
 }
 
-export function voicePanel(ctx: Editor, s: Scene) {
+function voicePanel(ctx: Editor, s: Scene) {
   return `${btn('voices', 'speaker', 'Thư viện giọng nói', 'border wide')}
    <div class="row"><strong>Lượt thoại</strong><small>${s.lines.length}</small></div>
  ${s.lines
@@ -43,7 +43,7 @@ export function voicePanel(ctx: Editor, s: Scene) {
  <p class="muted">Các lượt thoại dùng chung bối cảnh và nhân vật. Sau lượt cuối, người chơi mới thấy lựa chọn hoặc nút chuyển cảnh.</p>`
 }
 
-export function visualPanel(ctx: Editor, s: Scene) {
+function visualPanel(ctx: Editor, s: Scene) {
   const a = s.cast.find((a) => a.who === ctx.actor)
   return `<strong>Phông nền</strong><div class="bglist">${ctx.bgNames.map((v, i) => `<button data-do="bg:${i}" class="${s.bg === i ? 'picked' : ''}"><span class="scenery bg${i}"></span>${v}</button>`).join('')}</div>
  <strong>Nhân vật trong cảnh</strong>${ctx.names

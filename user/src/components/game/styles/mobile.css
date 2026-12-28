@@ -3,10 +3,6 @@
     padding: 16px 14px 0;
     gap: 7px;
   }
-  .game-head .game-stamp {
-    font-size: 1.35rem;
-    gap: 5px;
-  }
   .game-tools {
     gap: 8px;
   }

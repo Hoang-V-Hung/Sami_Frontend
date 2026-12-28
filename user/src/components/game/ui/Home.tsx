@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import type { Published } from '../../../lib/api/game'
-import { Brand, Button, Modal } from './Controls'
+import { Button, Modal } from './Controls'
 import { Icon } from './Icon'
 import { Tools } from './Settings'
 import type { Preferences } from './useSettings'
@@ -46,7 +46,6 @@ export function Home({ prefs, account, title, published, play, profile, info }: 
         ))}
       </div>
       <header className="game-head">
-        <Brand />
         <Tools prefs={prefs}>
           <button className="hud-icon" data-a="game-full" aria-label="Toàn màn hình" onClick={fullscreen}>
             <Icon name={full ? 'shrink' : 'expand'} />

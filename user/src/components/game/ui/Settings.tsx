@@ -94,7 +94,6 @@ export function SettingsDialog({
         </span>
       </button>
       <div className="voice-note">{status}</div>
-      {option('balloons')}
       {option('print')}
       {option('sound')}
       {option('type')}

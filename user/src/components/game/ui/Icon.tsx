@@ -18,7 +18,6 @@ const paths = {
   expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
   shrink: 'M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5',
   controller: 'M6 5h12q3 0 4 11 0 5-4 2l-2-2H8l-2 2q-4 3-4-2Q3 5 6 5zM6 11h4m-2-2v4m7-2h.1M18 9h.1',
-  plane: 'M3 11 22 3l-7 18-4-7-8-3zm8 3L22 3',
   info: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M12 11v6m0-10v.2',
 }
 export type IconName = keyof typeof paths

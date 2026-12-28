@@ -7,9 +7,6 @@
   font-size: 1.25rem;
   font-weight: 800;
 }
-.game-stamp {
-  white-space: nowrap;
-}
 .draft-game .player-cutout.draft-actor {
   left: clamp(10%, var(--at), 90%);
   transform: translateX(-50%) scale(var(--scale));
@@ -59,10 +56,6 @@
     gap: 6px;
     padding-inline: 12px;
   }
-  .title-screen .game-stamp {
-    font-size: 1.24rem;
-    gap: 5px;
-  }
   .game-head .game-tools .user-pill {
     min-height: 37px;
     font-size: 0.87rem;
@@ -79,7 +72,6 @@
   .game-head .game-tools {
     gap: 6px;
   }
-  .game-head .studio-link,
   .game-head .game-tools .hud-icon {
     width: 34px;
     min-height: 34px;
@@ -91,9 +83,6 @@
   }
 }
 @media (max-width: 365px) {
-  .title-screen .game-stamp i {
-    display: none;
-  }
   .title-screen .game-head {
     padding-inline: 8px;
   }
@@ -123,15 +112,6 @@
 @media (max-width: 520px) {
   .title-screen .game-tools .hud-icon[data-a='game-full'] {
     display: none;
-  }
-  .game-foot .edition-label {
-    display: none;
-  }
-  .game-foot .parent-text {
-    display: inline-block;
-  }
-  .game-foot .parent-text:first-letter {
-    text-transform: uppercase;
   }
   .game-foot .edition,
   .game-foot .btn.text {
