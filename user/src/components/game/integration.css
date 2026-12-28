@@ -1,0 +1,200 @@
+.waiting {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: var(--sky);
+  color: var(--marine);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.game-stamp {
+  white-space: nowrap;
+}
+.studio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 46px;
+  padding: 0 16px;
+  color: var(--marine);
+  text-decoration: none;
+  font-weight: 800;
+  background: #fffdf3ef;
+  border: 2px solid var(--marine);
+  border-radius: 28px;
+  box-shadow: 0 3px 0 var(--marine);
+  transition: transform 0.16s;
+}
+.studio-link:hover {
+  background: white;
+}
+.studio-link svg {
+  stroke-width: 2;
+}
+a.btn {
+  text-decoration: none;
+}
+.cover-long {
+  background-image: url('/game/school.webp');
+  background-position: 70% 55%;
+}
+.cover-social {
+  background-image: url('/game/friends.webp');
+  background-position: 45% 50%;
+}
+.cover-draft {
+  background-image: url('/game/locations.webp');
+  background-size: 120% auto;
+  background-position: 50% 0;
+}
+.draft-game .player-cutout.draft-actor {
+  left: clamp(10%, var(--at), 90%);
+  transform: translateX(-50%) scale(var(--scale));
+  transform-origin: center bottom;
+}
+.draft-game .scene-dialog,
+.draft-game .scene-status h1,
+.chapter-box h2,
+.invite-card,
+.guide-step {
+  overflow-wrap: anywhere;
+}
+.draft-game .scene-dialog {
+  max-height: 60dvh;
+  overflow: auto;
+}
+.draft-game .scene-status h1 {
+  max-width: min(42vw, 640px);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.draft-game .spoken {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.draft-game .scene-dialog h2 {
+  margin-top: 10px;
+}
+.draft-game .answers {
+  margin: 12px 0;
+}
+.draft-game .answer {
+  min-width: 0;
+}
+@media (max-width: 810px) {
+  .studio-link {
+    width: 42px;
+    min-height: 42px;
+    padding: 0;
+  }
+  .studio-link span {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .game-head .game-tools {
+    gap: 7px;
+  }
+  .game-head .studio-link,
+  .game-head .game-tools .hud-icon {
+    width: 37px;
+    min-height: 37px;
+    height: 37px;
+  }
+  .title-screen .game-head {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .title-screen .game-stamp {
+    font-size: 1.24rem;
+    gap: 5px;
+  }
+  .game-head .game-tools .user-pill {
+    min-height: 37px;
+    font-size: 0.87rem;
+    padding: 7px 10px;
+  }
+  .draft-game .scene-status h1 {
+    max-width: 48vw;
+  }
+}
+@media (max-width: 415px) {
+  .game-head .game-tools .user-pill svg {
+    display: none;
+  }
+  .game-head .game-tools {
+    gap: 6px;
+  }
+  .game-head .studio-link,
+  .game-head .game-tools .hud-icon {
+    width: 34px;
+    min-height: 34px;
+    height: 34px;
+  }
+  .game-head .game-tools .user-pill {
+    min-height: 34px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .title-screen .game-stamp i {
+    display: none;
+  }
+  .title-screen .game-head {
+    padding-inline: 8px;
+  }
+}
+.title-screen .game-head .game-tools {
+  flex-wrap: nowrap;
+}
+.title-screen .game-tools .user-pill {
+  white-space: nowrap;
+}
+.draft-game .scene-dialog .speaker {
+  position: static;
+  display: inline-block;
+  width: fit-content;
+  justify-self: start;
+  align-self: start;
+  margin-bottom: 0;
+  padding: 5px 17px;
+}
+.draft-game .scene-dialog {
+  padding-block: 18px;
+  gap: 10px;
+}
+.draft-game .scene-status h1 span {
+  margin-left: 0.5rem;
+}
+@media (max-width: 520px) {
+  .title-screen .game-tools .hud-icon[data-a='game-full'] {
+    display: none;
+  }
+  .game-foot .edition-label {
+    display: none;
+  }
+  .game-foot .parent-text {
+    display: inline-block;
+  }
+  .game-foot .parent-text:first-letter {
+    text-transform: uppercase;
+  }
+  .game-foot .edition,
+  .game-foot .btn.text {
+    white-space: nowrap;
+  }
+  .title-screen .game-head .game-tools .menu-choice.user-pill {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 9px;
+  }
+}
+@media (hover: hover) {
+  .title-screen .game-head .game-tools :is(button, a):hover {
+    transform: none;
+    filter: brightness(0.95);
+  }
+}

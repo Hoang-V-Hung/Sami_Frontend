@@ -1,0 +1,91 @@
+import { useEffect, type ReactNode } from 'react'
+import { Icon, type IconName } from './Icon'
+import { states, type Status, type Metadata } from './model'
+
+type ButtonProps = {
+  children: ReactNode
+  action: string
+  icon?: IconName
+  kind?: 'primary' | 'secondary' | 'danger' | 'ghost'
+  onClick?: () => void
+  form?: string
+  disabled?: boolean
+}
+
+export function Button({ children, action, icon, kind = 'primary', onClick, form, disabled }: ButtonProps) {
+  return (
+    <button
+      type={form ? 'submit' : 'button'}
+      form={form}
+      disabled={disabled}
+      data-action={action}
+      onClick={onClick}
+      className={'btn ' + kind}
+    >
+      {icon && <Icon name={icon} />}
+      {children}
+    </button>
+  )
+}
+
+export function Heading({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string
+  subtitle: string
+  children?: ReactNode
+}) {
+  useEffect(() => {
+    document.title = title + ' · 12 Giây'
+  }, [title])
+  return (
+    <div className="heading-row flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 id="page-heading" tabIndex={-1} className="text-2xl font-bold text-gray-900 dark:text-white">
+          {title}
+        </h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{subtitle}</p>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+export function Badge({ status }: { status: Status }) {
+  return <span className={'chip state-' + status}>{states[status]}</span>
+}
+
+export function Fields({ value, disabled }: { value?: Metadata; disabled: boolean }) {
+  return (
+    <>
+      <div className="form-row">
+        <label htmlFor="draftTitle">Tên tình huống</label>
+        <input
+          id="draftTitle"
+          name="title"
+          required
+          maxLength={88}
+          disabled={disabled}
+          defaultValue={value?.title}
+          placeholder="Tên kịch bản"
+          onChange={(event) => event.target.setCustomValidity('')}
+        />
+      </div>
+      <div className="form-row">
+        <label htmlFor="draftBody">Mô tả bối cảnh</label>
+        <textarea
+          id="draftBody"
+          name="summary"
+          required
+          maxLength={1000}
+          disabled={disabled}
+          defaultValue={value?.summary}
+          placeholder="Tình huống, nhân vật và mục tiêu của câu chuyện"
+          onChange={(event) => event.target.setCustomValidity('')}
+        />
+      </div>
+    </>
+  )
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@12giay/admin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3001",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1 --port 3001",
+    "test": "vitest run --pool threads --configLoader native",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src",
+    "prebuild": "node scripts/prepare-assets.mjs",
+    "predev": "node scripts/prepare-assets.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "vitest": "^5.0.5",
+    "@types/node": "^24.19.2",
+    "oxlint": "^1.88.0",
+    "typescript": "~6.0.3",
+    "@svgr/webpack": "^8.1.0",
+    "@tailwindcss/postcss": "^4.1.17",
+    "tailwindcss": "^4.1.17",
+    "postcss": "^8.5.6"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

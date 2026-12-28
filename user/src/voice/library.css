@@ -1,0 +1,186 @@
+#voice-library {
+  --vl-accent: var(--v, #0e596c);
+  width: min(730px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  color: var(--ink, #22233a);
+  background: var(--paper, #fff);
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: 16px;
+}
+#voice-library[open] {
+  display: flex;
+  flex-direction: column;
+}
+#voice-library::backdrop {
+  background: #0b182f9e;
+  backdrop-filter: blur(5px);
+}
+#voice-library .vl-top,
+#voice-library .vl-bottom {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 22px;
+  flex: none;
+}
+#voice-library .vl-top {
+  justify-content: space-between;
+}
+#voice-library h2 {
+  font-size: 1.38rem;
+  margin: 0 0 4px;
+  white-space: normal;
+}
+#voice-library p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: inherit;
+  margin: 0;
+}
+#voice-library .vl-body {
+  overflow: auto;
+  padding: 0 22px 8px;
+}
+#voice-library .vl-row {
+  display: grid;
+  grid-template-columns: 134px 1fr 82px 112px;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #9badc950;
+  padding: 15px 0;
+}
+#voice-library strong {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+}
+#voice-library [data-label] {
+  overflow-wrap: anywhere;
+}
+#voice-library .vl-row input[data-field='label'] {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 6px;
+  border: 1px solid #cdd5df;
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  min-height: 42px;
+}
+#voice-library .vl-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0ebf9 url(/game/actors.webp) 0 0/300% auto no-repeat;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#voice-library [data-face='-1'] {
+  background: #ddeeea;
+  color: #0e596c;
+  font-size: 22px;
+}
+#voice-library [data-face='1'] {
+  background-position: 50% 0;
+  background-color: #ffeddc;
+}
+#voice-library [data-face='2'] {
+  background-position: 100% 0;
+  background-color: #def1de;
+}
+#voice-library select,
+#voice-library button {
+  margin: 0;
+  padding: 8px;
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid #cdd5df;
+  border-radius: 10px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+#voice-library button {
+  color: var(--vl-accent);
+  border-color: currentColor;
+  font-weight: 700;
+  justify-content: center;
+}
+#voice-library button:hover {
+  background: #e5eaf4;
+}
+#voice-library .vl-top button {
+  font-size: 24px;
+  padding: 0;
+  flex: none;
+  border: none;
+  width: 42px;
+  border-radius: 50%;
+}
+#voice-library .vl-bottom {
+  justify-content: flex-end;
+}
+#voice-library .vl-bottom button {
+  width: auto;
+  min-width: 110px;
+}
+#voice-library [data-save],
+#voice-library [aria-pressed='true'] {
+  background: var(--vl-accent);
+  color: white;
+  border-color: transparent;
+}
+#voice-library button[data-save]:hover,
+#voice-library button[aria-pressed='true']:hover {
+  background: var(--vl-accent);
+  filter: brightness(1.1);
+}
+#voice-library .vl-status {
+  border-radius: 12px;
+  background: #e4edf580;
+  padding: 10px 14px;
+  font-weight: 650;
+}
+#voice-library .vl-note {
+  margin: 9px 0 0;
+  font-size: 0.85rem;
+}
+@media (max-width: 690px) {
+  #voice-library .vl-row {
+    grid-template-columns: 1fr 102px;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  #voice-library strong {
+    grid-column: 1;
+  }
+  #voice-library select[data-field='profile'] {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  #voice-library select[data-field='rate'] {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  #voice-library .vl-body {
+    padding-inline: 15px;
+  }
+  #voice-library .vl-top,
+  #voice-library .vl-bottom {
+    padding: 12px 15px;
+  }
+  #voice-library select {
+    font-size: 16px;
+  }
+}

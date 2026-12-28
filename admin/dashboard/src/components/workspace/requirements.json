@@ -1,0 +1,1451 @@
+[
+  {
+    "code": "BR-001",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Đăng ký tài khoản",
+    "desc": "Cho phép phụ huynh tạo tài khoản SAMI",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-002",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Đăng nhập",
+    "desc": "Đăng nhập bằng tài khoản hợp lệ; trẻ dùng tài khoản/hồ sơ do phụ huynh cấp, không dùng chung mật khẩu phụ huynh",
+    "actor": "Parent, Child, Editor, Expert, Admin",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-003",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Đăng xuất",
+    "desc": "Kết thúc phiên đăng nhập",
+    "actor": "Parent, Child, Editor, Expert, Admin",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-004",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Quên mật khẩu",
+    "desc": "Khôi phục quyền truy cập tài khoản",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-005",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Quản lý hồ sơ cá nhân",
+    "desc": "Cập nhật thông tin cần thiết và ảnh đại diện; trẻ không phải cung cấp thông tin nhận diện không cần thiết",
+    "actor": "Parent, Child",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-006",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Tạo hồ sơ trẻ",
+    "desc": "Tạo hồ sơ trẻ, xác định độ tuổi và cấp quyền truy cập riêng; phụ huynh quản lý quyền sử dụng",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-007",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Liên kết phụ huynh và trẻ",
+    "desc": "Thiết lập quan hệ giữa tài khoản phụ huynh và hồ sơ trẻ",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-008",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Quản lý nhiều hồ sơ trẻ",
+    "desc": "Cho phép phụ huynh quản lý nhiều con trong gia đình",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-009",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Quản lý sự đồng ý",
+    "desc": "Ghi nhận sự đồng ý phù hợp của phụ huynh và sự tự nguyện của trẻ trước trải nghiệm; cho phép rút lại",
+    "actor": "Parent, Child",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-010",
+    "group": "Phân hệ tài khoản và xác thực",
+    "name": "Quản lý quyền riêng tư",
+    "desc": "Quản lý quyền chia sẻ, xem và yêu cầu xóa dữ liệu; không mặc định chia sẻ phản tư riêng tư của trẻ",
+    "actor": "Parent, Child",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-011",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Xem trang chủ",
+    "desc": "Giới thiệu SAMI, giá trị sản phẩm và nội dung nổi bật",
+    "actor": "Guest",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-012",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Xem hướng dẫn sử dụng",
+    "desc": "Giới thiệu cách trải nghiệm SAMI",
+    "actor": "Guest, Child, Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-013",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Trải nghiệm miễn phí",
+    "desc": "Khách xem demo mẫu; trẻ chỉ trải nghiệm khi đáp ứng điều kiện đồng ý phù hợp, không bắt buộc tạo tài khoản trả phí",
+    "actor": "Guest, Parent, Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-014",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Xem danh sách chủ đề",
+    "desc": "Hiển thị các nhóm chủ đề giáo dục",
+    "actor": "Child, Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-015",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Xem danh sách tình huống",
+    "desc": "Hiển thị câu chuyện theo từng chủ đề",
+    "actor": "Child, Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-016",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Xem chi tiết tình huống",
+    "desc": "Xem mô tả, độ tuổi, mục tiêu, thời lượng và lưu ý nội dung nhạy cảm",
+    "actor": "Child, Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-017",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Tìm kiếm tình huống",
+    "desc": "Tìm kiếm theo tên hoặc từ khóa",
+    "actor": "Child, Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-018",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Lọc tình huống",
+    "desc": "Lọc theo chủ đề, độ tuổi và trạng thái",
+    "actor": "Child, Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-019",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Đề xuất tình huống",
+    "desc": "Đề xuất nội dung phù hợp với độ tuổi và tiến độ",
+    "actor": "Child, Parent",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-020",
+    "group": "Phân hệ giới thiệu và thư viện tình huống",
+    "name": "Lưu tình huống yêu thích",
+    "desc": "Lưu nội dung để trải nghiệm sau",
+    "actor": "Child, Parent",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-021",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Bắt đầu tình huống",
+    "desc": "Khởi tạo phiên trải nghiệm",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-022",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Chọn nhân vật",
+    "desc": "Lựa chọn nhân vật và góc nhìn nhập vai",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-023",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Xem bối cảnh",
+    "desc": "Giới thiệu nhân vật, không gian và sự kiện",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-024",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Tương tác với câu chuyện",
+    "desc": "Theo dõi nội dung, hội thoại và diễn biến",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-025",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Đưa ra lựa chọn",
+    "desc": "Chọn cách ứng xử tại các điểm quyết định",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-026",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Xử lý nhánh kịch bản",
+    "desc": "Hiển thị diễn biến tương ứng với lựa chọn",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-027",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Quan sát hệ quả",
+    "desc": "Thể hiện hệ quả mô phỏng của các lựa chọn",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-028",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Xem kết thúc câu chuyện",
+    "desc": "Hiển thị kết quả của tuyến trải nghiệm",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-029",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Chơi lại tình huống",
+    "desc": "Thử những lựa chọn hoặc tuyến diễn biến khác",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-030",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Trải nghiệm góc nhìn khác",
+    "desc": "Tham gia cùng tình huống dưới vai trò nhân vật khác",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-031",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Lưu tiến độ trải nghiệm",
+    "desc": "Ghi nhận vị trí hiện tại trong câu chuyện",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-032",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Tiếp tục trải nghiệm",
+    "desc": "Tiếp tục câu chuyện đang thực hiện",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-033",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Xem lại hành trình lựa chọn",
+    "desc": "Xem lại những quyết định đã thực hiện",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-034",
+    "group": "Phân hệ nhập vai tương tác - SAMI Story Engine",
+    "name": "Tạm dừng hoặc thoát tình huống",
+    "desc": "Tạm dừng, thoát hoặc bỏ qua nội dung khiến trẻ không thoải mái; không phạt hay buộc hoàn thành",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-035",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Phản tư sau trải nghiệm",
+    "desc": "Câu hỏi suy ngẫm tự nguyện về nhân vật và tình huống; có thể bỏ qua câu hỏi riêng tư",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-036",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Nhận diện cảm xúc",
+    "desc": "Xác định cảm xúc của các nhân vật",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-037",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Đánh giá hành vi",
+    "desc": "Nhận diện hành vi phù hợp hoặc gây hại trong tình huống; không đánh giá nhân cách của trẻ",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-038",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Giải thích lựa chọn",
+    "desc": "Khuyến khích trẻ suy nghĩ về lý do lựa chọn",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-039",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Làm bài kiểm tra nhận thức",
+    "desc": "Thực hiện câu hỏi đánh giá sau trải nghiệm",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-040",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Xem giải thích đáp án",
+    "desc": "Tiếp nhận phản hồi giáo dục",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-041",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Xem kết quả học tập",
+    "desc": "Xem mức hoàn thành và kết quả bài tập; không chẩn đoán tâm lý hoặc dự đoán hành vi",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-042",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Làm lại bài kiểm tra",
+    "desc": "Củng cố nhận thức thông qua việc luyện tập lại",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-043",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Mở khóa tình huống tiếp theo",
+    "desc": "Mở nội dung theo điều kiện học tập phù hợp",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-044",
+    "group": "Phân hệ phản tư và đánh giá nhận thức",
+    "name": "Đánh giá qua tình huống mới",
+    "desc": "Kiểm tra khả năng vận dụng vào tình huống khác",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-045",
+    "group": "Phân hệ quản lý hành trình học tập",
+    "name": "Xem tiến độ cá nhân",
+    "desc": "Hiển thị các tình huống đã hoàn thành",
+    "actor": "Child",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-046",
+    "group": "Phân hệ quản lý hành trình học tập",
+    "name": "Xem lịch sử học tập",
+    "desc": "Xem lại những nội dung đã trải nghiệm",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-047",
+    "group": "Phân hệ quản lý hành trình học tập",
+    "name": "Xem mục tiêu học tập",
+    "desc": "Theo dõi các mục tiêu giáo dục theo chủ đề",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-048",
+    "group": "Phân hệ quản lý hành trình học tập",
+    "name": "Xem nội dung cần củng cố",
+    "desc": "Gợi ý nội dung dựa trên kết quả học tập",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-049",
+    "group": "Phân hệ quản lý hành trình học tập",
+    "name": "Xây dựng lộ trình học tập",
+    "desc": "Đề xuất chuỗi tình huống phù hợp",
+    "actor": "Child",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-050",
+    "group": "Phân hệ quản lý hành trình học tập",
+    "name": "Xem thống kê học tập",
+    "desc": "Thống kê số tình huống, bài tập và mức độ hoàn thành",
+    "actor": "Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-051",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Xem trang tổng quan phụ huynh",
+    "desc": "Hiển thị nội dung học tập và hoạt động đồng hành",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-052",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Theo dõi tiến độ của con",
+    "desc": "Xem tiến độ và thông tin học tập được phép chia sẻ, không xem mặc định câu trả lời riêng tư",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-053",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Xem chủ đề con đã trải nghiệm",
+    "desc": "Nắm được chủ đề giáo dục mà trẻ đã tiếp cận",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-054",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Xem tóm tắt tình huống",
+    "desc": "Hiểu nội dung câu chuyện để chuẩn bị trao đổi",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-055",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Nhận câu hỏi gợi mở",
+    "desc": "Cung cấp câu hỏi gợi mở cụ thể theo tình huống, dùng được ngay cả khi phụ huynh chỉ có ít thời gian",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-056",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Nhận hướng dẫn trò chuyện",
+    "desc": "Gợi ý cách mở lời, lắng nghe và trao đổi với trẻ",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-057",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Xem học liệu dành cho phụ huynh",
+    "desc": "Tiếp cận bài viết, video và tài liệu giáo dục",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-058",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Thực hiện hoạt động 5 phút cùng con",
+    "desc": "Gợi ý trao đổi ngắn, tự nguyện 5 phút dựa trên tình huống; không ép trẻ kể trải nghiệm cá nhân",
+    "actor": "Parent, Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-059",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Trải nghiệm cùng con",
+    "desc": "Phụ huynh và trẻ cùng tham gia tình huống",
+    "actor": "Parent, Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-060",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Gợi ý tình huống cho con",
+    "desc": "Phụ huynh giới thiệu nội dung phù hợp với trẻ",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-061",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Ghi nhận hoạt động đồng hành",
+    "desc": "Ghi nhận tự nguyện đã trò chuyện hoặc thử hoạt động; không yêu cầu tiết lộ nội dung riêng tư",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-062",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Đánh giá mức độ hữu ích",
+    "desc": "Phản hồi nhanh về mức hữu ích, có dễ bắt đầu cuộc trò chuyện và có muốn sử dụng tiếp không",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-063",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Lưu học liệu",
+    "desc": "Lưu tài liệu để sử dụng lại",
+    "actor": "Parent",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-064",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Tìm kiếm hướng dẫn theo vấn đề",
+    "desc": "Tìm nội dung theo tình huống gia đình quan tâm",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-065",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Xem gợi ý hỗ trợ chuyên môn",
+    "desc": "Hiển thị thông tin hỗ trợ phù hợp đã được rà soát; không thay thế chuyên gia hay hỗ trợ khẩn cấp",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-066",
+    "group": "Phân hệ phụ huynh - SAMI Family Companion",
+    "name": "Quản lý nhắc nhở đồng hành",
+    "desc": "Thiết lập lịch nhắc trò chuyện cùng con",
+    "actor": "Parent",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-067",
+    "group": "Phân hệ Gamification",
+    "name": "Nhận điểm kinh nghiệm",
+    "desc": "Ghi nhận nỗ lực hoàn thành hoạt động học tập",
+    "actor": "Child",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-068",
+    "group": "Phân hệ Gamification",
+    "name": "Nhận huy hiệu",
+    "desc": "Ghi nhận các cột mốc học tập",
+    "actor": "Child",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-069",
+    "group": "Phân hệ Gamification",
+    "name": "Quản lý cấp độ",
+    "desc": "Hiển thị cấp độ tiến triển cá nhân",
+    "actor": "Child",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-070",
+    "group": "Phân hệ Gamification",
+    "name": "Nhiệm vụ học tập",
+    "desc": "Cung cấp các thử thách giáo dục phù hợp",
+    "actor": "Child",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-071",
+    "group": "Phân hệ Gamification",
+    "name": "Cá nhân hóa ảnh đại diện",
+    "desc": "Cho phép thay đổi nhân vật đại diện",
+    "actor": "Child",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-072",
+    "group": "Phân hệ Gamification",
+    "name": "Xem bộ sưu tập thành tích",
+    "desc": "Hiển thị thành tích đã đạt được",
+    "actor": "Child",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-073",
+    "group": "Phân hệ thông báo",
+    "name": "Thông báo nội dung mới",
+    "desc": "Thông báo tình huống hoặc học liệu mới",
+    "actor": "Child, Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-074",
+    "group": "Phân hệ thông báo",
+    "name": "Thông báo hoàn thành hoạt động",
+    "desc": "Ghi nhận hoạt động học tập theo quyền chia sẻ",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-075",
+    "group": "Phân hệ thông báo",
+    "name": "Nhắc nhở đồng hành",
+    "desc": "Gửi nhắc nhở tự nguyện theo cài đặt BR-066; có thể tắt, không tạo áp lực cho gia đình",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-076",
+    "group": "Phân hệ thông báo",
+    "name": "Xem danh sách thông báo",
+    "desc": "Quản lý các thông báo đã nhận",
+    "actor": "Child, Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-077",
+    "group": "Phân hệ thông báo",
+    "name": "Cài đặt thông báo",
+    "desc": "Bật, tắt hoặc điều chỉnh tần suất thông báo",
+    "actor": "Parent, Child",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-078",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Xem gói dịch vụ",
+    "desc": "Xem quyền lợi, giá và thời hạn sử dụng",
+    "actor": "Guest, Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-079",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Đăng ký gói dịch vụ",
+    "desc": "Lựa chọn gói phù hợp với gia đình",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-080",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Thanh toán",
+    "desc": "Thanh toán qua phương thức được hỗ trợ",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-081",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Quản lý gói đang sử dụng",
+    "desc": "Xem trạng thái và thời hạn gói",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-082",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Nâng cấp gói",
+    "desc": "Chuyển sang gói dịch vụ khác",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-083",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Hủy gia hạn",
+    "desc": "Dừng gia hạn gói theo điều kiện dịch vụ",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-084",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Xem lịch sử giao dịch",
+    "desc": "Tra cứu thông tin thanh toán",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-085",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Sử dụng mã ưu đãi",
+    "desc": "Áp dụng chương trình khuyến mãi",
+    "actor": "Parent",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-086",
+    "group": "Phân hệ gói dịch vụ và thanh toán",
+    "name": "Quản lý quyền truy cập nội dung",
+    "desc": "Kiểm soát nội dung theo gói đã đăng ký",
+    "actor": "Parent, Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-087",
+    "group": "Phân hệ quản lý phản hồi và hỗ trợ",
+    "name": "Gửi phản hồi sản phẩm",
+    "desc": "Góp ý về nội dung hoặc trải nghiệm",
+    "actor": "Parent, Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-088",
+    "group": "Phân hệ quản lý phản hồi và hỗ trợ",
+    "name": "Báo cáo nội dung không phù hợp",
+    "desc": "Báo cáo nội dung gây khó chịu hoặc không phù hợp; cho phép dừng trải nghiệm và chuyển đến kênh hỗ trợ",
+    "actor": "Parent, Child",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-089",
+    "group": "Phân hệ quản lý phản hồi và hỗ trợ",
+    "name": "Gửi yêu cầu hỗ trợ",
+    "desc": "Liên hệ bộ phận hỗ trợ SAMI",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-090",
+    "group": "Phân hệ quản lý phản hồi và hỗ trợ",
+    "name": "Xem câu hỏi thường gặp",
+    "desc": "Tra cứu hướng dẫn sử dụng hệ thống",
+    "actor": "Guest, Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-091",
+    "group": "Phân hệ quản lý phản hồi và hỗ trợ",
+    "name": "Theo dõi yêu cầu hỗ trợ",
+    "desc": "Xem trạng thái xử lý yêu cầu",
+    "actor": "Parent",
+    "priority": "Could",
+    "phase": "Mở rộng"
+  },
+  {
+    "code": "BR-092",
+    "group": "Phân hệ quản lý phản hồi và hỗ trợ",
+    "name": "Đăng ký chương trình thử nghiệm",
+    "desc": "Mời phụ huynh đăng ký thử nghiệm Founding Families, xác nhận lịch và tự nguyện đồng hành nhiều buổi",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-093",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý chủ đề",
+    "desc": "Thêm, sửa, ẩn chủ đề giáo dục",
+    "actor": "Admin, Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-094",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý tình huống",
+    "desc": "Tạo và chỉnh sửa thông tin tình huống",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-095",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý nhân vật",
+    "desc": "Xây dựng hồ sơ nhân vật trong câu chuyện",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-096",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý bối cảnh",
+    "desc": "Quản lý các phân cảnh và sự kiện",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-097",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý hội thoại",
+    "desc": "Biên tập hội thoại của nhân vật",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-098",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý lựa chọn",
+    "desc": "Tạo các phương án tương tác",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-099",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý nhánh kịch bản",
+    "desc": "Thiết lập liên kết giữa lựa chọn và phân cảnh",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-100",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý hệ quả",
+    "desc": "Thiết lập diễn biến theo quyết định",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-101",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý kết thúc",
+    "desc": "Thiết lập các kết thúc của câu chuyện",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-102",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý câu hỏi phản tư",
+    "desc": "Xây dựng nội dung suy ngẫm",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-103",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý câu hỏi đánh giá",
+    "desc": "Quản lý câu hỏi, đáp án và giải thích",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-104",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý mục tiêu giáo dục",
+    "desc": "Liên kết tình huống với mục tiêu học tập",
+    "actor": "Editor, Expert",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-105",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý hướng dẫn phụ huynh",
+    "desc": "Biên tập câu hỏi và tài liệu đồng hành",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-106",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý hình ảnh và âm thanh",
+    "desc": "Quản lý tài nguyên đa phương tiện",
+    "actor": "Editor",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-107",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Xem trước kịch bản",
+    "desc": "Trải nghiệm thử nội dung trước khi phát hành",
+    "actor": "Editor, Expert",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-108",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Quản lý phiên bản nội dung",
+    "desc": "Theo dõi lịch sử chỉnh sửa kịch bản",
+    "actor": "Editor, Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-109",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Nhân bản kịch bản",
+    "desc": "Tái sử dụng cấu trúc tình huống",
+    "actor": "Editor",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-110",
+    "group": "Phân hệ quản trị nội dung - CMS",
+    "name": "Xuất bản và thu hồi nội dung",
+    "desc": "Chỉ xuất bản nội dung đã thẩm định; khóa/thu hồi nội dung có rủi ro và rà soát lại khi sửa đáng kể",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "MVP (JSON trước)"
+  },
+  {
+    "code": "BR-111",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Gửi yêu cầu thẩm định",
+    "desc": "Chuyển nội dung đến chuyên gia rà soát",
+    "actor": "Editor",
+    "priority": "Must",
+    "phase": "Prototype thủ công → MVP"
+  },
+  {
+    "code": "BR-112",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Thẩm định kịch bản",
+    "desc": "Đánh giá tính phù hợp của tình huống",
+    "actor": "Expert",
+    "priority": "Must",
+    "phase": "Prototype thủ công → MVP"
+  },
+  {
+    "code": "BR-113",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Thẩm định nội dung giáo dục",
+    "desc": "Đánh giá mục tiêu, câu hỏi và hướng dẫn",
+    "actor": "Expert",
+    "priority": "Must",
+    "phase": "Prototype thủ công → MVP"
+  },
+  {
+    "code": "BR-114",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Yêu cầu chỉnh sửa",
+    "desc": "Gửi nhận xét và yêu cầu hiệu chỉnh",
+    "actor": "Expert",
+    "priority": "Must",
+    "phase": "Prototype thủ công → MVP"
+  },
+  {
+    "code": "BR-115",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Phê duyệt hoặc từ chối nội dung",
+    "desc": "Xác nhận trạng thái thẩm định",
+    "actor": "Expert",
+    "priority": "Must",
+    "phase": "Prototype thủ công → MVP"
+  },
+  {
+    "code": "BR-116",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Xem lịch sử thẩm định",
+    "desc": "Theo dõi các lần đánh giá và chỉnh sửa",
+    "actor": "Expert, Admin",
+    "priority": "Should",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-117",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Quản lý nội dung nhạy cảm",
+    "desc": "Phân loại nội dung cần lưu ý theo độ tuổi",
+    "actor": "Expert, Admin",
+    "priority": "Must",
+    "phase": "Prototype thủ công → MVP"
+  },
+  {
+    "code": "BR-118",
+    "group": "Phân hệ kiểm duyệt chuyên môn",
+    "name": "Rà soát nội dung được báo cáo",
+    "desc": "Đánh giá những phản hồi liên quan đến an toàn",
+    "actor": "Expert, Admin",
+    "priority": "Must",
+    "phase": "Prototype thủ công → MVP"
+  },
+  {
+    "code": "BR-119",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý người dùng",
+    "desc": "Xem và quản lý tài khoản hệ thống",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-120",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý vai trò",
+    "desc": "Quản lý các nhóm quyền người dùng",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-121",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Phân quyền chức năng",
+    "desc": "Thiết lập quyền theo vai trò",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-122",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý gói dịch vụ",
+    "desc": "Thiết lập thông tin và quyền lợi các gói",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-123",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý giao dịch",
+    "desc": "Theo dõi các giao dịch thanh toán",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-124",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý yêu cầu hỗ trợ",
+    "desc": "Tiếp nhận và xử lý yêu cầu khách hàng",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-125",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý phản hồi",
+    "desc": "Tổng hợp các phản hồi và báo cáo nội dung",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-126",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý nhật ký hệ thống",
+    "desc": "Theo dõi các thao tác quản trị quan trọng",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-127",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý cấu hình hệ thống",
+    "desc": "Điều chỉnh các thông số vận hành",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-128",
+    "group": "Phân hệ quản trị hệ thống",
+    "name": "Quản lý yêu cầu xóa dữ liệu",
+    "desc": "Xử lý yêu cầu liên quan đến quyền riêng tư",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-129",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Xem thống kê người dùng",
+    "desc": "Thống kê tài khoản và người dùng hoạt động",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-130",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Thống kê lượt trải nghiệm",
+    "desc": "Theo dõi mức độ sử dụng các tình huống",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-131",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Thống kê hoàn thành tình huống",
+    "desc": "Xác định tỷ lệ hoàn thành và bỏ dở",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-132",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Thống kê kết quả học tập",
+    "desc": "Phân tích tổng hợp kết quả bài tập giáo dục",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-133",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Thống kê hoạt động phụ huynh",
+    "desc": "Đo lường mức độ tiếp cận học liệu và hướng dẫn",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-134",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Thống kê sử dụng lặp lại",
+    "desc": "Đánh giá tỷ lệ gia đình quay lại",
+    "actor": "Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-135",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Thống kê chuyển đổi trả phí",
+    "desc": "Phân tích khả năng chuyển đổi khách hàng",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-136",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Thống kê doanh thu",
+    "desc": "Tổng hợp doanh thu từ các gói dịch vụ",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-137",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Phân tích hiệu quả kênh tiếp cận",
+    "desc": "Theo dõi nguồn khách hàng và chuyển đổi",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-138",
+    "group": "Phân hệ thống kê và phân tích nghiệp vụ",
+    "name": "Xuất báo cáo",
+    "desc": "Xuất dữ liệu tổng hợp phục vụ nghiên cứu và vận hành",
+    "actor": "Admin",
+    "priority": "Should",
+    "phase": "Sau MVP"
+  },
+  {
+    "code": "BR-139",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Đăng ký tổ chức",
+    "desc": "Tạo và xét duyệt tài khoản tổ chức/trường học",
+    "actor": "Organization Manager",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-140",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Quản lý lớp học",
+    "desc": "Tạo và quản lý nhóm học tập",
+    "actor": "Educator",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-141",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Quản lý học sinh",
+    "desc": "Quản lý thành viên, quyền tham gia và sự đồng ý phù hợp",
+    "actor": "Educator",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-142",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Giao tình huống học tập",
+    "desc": "Phân bổ tình huống phù hợp độ tuổi cho học sinh",
+    "actor": "Educator",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-143",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Tổ chức hoạt động nhóm",
+    "desc": "Hỗ trợ giáo viên hướng dẫn trải nghiệm SEL",
+    "actor": "Educator",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-144",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Theo dõi tiến độ lớp học",
+    "desc": "Xem kết quả tổng hợp được phép truy cập, không gắn nhãn trẻ",
+    "actor": "Educator",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-145",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Chia sẻ học liệu phụ huynh",
+    "desc": "Gửi hướng dẫn đồng hành chung đến gia đình",
+    "actor": "Educator",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-146",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Xem báo cáo tổ chức",
+    "desc": "Tổng hợp kết quả triển khai ở cấp tổ chức",
+    "actor": "Organization Manager",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-147",
+    "group": "Phân hệ trường học và tổ chức giáo dục",
+    "name": "Quản lý giấy phép sử dụng",
+    "desc": "Quản lý quyền và thời hạn sử dụng theo tổ chức",
+    "actor": "Organization Manager, Admin",
+    "priority": "Later",
+    "phase": "Mở rộng B2B/B2B2C"
+  },
+  {
+    "code": "BR-148",
+    "group": "An toàn và quyền riêng tư",
+    "name": "Cấp lại quyền truy cập cho trẻ",
+    "desc": "Phụ huynh đặt lại thông tin truy cập riêng của trẻ và thu hồi khi cần",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-149",
+    "group": "An toàn và quyền riêng tư",
+    "name": "Rút lại sự đồng ý/Ngừng tham gia",
+    "desc": "Cho phép phụ huynh hoặc trẻ dừng tham gia; xử lý quyền truy cập và dữ liệu theo chính sách",
+    "actor": "Parent, Child, Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-150",
+    "group": "An toàn và quyền riêng tư",
+    "name": "Quản lý phạm vi chia sẻ với phụ huynh",
+    "desc": "Trẻ biết thông tin nào được phép chia sẻ; chỉ chia sẻ phần phù hợp, không công khai nội dung phản tư riêng tư",
+    "actor": "Child, Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-151",
+    "group": "An toàn và quyền riêng tư",
+    "name": "Cảnh báo nội dung và bỏ qua",
+    "desc": "Hiển thị lưu ý tình huống nhạy cảm; cho phép bỏ qua/chọn nội dung khác",
+    "actor": "Child, Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-152",
+    "group": "An toàn và quyền riêng tư",
+    "name": "Tìm trợ giúp an toàn",
+    "desc": "Hiển thị phương án tìm người lớn đáng tin cậy và nguồn hỗ trợ phù hợp đã được chuyên gia rà soát",
+    "actor": "Child, Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-153",
+    "group": "An toàn và quyền riêng tư",
+    "name": "Xử lý sự cố an toàn nội dung",
+    "desc": "Tiếp nhận, phân loại, tạm ẩn nội dung khi cần và ghi nhận kết quả xử lý",
+    "actor": "Admin, Expert",
+    "priority": "Must",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-154",
+    "group": "An toàn và quyền riêng tư",
+    "name": "Kiểm tra tính hợp lệ kịch bản",
+    "desc": "Phát hiện nhánh thiếu, kết thúc lỗi hoặc thiếu học liệu phụ huynh trước xuất bản",
+    "actor": "Editor, Admin",
+    "priority": "Should",
+    "phase": "MVP (kiểm tra thủ công trước)"
+  },
+  {
+    "code": "BR-155",
+    "group": "Tiếp cận gia đình và kiểm chứng giá trị",
+    "name": "Chọn nhu cầu đồng hành",
+    "desc": "Phụ huynh chọn chủ đề/khó khăn quan tâm để nhận hướng dẫn phù hợp; không chẩn đoán",
+    "actor": "Parent",
+    "priority": "Should",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-156",
+    "group": "Tiếp cận gia đình và kiểm chứng giá trị",
+    "name": "Nhận học liệu dùng ngay",
+    "desc": "Phụ huynh xem câu hỏi gợi mở ngắn theo tình huống mẫu ngay cả khi chưa có lịch sử học tập của con",
+    "actor": "Guest, Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-157",
+    "group": "Tiếp cận gia đình và kiểm chứng giá trị",
+    "name": "Mời phụ huynh cùng trải nghiệm",
+    "desc": "Trẻ có thể mời cha mẹ trao đổi về câu chuyện một cách tự nguyện; không chia sẻ dữ liệu riêng tư",
+    "actor": "Child, Parent",
+    "priority": "Should",
+    "phase": "MVP"
+  },
+  {
+    "code": "BR-158",
+    "group": "Tiếp cận gia đình và kiểm chứng giá trị",
+    "name": "Đăng ký và xác nhận phiên thử nghiệm",
+    "desc": "Tiếp nhận đăng ký, lịch hẹn, đồng ý tham gia và trạng thái hoàn thành",
+    "actor": "Parent, Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-159",
+    "group": "Tiếp cận gia đình và kiểm chứng giá trị",
+    "name": "Ghi nhận kết quả trao đổi gia đình",
+    "desc": "Đo xem hướng dẫn có giúp mở lời, đã trao đổi hay chưa và lý do không thực hiện; tự nguyện",
+    "actor": "Parent",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-160",
+    "group": "Tiếp cận gia đình và kiểm chứng giá trị",
+    "name": "Đánh giá trước/sau tình huống",
+    "desc": "Dùng câu hỏi tương đương để quan sát thay đổi hiểu biết ban đầu; không khẳng định thay đổi hành vi thực tế",
+    "actor": "Child, Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  },
+  {
+    "code": "BR-161",
+    "group": "Tiếp cận gia đình và kiểm chứng giá trị",
+    "name": "Ghi nhận sử dụng lặp lại và ý định chi trả",
+    "desc": "Theo dõi số gia đình quay lại, giá trị nhận được và thử nghiệm đề nghị trả phí với phụ huynh; tách ý định khỏi giao dịch thật",
+    "actor": "Parent, Admin",
+    "priority": "Must",
+    "phase": "Prototype → MVP"
+  }
+]
