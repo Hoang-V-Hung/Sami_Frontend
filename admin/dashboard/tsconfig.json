@@ -21,7 +21,7 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@shared/*": ["../../../be/shared/*"],
+      "@shared/*": ["../../shared/*"],
       "@game/*": ["../../user/src/components/game/*"],
       "@/voice/*": ["../../user/src/voice/*"]
     }
