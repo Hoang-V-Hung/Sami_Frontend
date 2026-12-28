@@ -23,8 +23,8 @@ interface Props {
 }
 
 function Notices({ account, cards }: { account: Household; cards: StoryCard[] }) {
-  const news = cards.filter(c => c.kind === 'published').slice(0,3).map(c => 'Đã xuất bản · ' + c.title)
-  if (account.role === 'child' && account.suggestion) news.push('Bố mẹ đã gửi một gợi ý truyện.')
+  const news = cards.slice(0, 3).map(c => 'Đã xuất bản · ' + c.title)
+  if (account.role === 'child' && cards.some(c => c.id === account.suggestion)) news.push('Bố mẹ đã gửi một gợi ý truyện.')
   if (account.role === 'parent') {
     if (account.trial?.status === 'confirmed') news.push('Lịch thử nghiệm đã được xác nhận.')
     for (const child of account.children) {

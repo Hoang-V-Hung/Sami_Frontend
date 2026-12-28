@@ -1,9 +1,8 @@
 import { readingMinutes, type Education } from '@shared/lessons'
 import { defaultTopic, isTopic, topics, type Topic } from '@shared/topics'
-import { samples, original } from '@shared/stories'
 import type { Script } from '@shared/progress'
 import type { Published } from '@shared/project'
-import { getStory, getPublished } from '../../../lib/api/game'
+import { getPublished } from '../../../lib/api/game'
 
 export type Browse = 'choose' | 'library'
 export type Filter = Topic | 'all'
@@ -28,43 +27,30 @@ export interface StoryCard {
   minutes: number
   chapterCount?: number
   roleNames?: readonly string[]
-  kind: 'book' | 'published' | 'sample'
 }
 
-export function storyCard(item: Published, kind: StoryCard['kind'] = 'published'): StoryCard {
+export function storyCard(item: Published): StoryCard {
   const { chapterCount, roleNames, education } = item
   const minimumAge = education?.minimumAge ?? 10
   const chapters = chapterCount ? chapterCount + ' chương' : ''
   const size = chapters ? chapters + ' · Đổi vai' : item.sceneCount ? item.sceneCount + ' cảnh' : ''
-  const detail = kind === 'published'
-    ? [minimumAge + '–15 tuổi', size]
-    : [roleNames?.join(' và '), chapters, kind === 'sample' && 'Mẫu']
   return {
-    id: item.id, title: item.title, description: item.summary, kind, chapterCount, roleNames,
-    detail: detail.filter(Boolean).join(' · '),
+    id: item.id, title: item.title, description: item.summary, chapterCount, roleNames,
+    detail: [minimumAge + '–15 tuổi', size].filter(Boolean).join(' · '),
     topic: isTopic(item.topic) ? item.topic : defaultTopic,
     cover: item.cover === 1 || item.cover === 2 ? item.cover : 0,
     education, minimumAge, revision: item.revision ?? 1,
-    minutes: education?.minutes ?? (kind === 'book' ? original.minutes : readingMinutes(item.sceneCount, chapterCount)),
+    minutes: education?.minutes ?? readingMinutes(item.sceneCount, chapterCount),
   }
 }
 
-const originalCard = storyCard(original, 'book')
-
-export function storyCards(published: Published[], preview = process.env.NODE_ENV === 'development'): StoryCard[] {
-  const cards = [originalCard]
-  if (preview) {
-    const released = new Set(published.filter(p => p.chapterCount).map(p => p.title))
-    for (const sample of samples) {
-      if (!released.has(sample.title)) cards.push(storyCard(sample, 'sample'))
-    }
-  }
-  return cards.concat(published.map(item => storyCard(item)))
+export function storyCards(published: Published[], age = 15): StoryCard[] {
+  return published.map(storyCard).filter(card => card.minimumAge <= age)
 }
 
 async function documentFor(card: StoryCard) {
   const [doc, { valid }] = await Promise.all([
-    card.kind === 'sample' ? samples.find(s => s.id === card.id)?.load() : getPublished(card.id),
+    getPublished(card.id),
     import('@shared/schema'),
   ])
   if (!valid(doc)) throw Error('Kịch bản không hợp lệ.')
@@ -72,13 +58,12 @@ async function documentFor(card: StoryCard) {
 }
 
 export async function openStory(card: StoryCard): Promise<Script> {
-  if (card.kind === 'book') return { book: await getStory() }
   const [doc, { playable }] = await Promise.all([documentFor(card), import('@shared/chapters')])
-  return playable(doc, card.description, card.kind === 'published', card.id)
+  return playable(doc, card.description, true, card.id)
 }
 
 export async function storyGuide(card: StoryCard) {
-  return card.kind === 'book' ? (await getStory()).bookGuide : (await documentFor(card)).guide
+  return (await documentFor(card)).guide
 }
 
 function normalize(value: string) {

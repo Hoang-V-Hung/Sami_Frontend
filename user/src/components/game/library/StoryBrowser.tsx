@@ -90,6 +90,7 @@ export function StoryBrowser({ items, shelf, account, save, view, prefs, home, s
           </div>
         )}
         {status === 'loading' && !stories.length && <p className="story-message" role="status">Đang tải danh sách truyện…</p>}
+        {status === 'unavailable' && <p className="story-message" role="alert">Thư viện chưa được kết nối với máy chủ.</p>}
         {status === 'error' && (
           <div className="story-message" role="alert">
             Chưa tải được truyện từ máy chủ.
@@ -99,15 +100,18 @@ export function StoryBrowser({ items, shelf, account, save, view, prefs, home, s
         {cards.length ? (
           <div className="story-grid">
             {cards.map(card => (
-              <StoryTile key={card.kind + card.id} card={card} view={view}
+              <StoryTile key={card.id} card={card} view={view}
                 resume={canResume(card)}
                 saved={saved.has(card.id)} save={account && library ? () => save(card.id) : undefined} pending={pending} start={start} />
             ))}
           </div>
-        ) : status !== 'loading' && (
+        ) : status === 'ready' && (
           <div className="story-message" role="status">
-            Không tìm thấy câu chuyện phù hợp.
-            <button onClick={() => select({ topic: 'all', query: '' })}>Xem tất cả</button>
+            {!stories.length ? 'Chưa có câu chuyện nào được xuất bản.' :
+              !items.length ? 'Chưa có câu chuyện phù hợp với độ tuổi của bạn.' : <>
+                Không tìm thấy câu chuyện phù hợp.
+                <button onClick={() => select({ topic: 'all', query: '' })}>Xem tất cả</button>
+              </>}
           </div>
         )}
       </section>

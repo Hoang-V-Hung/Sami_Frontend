@@ -2,7 +2,7 @@
 
 Ứng dụng Next.js cho người chơi và phụ huynh tại [cổng 3000](http://127.0.0.1:3000/). Nhân sự dùng [cổng quản trị](http://127.0.0.1:3001/signin).
 
-Xem [cấu hình Vercel](../README.md). Khi triển khai riêng trang chơi, dùng Root Directory `user`. Để dùng VieNeu, cấu hình `API_ORIGIN` và chọn chế độ đọc trên NestJS. Khi chạy riêng trên Vercel, trình duyệt dùng giọng tiếng Việt cài trên thiết bị.
+Xem [cấu hình Vercel](../README.md). Khi triển khai trang chơi, dùng Root Directory `user` và đặt `API_ORIGIN` trỏ đến NestJS để tải truyện. Chọn chế độ đọc trên NestJS nếu muốn dùng VieNeu.
 
 ## Chạy trên Windows
 
@@ -39,15 +39,15 @@ Bản chạy cục bộ bật sẵn tài khoản mẫu. Có thể tắt bằng `
 
 ## Kịch bản và giao diện chung
 
-Chỉnh truyện gốc và hai mẫu ở `be/shared/stories/*.json`. Chạy `npm.cmd run shared:sync` rồi `npm.cmd run shared:check` từ `fe/user` khi có cả hai repo. Các tệp trong `src/shared` được tạo tự động, gồm dữ liệu từng truyện ở `stories/*.json` và danh mục ở `stories/index.ts`. Kịch bản mới của biên tập viên sử dụng API sau khi được duyệt và xuất bản.
+Các mẫu trong `src/shared/stories` dùng cho Studio và kiểm thử. Nếu thay đổi mẫu ở `be/shared/stories/*.json`, chạy `npm.cmd run shared:sync` rồi `npm.cmd run shared:check` từ `fe/user` khi có cả hai repo. Truyện tạo và xuất bản qua Studio không cần đồng bộ tệp.
 
 Trong `src/components/game`, thư mục `library` phụ trách tìm và mở truyện, `story` hiển thị cảnh và xử lý lượt chơi, `account` quản lý hồ sơ và `ui` chứa các nút, hộp thoại, thanh công cụ và biểu tượng. Bản xem thử của Studio dùng cùng trình chơi.
 
 ## Chơi thử
 
-- Chọn **Chơi ngay → Chiếc ghế xanh** để chơi ba chương, đổi vai Minh và An hoặc dừng để nghe lại từng câu.
-- Khi chạy `npm.cmd run dev`, **Gọi tên cảm xúc** và **Lắng nghe để hiểu** đều có ba chương. Sau phần mở đầu, chọn Minh hoặc An. Mỗi vai có ba phương án riêng mỗi chương. Sau khi chốt, dùng **Xem phía** để nghe suy nghĩ của bạn kia rồi sang chương tiếp theo. Kết thúc hiển thị vai đã quyết định ở từng chương.
-- Bản production chỉ hiển thị truyện gốc và dự án đã xuất bản. Muốn phát hành mẫu, dùng **Tạo kịch bản → Dùng mẫu** trong quản trị, chỉnh sửa rồi chuyển kiểm duyệt viên. Bản mẫu hai vai dùng phiên bản tiến độ mới nên cần bắt đầu lại lượt một vai còn dở.
+- Cả khi phát triển và triển khai, **Chơi ngay** và **Thư viện** chỉ hiển thị dự án từ `/api/published`. Trình chơi và hướng dẫn phụ huynh lấy nội dung từ `/api/published/:id`.
+- Để phát hành truyện mẫu, biên tập viên chọn **Tạo kịch bản → Dùng mẫu** trong quản trị rồi gửi kiểm duyệt. Sau khi kiểm duyệt viên phê duyệt, quản trị viên chọn **Xuất bản**.
+- Với truyện nhiều chương như **Gọi tên cảm xúc** hoặc **Lắng nghe để hiểu**, chọn Minh hoặc An sau phần mở đầu. Dùng **Xem phía** để nghe suy nghĩ của bạn kia rồi sang chương tiếp theo.
 - **Thư viện** cho phép tìm không dấu, lọc chủ đề, tuổi, yêu thích và trạng thái. Hồ sơ học sinh chỉ hiển thị truyện đúng tuổi. Khi đổi phiên bản truyện, lượt cũ không được dùng để nối cảnh mới.
 - Chọn **Đăng nhập → Đăng ký phụ huynh**, lưu mã khôi phục, vào **Hồ sơ con → Thêm hồ sơ con**, tạo biệt danh và mật khẩu khác phụ huynh. Đăng xuất rồi đăng nhập bằng tài khoản con. Có thể dùng hai cửa sổ trình duyệt độc lập để thử hai vai.
 - Trong **Hành trình**, con xem tiến độ và luyện tập. Khi đăng nhập học sinh, API lưu đường đi qua các cảnh để khôi phục, cùng kết quả bài tập. Suy ngẫm tự nguyện chỉ ở trong màn hình hiện tại. Khi mất mạng, dùng **Chưa lưu → Thử lại** trước khi thoát.
@@ -74,9 +74,9 @@ Giao diện dùng ảnh và phông chữ từ HTML mẫu. `game.css` nạp các 
 
 1. Tại trang chơi, mở **Cài đặt trải nghiệm** bằng nút hình thanh trượt cạnh loa. Bật **Tự đọc lời kể và lời thoại**.
 2. Chọn **Chọn giọng theo vai → Người kể**. Dùng **Nghe thử**, chọn tốc độ rồi bấm **Áp dụng**. Tùy chọn giọng và tốc độ lưu trên trình duyệt. Khi đang chơi, game đọc lại câu hiện tại nếu có âm thanh.
-3. Chọn **Chiếc ghế xanh** và xác nhận tham gia để nghe lời kể.
+3. Chọn một truyện đã xuất bản và xác nhận tham gia để nghe lời kể.
 
-VieNeu đọc lời kể và lời nhân vật. Game chuẩn bị câu tiếp theo trong lúc phát câu hiện tại. Với Chiếc ghế xanh, trình duyệt giữ tối đa bốn câu trong RAM. Chữ bắt đầu hiện khi trình duyệt phát tiếng. Nhịp hiện từ được chia đều theo thời lượng câu và tốc độ đã chọn.
+VieNeu đọc lời kể và lời nhân vật. Game chuẩn bị câu tiếp theo trong lúc phát câu hiện tại. Chữ bắt đầu hiện khi trình duyệt phát tiếng. Nhịp hiện từ được chia đều theo thời lượng câu và tốc độ đã chọn.
 
 Nếu cần nghe giọng mới, lần đầu có thể mất vài giây. Bấm vào lời thoại để hiện cả câu hoặc tắt loa để xem chữ liên tục. Nếu chưa có giọng, xem [cấu hình backend](../../be/README.md) và [trạng thái giọng nói](http://127.0.0.1:3000/api/speech). Chọn **Nghe lại** sau khi máy chủ sẵn sàng.
 

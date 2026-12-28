@@ -20,9 +20,8 @@ const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   async rewrites() {
-    // A standalone Vercel build may run the public story without an API.
     if (standalone) return []
-    return ['story', 'family', 'family/:action', 'login', 'published', 'published/:id', 'reports', 'speech'].map((route) => ({
+    return ['family', 'family/:action', 'login', 'published', 'published/:id', 'reports', 'speech'].map((route) => ({
       source: `/api/${route}`,
       destination: `${origin.origin}/api/${route}`,
     }))

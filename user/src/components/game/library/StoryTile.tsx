@@ -15,9 +15,8 @@ interface Props {
 
 function Cover({ card, choosing }: { card: StoryCard; choosing: boolean }) {
   const book = !!card.chapterCount
-  const art = card.kind === 'book' && !choosing ? 'campus' : 'art-' + card.cover
   return (
-    <div className={'story-art ' + art}>
+    <div className={'story-art art-' + card.cover}>
       {choosing && (
         <div className={book ? 'cover-duo' : 'cover-solo'} aria-hidden="true">
           <Figure who={0} />
@@ -39,7 +38,7 @@ export function StoryTile({ card, view, pending, start, resume, saved, save }: P
     ? choosing && card.roleNames ? 'Đổi vai ' + card.roleNames.join(' và ') : 'Chơi đổi vai'
     : choosing ? 'Bắt đầu chơi' : 'Xem câu chuyện'
   return (
-    <article className={'story-tile ' + card.kind}>
+    <article className="story-tile">
       <Cover card={card} choosing={choosing} />
       <div className="story-copy">
         <h2>{card.title}</h2>
@@ -47,7 +46,7 @@ export function StoryTile({ card, view, pending, start, resume, saved, save }: P
         <p>{choosing ? card.description : card.detail}</p>
             <button
               type="button"
-              data-a={card.kind === 'book' ? 'book-open' : 'open-published'}
+              data-a="open-published"
               className={choosing ? 'menu-choice story-start' : 'btn primary story-start'}
               aria-label={label + ' · ' + card.title}
               disabled={!!pending}

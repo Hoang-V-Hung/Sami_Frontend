@@ -1,4 +1,4 @@
-import type { Book, StudioDoc } from '@shared/model'
+import type { StudioDoc } from '@shared/model'
 import type { Published } from '@shared/project'
 
 export class ApiError extends Error {
@@ -20,15 +20,6 @@ export async function request<T>(path: string, body?: unknown, method = 'GET', t
 }
 
 export const standalone = process.env.NEXT_PUBLIC_STANDALONE === '1'
-const bundledBook = () => import('@shared/story').then(({ story }) => story)
-let original: Promise<Book> | undefined
-
-// This built-in story is immutable. Published projects are always rechecked by ID.
-export function getStory() {
-  original ??= (standalone ? bundledBook() : request<Book>('story').catch(bundledBook))
-    .catch(error => { original = undefined; throw error })
-  return original
-}
-export const listPublished = () => standalone ? Promise.resolve([]) : request<Published[]>('published')
+export const listPublished = () => request<Published[]>('published')
 export const getPublished = (id: string) => request<StudioDoc>('published/' + encodeURIComponent(id))
 export const report = (reason: string, story?: string) => request<void>('reports', { reason, story }, 'POST')

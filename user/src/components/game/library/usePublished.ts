@@ -4,7 +4,7 @@ import { listPublished, standalone } from '../../../lib/api/game'
 
 export function usePublished(active: boolean) {
   const [stories, setStories] = useState<Published[]>([])
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(standalone ? 'ready' : 'loading')
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error' | 'unavailable'>(standalone ? 'unavailable' : 'loading')
   const [version, refresh] = useState(0)
   useEffect(() => {
     if (standalone || !active) return

@@ -34,7 +34,8 @@ export function AddChild({ send }: { send: Update }) {
 function ChildRow({ item: c, cards, send, demo }: { item: Student; cards: StoryCard[]; send: Update; demo?: boolean }) {
   const [changed, notify] = useState('')
   const [confirm, ask] = useState(false)
-  const [suggestion, choose] = useState(c.suggestion ?? cards[0]?.id)
+  const [selection, choose] = useState(c.suggestion)
+  const suggestion = cards.find(card => card.id === selection) ?? cards[0]
   return <section className="family-unit">
     <h3>{c.name} · {c.age} tuổi</h3>
     <p>Mã hồ sơ · {c.id.slice(0,8)}</p>
@@ -43,13 +44,13 @@ function ChildRow({ item: c, cards, send, demo }: { item: Student; cards: StoryC
       <>
         {!c.history ? <p>Con đang giữ riêng tiến độ.</p> : !c.history.length ? <p>Con chưa bắt đầu câu chuyện nào.</p> :
           c.history.map(j => <p key={j.story}>{j.title} · {topics[j.topic]} · {j.active ? 'Đang chơi' : 'Đã hoàn thành'}</p>)}
-        <div className="family-inline">
-          <label>Gợi ý truyện cho con<select value={suggestion} onChange={e => choose(e.target.value)}>
+        {suggestion && <div className="family-inline">
+          <label>Gợi ý truyện cho con<select value={suggestion.id} onChange={e => choose(e.target.value)}>
             {cards.map(card => <option key={card.id} value={card.id}>{card.title}</option>)}</select></label>
           <Button kind="outline" onClick={async () => {
-            if (await send({ action: 'suggest', child: c.id, story: suggestion })) notify('Đã gửi gợi ý.')
+            if (await send({ action: 'suggest', child: c.id, story: suggestion.id })) notify('Đã gửi gợi ý.')
           }}>Gửi gợi ý</Button>
-        </div>
+        </div>}
       </>}
     {!demo && !c.deletion && <details><summary>Quyền truy cập và mật khẩu</summary>
       <form className="family-inline" onSubmit={async e => {

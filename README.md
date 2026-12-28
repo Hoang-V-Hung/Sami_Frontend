@@ -18,9 +18,10 @@ Xem [tên đăng nhập và mật khẩu mẫu của phụ huynh và học sinh]
 2. Tạo ba dự án theo bảng. Giữ cấu hình build mặc định của [NestJS trên Vercel](https://vercel.com/docs/frameworks/backend/nestjs). Với hai dự án Next.js dùng `npm run build` và thư mục đầu ra mặc định.
 3. Với quản trị, bật **Include source files outside of the Root Directory in the Build Step** trong [phần Root Directory](https://vercel.com/docs/monorepos/monorepo-faq). Studio sử dụng màn chơi, ảnh và mã phát giọng trong `user`. Chỉ đẩy riêng `admin/dashboard` sẽ thiếu các tệp này.
 4. Đặt biến môi trường cho đúng môi trường triển khai. Mỗi URL chỉ gồm giao thức và tên miền, không thêm `/api`, `/admin` hay `/signin`. Đặt hai địa chỉ giao diện trên API đúng tên miền người dùng thực sự truy cập. Triển khai lại API và hai giao diện sau khi đổi biến môi trường.
-5. Kiểm tra `/api/speech` trên tên miền API. Chế độ dùng thử trả về `enabled` bằng `true`, `mode` bằng `trial` và danh sách tên giọng. Mở **Chiếc ghế xanh**, bật loa, xác nhận tham gia rồi nghe lời kể và bấm **Tiếp tục** để nghe cô Lan. Trên cổng quản trị, mở `/signin` và thử xem trước bản nháp.
+5. Kiểm tra `/api/published` trên tên miền người chơi. **Chơi ngay** và **Thư viện** dùng danh sách này và lọc theo độ tuổi của học sinh. Nếu danh sách trống, hãy kiểm tra trạng thái xuất bản trong quản trị.
+6. Kiểm tra `/api/speech` trên tên miền API. Chế độ dùng thử trả về `enabled` bằng `true`, `mode` bằng `trial` và danh sách tên giọng. Mở một truyện đã xuất bản, bật loa và xác nhận tham gia để nghe lời kể. Trên cổng quản trị, mở `/signin` và thử xem trước bản nháp.
 
-Để chỉ demo truyện có sẵn, triển khai riêng `user` trên Vercel và bỏ trống `API_ORIGIN`. Khi đó trình duyệt dùng giọng tiếng Việt cài trên thiết bị. Đăng nhập, báo cáo, quản trị và truyện đăng từ Studio cần API.
+Trên Vercel, dự án `user` cần `API_ORIGIN` để tải truyện. Nếu thiếu biến này, trang chơi thông báo thư viện chưa kết nối với máy chủ. Truyện mẫu chỉ phục vụ Studio và kiểm thử.
 
 ## Đọc trực tiếp theo kịch bản
 

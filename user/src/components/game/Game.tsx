@@ -50,7 +50,7 @@ export default function Game() {
     } finally { setOpening(undefined) }
   }
   const age = account?.role === 'child' ? account.age : 15
-  const cards = useMemo(() => storyCards(shelf.stories).filter(c => c.minimumAge <= age), [shelf.stories, age])
+  const cards = useMemo(() => storyCards(shelf.stories, age), [shelf.stories, age])
   return <>
     <a className="skip" href="#main">Đến nội dung chính</a>
     <div id="root">
