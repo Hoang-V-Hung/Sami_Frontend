@@ -1,10 +1,13 @@
 'use client'
 
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { staffRequest, staffHeaders, signInAgain } from '@/lib/staff'
 import { useEffect, useState } from 'react'
 import { Player } from '@game/Player'
 import { useSettings } from '@game/ui/useSettings'
 import { setVoiceSession } from '@/voice/player'
+import { backdrop } from '@shared/artwork'
 import type { Script } from '@shared/progress'
 import { playable } from '@shared/chapters'
 import { storyCard, type StoryCard } from '@game/library/stories'
@@ -12,6 +15,7 @@ import { valid } from '@shared/schema'
 import type { Project } from '@/components/workspace/model'
 
 export default function StudioPreview() {
+  const router = useRouter()
   const [script, setScript] = useState<Script>()
   const [card, show] = useState<StoryCard>()
   const [failed, fail] = useState(false)
@@ -30,6 +34,7 @@ export default function StudioPreview() {
         id: project?.id ?? 'preview', title: doc.title, summary: project?.summary ?? 'Bản xem thử Studio',
         education: project?.education, topic: project?.topic, chapterCount: doc.chapters?.length,
         sceneCount: doc.scenes.length, cover: doc.scenes[0].bg,
+        customArt: !!doc.art, coverImage: backdrop(doc.art, doc.scenes[0].bg)?.preview,
       }))
       if (active) setScript(playable(doc, project?.summary ?? 'Bản xem thử Studio', false, id ?? undefined))
     }
@@ -45,7 +50,8 @@ export default function StudioPreview() {
   }, [])
   function quit() {
     const id = script?.projectId
-    location.assign(id ? '/admin?project=' + encodeURIComponent(id) : '/admin/studio')
+    const view = new URLSearchParams(location.search).get('from') === 'studio' ? '/admin/studio' : '/admin'
+    router.replace(id ? view + '?project=' + encodeURIComponent(id) : '/admin/studio')
   }
   return (
     <>
@@ -57,7 +63,7 @@ export default function StudioPreview() {
           <Player card={card} send={async () => undefined} source={script} prefs={prefs} quit={quit} />
         ) : (
           <div className="waiting" role="status">
-            {failed ? <a href="/admin">Chưa mở được kịch bản. Về quản trị</a> : 'Đang mở Dấu Chân…'}
+            {failed ? <Link href="/admin">Chưa mở được kịch bản. Về quản trị</Link> : 'Đang mở Dấu Chân…'}
           </div>
         )}
       </div>

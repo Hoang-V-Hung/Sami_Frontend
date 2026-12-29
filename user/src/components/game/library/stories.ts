@@ -22,6 +22,8 @@ export interface StoryCard {
   topic: Topic
   topicTitle?: string
   cover: number
+  coverImage?: string
+  customArt?: boolean
   education?: Education
   minimumAge: number
   revision: number
@@ -40,10 +42,16 @@ export function storyCard(item: Published): StoryCard {
     detail: [minimumAge + '–15 tuổi', size].filter(Boolean).join(' · '),
     ...(item.topicTitle && { topicTitle:item.topicTitle }),
     topic: isTopic(item.topic) ? item.topic : defaultTopic,
+    coverImage: item.coverImage,
+    customArt: item.customArt,
     cover: item.cover === 1 || item.cover === 2 ? item.cover : 0,
     education, minimumAge, revision: item.revision ?? 1,
     minutes: education?.minutes ?? readingMinutes(item.sceneCount, chapterCount),
   }
+}
+
+export function coverStyle(card: StoryCard) {
+  return card.coverImage ? { background: 'url("' + card.coverImage + '") center / cover no-repeat' } : undefined
 }
 
 export function storyCards(published: Published[], age = 15): StoryCard[] {

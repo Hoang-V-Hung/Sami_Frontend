@@ -1,4 +1,5 @@
-import { actorNames, backgrounds } from '@shared/model'
+import { backdrop } from '@shared/artwork'
+import { actorNames, backgrounds, type Scene } from '@shared/model'
 import type { CSSProperties, ReactNode } from 'react'
 import { Avatar, Button, Figure } from '../ui/Controls'
 import type { Settings } from '../ui/useSettings'
@@ -28,6 +29,8 @@ export function Stage(props: Props) {
   const { book, doc } = script
   const { line, bindCaption } = speech
   const scene = current(script, p)
+  const art = doc?.art ?? book?.art
+  const place = backdrop(art, scene.bg)
   const last = p.index === scene.lines.length - 1
   const choice = p.stage === 'scene' && scene.type === 'choice' && last
   const reflect = book && p.stage === 'scene' && scene.type === 'end' && last
@@ -37,12 +40,12 @@ export function Stage(props: Props) {
   const name = p.role && book?.bookNames[p.role]
   const prefix = book ? 'book' : 'draft'
   const who = line?.who ?? -1
-  const actor = (doc?.casting ?? book?.casting)?.[who]?.label || actorNames[who] || backgrounds[scene.bg]
+  const actor = (doc?.casting ?? book?.casting)?.[who]?.label || actorNames[who] || place?.label || backgrounds[scene.bg]
   const label = clear || reflect ? undefined
     : book && choice ? name + ' nghĩ thầm'
     : actor + (line?.inner ? ' nghĩ thầm' : '')
-  const cast =
-    book && (choice || thinking || reflect)
+  const focused = book && (thinking || (!art && (choice || reflect)))
+  const cast: Scene['cast'] = focused
       ? [{ who: p.role === 'minh' ? 0 : 1, x: 50, size: 100 }]
       : scene.cast
   const speaker = cast.find((v) => v.who === who)
@@ -74,7 +77,7 @@ export function Stage(props: Props) {
             <div className="trace">
               {p.steps.map((step, i) => (
                 <div key={i}>
-                  <Avatar who={step.role === 'minh' ? 0 : 1} />
+                  <Avatar art={art} who={step.role === 'minh' ? 0 : 1} />
                   <span>
                     <small>
                       {book.bookNames[step.role]} · Chương {i + 1}
@@ -216,7 +219,8 @@ export function Stage(props: Props) {
   }
   return (
     <main id="main" className={'visual-novel ' + (book ? 'long-play' : 'draft-game') + ' scene-' + state}>
-      <div className={'set-back bg' + scene.bg} aria-hidden="true" />
+      <div className={'set-back bg' + scene.bg} aria-hidden="true"
+        style={place ? { background: 'url("' + place.image + '") center / cover no-repeat' } : undefined} />
       {header}
       <div className={'stage-floor ' + (clear ? 'clear-floor' : '')}>
         <div className="performers" aria-hidden="true">
@@ -226,12 +230,12 @@ export function Stage(props: Props) {
                 key={a.who}
                 className={
                   'player-cutout ' +
-                  (doc ? 'draft-actor' : cast.length === 1 ? 'solo' : i ? 'right' : 'left') +
+                  ((doc || (art && !focused)) ? 'draft-actor' : cast.length === 1 ? 'solo' : i ? 'right' : 'left') +
                   (speaker && speaker !== a ? ' faded' : '')
                 }
-                style={{ '--at': a.x + '%', '--scale': a.size / 100 } as CSSProperties}
+                style={{ '--at': a.x + '%', '--scale': a.size / 100, bottom: (a.y ?? 0) + '%' } as CSSProperties}
               >
-                <Figure who={a.who} />
+                <Figure who={a.who} art={art} flip={a.flip} />
               </div>
             ))}
         </div>

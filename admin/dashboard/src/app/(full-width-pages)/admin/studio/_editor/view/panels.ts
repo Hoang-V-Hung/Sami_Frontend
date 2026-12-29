@@ -2,7 +2,7 @@ import { ic, letter, btn, pill, pad, esc } from './controls'
 import { option, field } from './fields'
 import { list, seq, find, cur } from '../core/selection'
 import { type Editor } from '../core/context'
-import { sprite } from './canvas'
+import { visualPanel } from './visualPanel'
 import { type Scene } from '@shared/model'
 
 function target(ctx: Editor, to: number, i = -1) {
@@ -30,7 +30,7 @@ function linkPanel(ctx: Editor, s: Scene) {
   return `<label class="field">Câu hỏi${field('question', s.question, 'Câu hỏi cho trẻ', 0, 105)}</label>
  <div class="row toplabel"><strong>Phương án</strong><small>${s.options.length} lựa chọn</small></div>
  ${s.options.map((o, i) => `<div class="editCard"><div class="entry">${pill(i)}${field('answer:' + i, o.text, 'Phương án ' + letter(i), 2, 180)}${btn('remove-option:' + i, 'trash', '', 'mini del', 'Xóa phương án')}</div>${target(ctx, o.to, i)}</div>`).join('')}
- ${s.options.length < 6 ? btn('add-option', 'add', 'Thêm phương án', 'dashed wide') : ''}`
+ ${s.options.length < (ctx.doc.chapters ? 3 : 6) ? btn('add-option', 'add', 'Thêm phương án', 'dashed wide') : ''}`
 }
 
 function voicePanel(ctx: Editor, s: Scene) {
@@ -38,7 +38,7 @@ function voicePanel(ctx: Editor, s: Scene) {
     ? '<p>Giữ ba dòng cuối theo thứ tự suy nghĩ của ' + esc(ctx.names[0]) + ', suy nghĩ của ' +
       esc(ctx.names[1]) + ' và lời kể chuyển cảnh. Chèn lời thoại trước ba dòng này.</p>'
     : ctx.doc.chapters && s.type === 'choice' ? '<p>Nhập một dòng suy nghĩ của vai này trước khi người chơi chọn.</p>' : ''
-  return `${btn('voices', 'speaker', 'Thư viện giọng nói', 'border wide')}
+  return `<div class="voice-options">${btn('voices', 'speaker', 'Thư viện giọng nói', 'border')}${btn('character', 'add', '', 'soft', 'Thêm nhân vật')}</div>
    ${hint}
    <div class="row"><strong>Lượt thoại</strong><small>${s.lines.length}</small></div>
  ${s.lines
@@ -46,38 +46,12 @@ function voicePanel(ctx: Editor, s: Scene) {
      (
        l,
        i,
-     ) => `<div class="editCard ${ctx.line === i ? 'focus' : ''}"><div class="row compact">${btn('turn:' + i, null, pad(i + 1), 'mini', 'Xem lượt thoại')}<select data-field="who:${i}" aria-label="Người nói lượt ${i + 1}">${[-1, 0, 1, 2].map((w) => option(w, ctx.names[w] || 'Lời dẫn', l.who)).join('')}</select>${btn('up:' + i, 'up', '', 'mini', 'Đưa lên', i ? '' : 'disabled')}${btn('down:' + i, 'down', '', 'mini', 'Đưa xuống', i === s.lines.length - 1 ? 'disabled' : '')}${btn('delete-line:' + i, 'trash', '', 'mini', 'Xóa thoại', s.lines.length === 1 ? 'disabled' : '')}</div>
+     ) => `<div class="editCard ${ctx.line === i ? 'focus' : ''}"><div class="row compact">${btn('turn:' + i, null, pad(i + 1), 'mini', 'Xem lượt thoại')}<select data-field="who:${i}" aria-label="Người nói lượt ${i + 1}">${[-1, ...ctx.names.keys()].map((w) => option(w, ctx.names[w] || 'Lời dẫn', l.who)).join('')}</select>${btn('up:' + i, 'up', '', 'mini', 'Đưa lên', i ? '' : 'disabled')}${btn('down:' + i, 'down', '', 'mini', 'Đưa xuống', i === s.lines.length - 1 ? 'disabled' : '')}${btn('delete-line:' + i, 'trash', '', 'mini', 'Xóa thoại', s.lines.length === 1 ? 'disabled' : '')}</div>
  ${field('word:' + i, l.text, 'Nội dung lượt thoại ' + (i + 1), 3, 320)}${btn('speak:' + i, 'speaker', 'Nghe thử', 'soft listen', 'Nghe thử lượt thoại ' + (i + 1))}</div>`,
    )
    .join('')}
  ${btn('new-line', 'add', 'Thêm lượt thoại', 'dashed wide')}
  <p class="muted">Các lượt thoại dùng chung bối cảnh và nhân vật. Sau lượt cuối, người chơi mới thấy lựa chọn hoặc nút chuyển cảnh.</p>`
-}
-
-function visualPanel(ctx: Editor, s: Scene) {
-  const a = s.cast.find((a) => a.who === ctx.actor)
-  return `<strong>Phông nền</strong><div class="bglist">${ctx.bgNames.map((v, i) => `<button data-do="bg:${i}" class="${s.bg === i ? 'picked' : ''}"><span class="scenery bg${i}"></span>${v}</button>`).join('')}</div>
- <strong>Nhân vật trong cảnh</strong>${ctx.names
-   .map((n, i) => {
-     let on = s.cast.some((a) => a.who === i)
-     return `<div class="cast ${i === ctx.actor ? 'picked' : ''}"><button data-do="person:${i}"><span class="avatar">${sprite(ctx, { x: 50, size: 150, who: i })}</span>${esc(n)}</button>${btn(on ? 'hide:' + i : 'person:' + i, on ? 'minus' : 'add', '', on ? '' : 'soft', on ? 'Ẩn nhân vật' : 'Thêm vào cảnh')}</div>`
-   })
-   .join('')}
- ${
-   a
-     ? `<div class="controls"><strong>${esc(ctx.names[ctx.actor])}</strong>${(
-         [
-           ['x', 'Vị trí ngang', 8, 92],
-           ['size', 'Kích thước', 44, 104],
-         ] as const
-       )
-         .map(
-           ([k, t, min, max]) =>
-             `<label>${t}<output>${a[k]}%</output><input data-field="range:${k}" type="range" min="${min}" max="${max}" value="${a[k]}"></label>`,
-         )
-         .join('')}</div>`
-     : ''
- }`
 }
 
 export function panel(ctx: Editor, reset = false) {

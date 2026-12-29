@@ -9,10 +9,6 @@
   }
 }
 
-.studio-editor .brand {
-  color: var(--ink);
-  text-decoration: none;
-}
 .studio-editor .brand:focus-visible {
   outline: 3px solid #bdb0ff;
   outline-offset: 2px;
@@ -21,7 +17,7 @@
   flex: none;
   white-space: nowrap;
 }
-.studio-editor .save:is(.local, .error, .offline) svg {
+.studio-editor .save:is(.local, .error, .offline, .pending, .new) svg {
   color: #b35a24;
 }
 .studio-editor .save:hover {
@@ -53,18 +49,18 @@
   max-width: min(92vw, 500px);
   text-align: center;
 }
-@media (max-width: 1270px) {
-  .studio-editor .launch span {
+@media (max-width: 940px) {
+  .studio-editor .workflow span {
     display: none;
   }
-  .studio-editor #bar .launch {
+  .studio-editor #bar .workflow {
     padding: 0;
     width: 36px;
     flex: none;
   }
 }
 @media (max-width: 660px) {
-  .studio-editor #bar .launch {
+  .studio-editor #bar .workflow {
     width: 32px;
   }
   .studio-editor .preview .actions {
@@ -129,8 +125,7 @@
 .studio-editor .project-unavailable h1 {
   font-size: 1.3rem;
 }
-.studio-editor .project-unavailable .btn,
-.studio-editor .admin-link {
+.studio-editor .project-unavailable .btn {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -151,25 +146,12 @@
   color: #a34618;
 }
 @media (max-width: 1100px) {
-  .studio-editor #bar .brand strong {
-    display: none;
-  }
   .studio-editor #bar .save.error span {
     position: absolute;
     clip-path: inset(50%);
   }
 }
 @media (max-width: 660px) {
-  .studio-editor.staff #bar .brand,
-  .studio-editor:not(.staff) #bar .admin-link span {
-    display: none;
-  }
-  .studio-editor.staff #bar .admin-link {
-    width: auto;
-    padding: 0 7px 0 3px;
-    font-size: 0.79rem;
-    gap: 2px;
-  }
   .studio-editor #bar .pair {
     flex: none;
   }
@@ -182,8 +164,7 @@
     min-width: 32px;
     max-width: 34px;
   }
-  .studio-editor #tools .btn.square,
-  .studio-editor #bar .brand {
+  .studio-editor #tools .btn.square {
     min-width: 32px;
   }
   .studio-editor .scene-title button:first-of-type {

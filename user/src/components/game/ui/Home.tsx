@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import type { Browse } from '../library/stories'
+import { HomeMusic } from './HomeMusic'
 import { HowToPlay } from './HowToPlay'
 import { Button, Modal, Tools } from './Controls'
 import { Icon } from './Icon'
@@ -9,11 +10,12 @@ import { standalone } from '../../../lib/api/game'
 interface Props {
   prefs: Preferences
   account?: string
+  music?: string
   browse: (view: Browse) => void
   profile: () => void
   info: () => void
 }
-export function Home({ prefs, account, browse, profile, info }: Props) {
+export function Home({ prefs, account, music, browse, profile, info }: Props) {
   const [help, show] = useState(false)
   const [message, notify] = useState('')
   const [full, setFull] = useState(false)
@@ -44,6 +46,7 @@ export function Home({ prefs, account, browse, profile, info }: Props) {
       </div>
       <header className="game-head">
         <Tools prefs={prefs}>
+          {music && <HomeMusic src={music} paused={prefs.open || help} />}
           <button className="hud-icon" data-a="game-full" aria-label="Toàn màn hình" onClick={fullscreen}>
             <Icon name={full ? 'shrink' : 'expand'} />
           </button>

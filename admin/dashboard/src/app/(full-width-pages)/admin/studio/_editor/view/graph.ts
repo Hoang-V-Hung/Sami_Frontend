@@ -1,3 +1,4 @@
+import { bindGraphPan } from '../actions/graphPan'
 import { list, find, seq } from '../core/selection'
 import { destinations } from '@shared/branches'
 import { esc, letter } from './controls'
@@ -6,7 +7,15 @@ import { badge } from './sidebar'
 import { type Editor } from '../core/context'
 import { type Scene } from '@shared/model'
 
-export function graph(ctx: Editor) {
+export function graph(ctx: Editor, reset = false) {
+  const previous = !reset && ctx.$('.graphscroll')
+  const drawing = previous && previous.querySelector('svg')?.getBoundingClientRect()
+  const viewport = previous && previous.getBoundingClientRect()
+  // Keep the same point in the middle of the viewport when zooming.
+  const focus = drawing && viewport && drawing.width && drawing.height ? {
+    x: (viewport.left + previous.clientWidth / 2 - drawing.left) / drawing.width,
+    y: (viewport.top + previous.clientHeight / 2 - drawing.top) / drawing.height,
+  } : null
   const box = ctx.$('#desk'),
     lev = new Map<number, number>(),
     queue = [[list(ctx)[0].id, 0]]
@@ -69,10 +78,19 @@ export function graph(ctx: Editor) {
     })
   })
   box.className = 'graph'
-  box.innerHTML = `<div class="graphlabel"><strong>Luồng câu chuyện</strong><span>Chọn một cảnh để biên tập</span></div><div class="graphscroll"><div class="mapwrap"><div class="mapcanvas"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${paths}</svg>${nodes}</div></div></div>`
-  const zone = ctx.$('.graphscroll'),
-    scale =
-      Math.max(0.62, Math.min(1.2, (zone.clientWidth - 36) / W, (zone.clientHeight - 32) / H)) * ctx.zoom
-  ctx.$('.mapwrap').style.cssText = `width:${W * scale}px;height:${H * scale}px;`
-  ctx.$('.mapcanvas').style.transform = 'scale(' + scale + ')'
+  box.innerHTML = `<div class="graphlabel"><strong>Luồng câu chuyện</strong><span>Kéo để di chuyển sơ đồ · Bấm vào cảnh để biên tập</span></div><div class="graphscroll"><div class="mapwrap"><div class="mapcanvas"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${paths}</svg>${nodes}</div></div></div>`
+  const zone = ctx.$('.graphscroll')
+  const w = zone.clientWidth
+  const h = zone.clientHeight
+  const scale = Math.max(0.62, Math.min(1.2, (w - 36) / W, (h - 32) / H)) * ctx.zoom
+  const width = W * scale
+  const height = H * scale
+  // Let the user pan past the outermost nodes, including on small maps.
+  const left = Math.max(w / 2, w - width / 2 - 24)
+  const top = Math.max(h / 2, h - height / 2 - 24)
+  ctx.$('.mapwrap').style.cssText = `width:${width + 2 * left}px;height:${height + 2 * top}px;`
+  ctx.$('.mapcanvas').style.cssText = `left:${left}px;top:${top}px;transform:scale(${scale})`
+  zone.scrollLeft = left + (focus ? focus.x * width : Math.min(w, width) / 2) - w / 2
+  zone.scrollTop = top + (focus?.y ?? 0.5) * height - h / 2
+  bindGraphPan(zone)
 }

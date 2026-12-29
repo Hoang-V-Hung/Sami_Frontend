@@ -1,6 +1,7 @@
 // Generated from be/shared by npm run shared:sync.
-import type { Scene, StudioDoc } from './model.ts'
-import { roles, profiles, speeds } from './catalog.ts'
+import { actorNames, backgrounds, type Artwork, type Scene, type StudioDoc } from './model.ts'
+import { artBudget, imageBytes, isWebp } from './artwork.ts'
+import { profiles, speeds } from './catalog.ts'
 
 // The editor, JSON import and API share these structural constraints.
 // Empty strings and unlinked destinations are allowed in unfinished drafts.
@@ -16,12 +17,21 @@ const object = (value: unknown, size: number): value is Record<string, unknown> 
 const string = (value: unknown): value is string => typeof value === 'string' && value.length <= 4000
 const number = (value: unknown): value is number =>
   typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value < 100_000_000
-const actor = (value: unknown) => number(value) && [0, 1, 2].includes(value)
 const between = (n: unknown, min: number, max: number) =>
   typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max
 const unique = <T>(items: T[], key: keyof T) => new Set(items.map((item) => item[key])).size === items.length
 
-function validScene(s: unknown): s is Scene {
+function validArt(art: unknown): art is Artwork {
+  if (!object(art, 2) || !Array.isArray(art.backgrounds) || !Array.isArray(art.characters)) return false
+  if (art.characters.length < actorNames.length) return false
+  if (!art.characters.every(value => (number(value) && value < actorNames.length) || isWebp(value))) return false
+  if (!art.backgrounds.every(b => object(b, 3) && string(b.label) && b.label.trim() && b.label.length <= 60 &&
+    isWebp(b.image) && isWebp(b.preview) && b.preview.length <= 32_768)) return false
+  return imageBytes({ backgrounds: art.backgrounds, characters: art.characters }) <= artBudget
+}
+
+function validScene(s: unknown, actors: number, places: number): s is Scene {
+  const actor = (id: unknown) => number(id) && id < actors
   return (
     object(s, 9) &&
     number(s.id) &&
@@ -29,12 +39,15 @@ function validScene(s: unknown): s is Scene {
     string(s.title) &&
     typeof s.type === 'string' &&
     Object.hasOwn(kinds, s.type) &&
-    actor(s.bg) &&
+    number(s.bg) && s.bg < places &&
     number(s.to) &&
     string(s.question) &&
     Array.isArray(s.cast) &&
-    s.cast.length <= 3 &&
-    s.cast.every((a) => object(a, 3) && actor(a.who) && between(a.x, 0, 100) && between(a.size, 30, 110)) &&
+    s.cast.length <= actors &&
+    s.cast.every(a => typeof a === 'object' && a !== null &&
+      object(a, 3 + Number('y' in a) + Number('flip' in a)) &&
+      actor(a.who) && between(a.x, 0, 100) && between(a.size, 10, 125) &&
+      (!('y' in a) || between(a.y, 0, 85)) && (!('flip' in a) || typeof a.flip === 'boolean')) &&
     unique(s.cast, 'who') &&
     Array.isArray(s.lines) &&
     between(s.lines.length, 1, 299) &&
@@ -45,10 +58,12 @@ function validScene(s: unknown): s is Scene {
   )
 }
 
-function validCasting(casting: unknown) {
+function validCasting(casting: unknown, actors: number) {
   return (
-    object(casting, roles.length) &&
-    roles.every(({ who }) => {
+    object(casting, actors + 1) &&
+    Object.keys(casting).every(key => {
+      const who = Number(key)
+      if (!Number.isInteger(who) || String(who) !== key || who < -1 || who >= actors) return false
       const entry = casting[who]
       return (
         object(entry, 3) &&
@@ -64,10 +79,17 @@ function validCasting(casting: unknown) {
 }
 
 export function valid(d: unknown): d is StudioDoc {
+  if (typeof d !== 'object' || d === null) return false
+  let assets: Artwork | undefined
+  if ('art' in d) {
+    if (!validArt(d.art)) return false
+    assets = d.art
+  }
+  const actors = assets?.characters.length ?? actorNames.length
+  const places = backgrounds.length + (assets?.backgrounds.length ?? 0)
   return (
-    typeof d === 'object' && d !== null &&
-    object(d, 3 + Number('casting' in d) + Number('chapters' in d)) &&
-    (!('casting' in d) || validCasting(d.casting)) &&
+    object(d, 3 + Number('casting' in d) + Number('chapters' in d) + Number('art' in d)) &&
+    ('casting' in d ? validCasting(d.casting, actors) : actors === actorNames.length) &&
     (!('chapters' in d) || (Array.isArray(d.chapters) && between(d.chapters.length, 1, 16) &&
       d.chapters.every(c => object(c, 3) && number(c.start) && number(c.minh) && number(c.an)) &&
       new Set(d.chapters.flatMap(c => [c.start, c.minh, c.an])).size === 3 * d.chapters.length)) &&
@@ -77,7 +99,7 @@ export function valid(d: unknown): d is StudioDoc {
     d.guide.every(string) &&
     Array.isArray(d.scenes) &&
     between(d.scenes.length, 1, 150) &&
-    d.scenes.every(validScene) &&
+    d.scenes.every(s => validScene(s, actors, places)) &&
     unique(d.scenes, 'id')
   )
 }

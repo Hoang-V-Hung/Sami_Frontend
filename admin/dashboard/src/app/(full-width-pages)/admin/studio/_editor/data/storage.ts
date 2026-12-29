@@ -1,6 +1,7 @@
+import { snapshot } from './artwork'
 import type { StudioDoc } from '@shared/model'
 import type { ProjectSession } from './project'
-export type SaveStatus = 'saved' | 'saving' | 'local' | 'offline' | 'error'
+export type SaveStatus = 'new' | 'pending' | 'saved' | 'saving' | 'local' | 'offline' | 'error'
 export interface Initial {
   doc: StudioDoc
   status: SaveStatus
@@ -133,7 +134,7 @@ export function createSaver(onStatus: Notify, project?: ProjectSession) {
   }
 
   function enqueue(doc: StudioDoc) {
-    next = structuredClone(doc)
+    next = snapshot(doc)
     if (!project) cache(next, true)
     onStatus('saving')
     clearTimeout(timeout)

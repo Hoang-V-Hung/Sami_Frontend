@@ -21,13 +21,14 @@ export function saved(ctx: Editor, next: SaveStatus, reason?: string | null, cod
 }
 
 export function save(ctx: Editor) {
+  if (ctx.isNew) return saved(ctx, 'pending')
   if (ctx.saveBlocked) return
   ctx.saver.enqueue(ctx.doc)
 }
 
 export async function syncDraft(ctx: Editor) {
   if (ctx.saveBlocked) return false
-  if (ctx.staff && ctx.status === 'saved') return true
+  if (ctx.isNew || ctx.status === 'saved') return true
   if (ctx.status !== 'saving') save(ctx)
   return ctx.saver.flush()
 }
@@ -54,9 +55,10 @@ export async function saveNow(ctx: Editor) {
 }
 
 export async function leaveStudio(ctx: Editor, url: string) {
+  if (ctx.status === 'pending' && !window.confirm('Kịch bản chưa lưu. Rời trang và bỏ thay đổi?')) return
   const saved = await syncDraft(ctx)
   if (ctx.signal.aborted) return
-  if (saved) location.assign(url)
+  if (saved) ctx.router.push(url)
   else showSaveError(ctx)
 }
 
@@ -65,10 +67,10 @@ export async function launchGame(ctx: Editor) {
     verify(ctx)
     return
   }
-  if (ctx.staff) return leaveStudio(ctx, '/preview?preview=' + encodeURIComponent(ctx.staff.id))
+  if (ctx.staff) return leaveStudio(ctx, '/preview?preview=' + encodeURIComponent(ctx.staff.id) + '&from=studio')
   const saved = await syncDraft(ctx)
   if (ctx.signal.aborted) return
-  if (saved) location.assign('/preview?play=studio')
+  if (saved) ctx.router.push('/preview?play=studio')
   else
     modal(
       ctx,

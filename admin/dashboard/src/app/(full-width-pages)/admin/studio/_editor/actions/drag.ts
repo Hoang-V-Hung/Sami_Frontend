@@ -1,3 +1,4 @@
+import { editableArt } from '../data/artwork'
 import { cur } from '../core/selection'
 import { keep } from '../core/history'
 import { save } from '../data/persistence'
@@ -12,21 +13,25 @@ export function bindDrag(ctx: Editor) {
     let box = e.target.parentElement!.getBoundingClientRect(),
       who = +e.target.dataset.who!,
       a = cur(ctx).cast.find((a) => a.who === who)
-    ctx.drag = { el: e.target, x: e.clientX, a: a!, start: a!.x, width: box.width, moved: false }
+    ctx.drag = { el: e.target, x: e.clientX, a: a!, start: a!.x, width: box.width,
+      y: e.clientY, bottom: a!.y ?? 0, height: box.height, moved: false }
     e.target.setPointerCapture(e.pointerId)
   })
   ctx.listen(ctx.root, 'pointermove', (e) => {
     if (!ctx.drag) return
-    let d = e.clientX - ctx.drag.x
-    if (!ctx.drag.moved && Math.abs(d) < 4) return
+    const d = e.clientX - ctx.drag.x
+    const dy = ctx.drag.y - e.clientY
+    if (!ctx.drag.moved && Math.hypot(d, dy) < 4) return
     if (!ctx.drag.moved) {
       ctx.drag.moved = true
       keep(ctx)
+      ctx.doc.art ??= editableArt(ctx.doc)
     }
-    ctx.drag.a.x = Math.min(92, Math.max(8, Math.round(ctx.drag.start + (d / ctx.drag.width) * 100)))
+    ctx.drag.a.x = Math.min(100, Math.max(0, Math.round(ctx.drag.start + (d / ctx.drag.width) * 100)))
+    ctx.drag.a.y = Math.min(85, Math.max(0, Math.round(ctx.drag.bottom + dy * 100 / ctx.drag.height)))
     ctx.drag.el.style.setProperty('--x', ctx.drag.a.x + '%')
+    ctx.drag.el.style.bottom = ctx.drag.a.y + '%'
   })
-  //drag
   function finishDrag() {
     if (ctx.drag?.moved) {
       ctx.actor = ctx.drag.a.who

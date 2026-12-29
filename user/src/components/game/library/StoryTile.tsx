@@ -1,7 +1,7 @@
 import { topicName } from '@shared/topics'
 import { Figure } from '../ui/Controls'
 import { Icon } from '../ui/Icon'
-import type { Browse, StoryCard } from './stories'
+import { coverStyle, type Browse, type StoryCard } from './stories'
 
 interface Props {
   card: StoryCard
@@ -16,8 +16,8 @@ interface Props {
 function Cover({ card, choosing }: { card: StoryCard; choosing: boolean }) {
   const book = !!card.chapterCount
   return (
-    <div className={'story-art art-' + card.cover}>
-      {choosing && (
+    <div className={'story-art art-' + card.cover} style={coverStyle(card)}>
+      {choosing && !card.customArt && (
         <div className={book ? 'cover-duo' : 'cover-solo'} aria-hidden="true">
           <Figure who={0} />
           {book && <Figure who={1} />}

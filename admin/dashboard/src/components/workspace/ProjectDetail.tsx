@@ -1,3 +1,4 @@
+import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { VersionTools } from './views/VersionTools'
 import { LessonFields } from './views/LessonFields'
 import { defaultTopic, topicName } from '@shared/topics'
@@ -102,9 +103,9 @@ export default function ProjectDetail({
 
   return (
     <>
-      <a className="back" href="?page=cms">
+      <WorkspaceLink className="back" href="?page=cms">
         <Icon name="back" /> {menu[role]}
-      </a>
+      </WorkspaceLink>
       <Heading title={p.title} subtitle={description[p.status]}>
         <Badge status={p.status} />
       </Heading>

@@ -1,3 +1,4 @@
+import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import type { Report } from '@shared/project'
 import { safetyReason } from '@shared/family'
 import { Heading, Button } from '../Controls'
@@ -29,7 +30,7 @@ export function Support({ office, onResolve }: { office: Office; onResolve: (id:
                 <Button action="checked" kind="ghost" onClick={() => onResolve(r.id,'safe')}>Đã rà soát</Button>
               </div>}
               {r.story && (projects.some(p => p.id === r.story) ?
-                <a className="text-btn" href={'?project=' + encodeURIComponent(r.story)}>Rà soát · {projects.find(p => p.id === r.story)?.title}</a>
+                <WorkspaceLink className="text-btn" href={'?project=' + encodeURIComponent(r.story)}>Rà soát · {projects.find(p => p.id === r.story)?.title}</WorkspaceLink>
                 : <p>Truyện · {r.story}</p>)}
             </div>
             {r.resolved ? (

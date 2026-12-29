@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { SidebarProvider } from '@/context/SidebarContext'
 import { ThemeProvider } from '@/context/ThemeContext'
 import '../../globals.css'
@@ -10,7 +11,9 @@ export default function AdminPage() {
   return (
     <ThemeProvider>
       <SidebarProvider>
-        <AdminWorkspace />
+        <Suspense fallback={null}>
+          <AdminWorkspace />
+        </Suspense>
       </SidebarProvider>
     </ThemeProvider>
   )

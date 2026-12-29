@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { openVoiceLibrary } from '@/voice/library'
 import { preferences } from '@/voice/player'
 import { profiles } from '@shared/catalog'
-import type { Casting } from '@shared/model'
+import type { Artwork, Casting } from '@shared/model'
 import { Button, Modal } from './Controls'
 import { Icon } from './Icon'
 
@@ -11,10 +11,12 @@ import { labels, type Settings, type Preferences } from './useSettings'
 export function SettingsDialog({
   prefs,
   casting,
+  art,
   onApply,
 }: {
   prefs: Preferences
   casting?: Casting
+  art?: Artwork
   onApply?: (cast: Casting) => void
 }) {
   const [choice, setChoice] = useState(() => casting ?? preferences())
@@ -47,6 +49,7 @@ export function SettingsDialog({
         onClick={() =>
           openVoiceLibrary({
             casting: choice,
+            art,
             onApply: (selection) => {
               setChoice(selection)
               onApply?.(selection)

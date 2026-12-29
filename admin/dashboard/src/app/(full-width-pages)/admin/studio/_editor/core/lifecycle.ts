@@ -1,10 +1,10 @@
+import { guardHistory } from '@/lib/guardHistory'
 import { bindActions } from '../actions/actions'
 import { bindInputs } from '../actions/inputs'
 import { bindImport } from '../data/files'
 import { bindDrag } from '../actions/drag'
 import { closeModal, modal } from '../dialogs/modal'
 import { pane, go } from './navigation'
-import { saveNow } from '../data/persistence'
 import { restore, keep } from './history'
 import { stopSpeech } from '../preview/speech'
 import { graph } from '../view/graph'
@@ -20,13 +20,16 @@ export function start(ctx: Editor) {
   bindInputs(ctx)
   bindImport(ctx)
   bindDrag(ctx)
-  ctx.listen(ctx.dlg, 'cancel', closeModal.bind(null, ctx))
+  ctx.listen(ctx.dlg, 'cancel', (e) => {
+    e.preventDefault()
+    closeModal(ctx)
+  })
   ctx.listen(document, 'keydown', (e) => {
     if (ctx.dlg.open || document.getElementById('voice-library')) return
     if (e.key === 'Escape') pane(ctx)
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
       e.preventDefault()
-      saveNow(ctx)
+      ctx.$('#bar .save').click()
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.matches('textarea,input')) {
       e.preventDefault()
@@ -34,9 +37,14 @@ export function start(ctx: Editor) {
       else restore(ctx, ctx.undo, ctx.redo)
     }
   })
-  if (ctx.staff) {
+  if (ctx.staff || ctx.isNew) {
+    const stopGuard = guardHistory(() => {
+      if (ctx.status === 'saved' || ctx.status === 'new') return true
+      return window.confirm('Kịch bản chưa lưu xong. Bạn vẫn muốn rời trang?')
+    })
+    ctx.signal.addEventListener('abort', stopGuard, { once: true })
     ctx.listen(window, 'beforeunload', (event) => {
-      if (ctx.status === 'saved') return
+      if (ctx.status === 'saved' || ctx.status === 'new') return
       if (ctx.status === 'saving') ctx.saver.flush()
       event.preventDefault()
       event.returnValue = true
@@ -60,7 +68,6 @@ export function start(ctx: Editor) {
       document.getElementById('voice-library')?.remove()
       if (ctx.dlg.open) ctx.dlg.close()
       ctx.dlg.replaceChildren()
-      ctx.root.classList.remove('staff')
       delete ctx.root.dataset.pane
       ctx.$('#toast')?.classList.remove('on')
     },

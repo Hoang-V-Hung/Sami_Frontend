@@ -1,3 +1,4 @@
+import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { defaultTopic, topicName } from '@shared/topics'
 import { Badge, Button } from '../Controls'
 import { Icon } from '@game/ui/Icon'
@@ -6,7 +7,7 @@ import { formatDate, type Office, type Role, type ProjectRow } from '../model'
 export function Row({ item }: { item: ProjectRow }) {
   const color = item.status === 'changes' ? 'pink' : item.status === 'published' ? 'green' : 'blue'
   return (
-    <a href={'/admin?project=' + encodeURIComponent(item.id)} className="list-item project-row">
+    <WorkspaceLink href={'/admin?project=' + encodeURIComponent(item.id)} className="list-item project-row">
       <span className={'topic-icon ' + color}>
         <Icon name="file" />
       </span>
@@ -17,7 +18,7 @@ export function Row({ item }: { item: ProjectRow }) {
         </p>
       </div>
       <Badge status={item.status} />
-    </a>
+    </WorkspaceLink>
   )
 }
 
@@ -25,7 +26,7 @@ export type ViewProps = { office: Office; onCreate: () => void }
 export function CreateButton({ role, onCreate }: { role: Role; onCreate: () => void }) {
   return role === 'reviewer' ? null : (
     <Button action="new" icon="edit" onClick={onCreate}>
-      Tạo kịch bản
+      {role === 'editor' ? 'Tạo kịch bản mới' : 'Tạo kịch bản'}
     </Button>
   )
 }

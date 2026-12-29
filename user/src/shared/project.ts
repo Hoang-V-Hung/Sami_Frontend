@@ -20,6 +20,8 @@ export interface Published extends StoryInfo {
   chapterCount?: number
   roleNames?: readonly string[]
   cover?: number
+  coverImage?: string
+  customArt?: boolean
 }
 
 export interface ProjectRow extends StoryInfo {

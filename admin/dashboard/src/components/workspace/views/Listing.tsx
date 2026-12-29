@@ -1,3 +1,5 @@
+import { listingPath } from '../loadWorkspace'
+import { useStaff } from '@/context/StaffContext'
 import { Topics } from './Topics'
 import { useState } from 'react'
 import { Heading } from '../Controls'
@@ -13,10 +15,10 @@ export function Listing({
   selected,
 }: ViewProps & { selected: string }) {
   const [search, setSearch] = useState('')
-  const [status, setStatus] = useState(Object.hasOwn(states, selected) ? selected : '')
+  const { navigate } = useStaff()
   const query = normalize(search)
   const matches = projects.filter(
-    (p) => (!status || p.status === status) && normalize(p.title + ' ' + p.summary).includes(query),
+    (p) => (!selected || p.status === selected) && normalize(p.title + ' ' + p.summary).includes(query),
   )
   const titles = { editor: 'Biên tập kịch bản', reviewer: 'Thẩm định kịch bản', admin: 'Quản lý nội dung' }
   return (
@@ -39,9 +41,9 @@ export function Listing({
           </div>
           <div className="form-row">
             <label htmlFor="status">Trạng thái</label>
-            <select id="status" value={status} onChange={(event) => setStatus(event.target.value)}>
+            <select id="status" value={selected} onChange={(event) => navigate(listingPath(event.target.value))}>
               <option value="">Tất cả trạng thái</option>
-              {Object.entries(states).map(([key, value]) => (
+              {Object.entries(states).filter(([key]) => role !== 'reviewer' || key !== 'draft').map(([key, value]) => (
                 <option key={key} value={key}>
                   {value}
                 </option>

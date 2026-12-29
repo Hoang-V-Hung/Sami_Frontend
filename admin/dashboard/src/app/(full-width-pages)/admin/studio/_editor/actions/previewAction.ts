@@ -25,7 +25,7 @@ export function previewAction(ctx: Editor, k: string, y: string, i: number) {
     case 'smaller':
     case 'bigger':
       ctx.zoom = k === 'fit' ? 1 : Math.min(2.4, Math.max(0.4, ctx.zoom + (k === 'smaller' ? -0.2 : 0.2)))
-      graph(ctx)
+      graph(ctx, k === 'fit')
       break
     case 'phone':
     case 'desktop':

@@ -1,3 +1,4 @@
+import { addToScene, editableArt } from '../data/artwork'
 import { sceneForm, addScene } from '../dialogs/scenes'
 import { change, keep } from '../core/history'
 import { list, seq } from '../core/selection'
@@ -108,12 +109,13 @@ export function sceneAction(ctx: Editor, k: string, i: number, s: Scene) {
         redraw(ctx)
       } else
         change(ctx, () => {
-          const x = [22, 78, 50].find((t) => !s.cast.some((a) => Math.abs(a.x - t) < 18))
-          s.cast.push({ who: i, x: x || 50, size: 84 })
+          ctx.doc.art ??= editableArt(ctx.doc)
+          addToScene(s, i)
         })
       break
     case 'hide':
       change(ctx, () => {
+        ctx.doc.art ??= editableArt(ctx.doc)
         s.cast = s.cast.filter((a) => a.who !== i)
       })
       break

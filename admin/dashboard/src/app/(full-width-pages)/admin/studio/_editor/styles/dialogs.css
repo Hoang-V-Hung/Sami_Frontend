@@ -127,3 +127,95 @@
     font-size: 0.9rem;
   }
 }
+.studio-editor dialog[aria-busy] {
+  opacity: 0.78;
+  cursor: progress;
+}
+.studio-editor dialog [role="alert"] {
+  color: #b12948;
+  font-size: 0.9rem;
+}
+.studio-editor dialog [role="alert"]:empty {
+  display: none;
+}
+.studio-editor .script-templates,
+.studio-editor .script-form {
+  display: grid;
+  gap: 16px;
+}
+.studio-editor dialog.script-library {
+  width: min(660px, 94vw);
+}
+.studio-editor .script-tools,
+.studio-editor .leave-script .actions,
+.studio-editor .save-script .actions,
+.studio-editor .send-script .actions,
+.studio-editor .script-library .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.studio-editor .script-tools .btn {
+  padding: 0 12px;
+}
+.studio-editor .script-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.studio-editor .script-list li:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 5px;
+}
+.studio-editor .script-list li + li {
+  border-top: 1px solid var(--line);
+}
+.studio-editor .script-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  gap: 8px;
+  text-align: left;
+  border-radius: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.studio-editor .script-row:hover,
+.studio-editor .script-row:disabled {
+  background: var(--soft);
+  opacity: 1;
+}
+.studio-editor .script-row small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.studio-editor .script-row span:last-child {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--v);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.studio-editor .status-published, .studio-editor .status-approved {
+  color: #127561;
+}
+.studio-editor .status-review, .studio-editor .status-changes {
+  color: #a35317;
+}
+@media (max-width: 540px) {
+  .studio-editor .script-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .studio-editor .script-library .actions {
+    justify-content: flex-start;
+  }
+}

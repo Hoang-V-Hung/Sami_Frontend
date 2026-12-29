@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Icon } from '@game/ui/Icon'
 import { useRef, useState } from 'react'
 import { useStaff } from '@/context/StaffContext'
 import { logoutStaff } from '@/lib/staff'
@@ -56,14 +56,9 @@ export default function UserDropdown() {
         onClick={() => setOpen((open) => !open)}
         className="dropdown-toggle flex max-w-full items-center rounded-full text-gray-700 dark:text-gray-400"
       >
-        <Image
-          src="/favicon.svg"
-          alt=""
-          unoptimized
-          width={44}
-          height={44}
-          className="mr-2 size-10 shrink-0 rounded-full sm:mr-3 sm:size-11"
-        />
+        <span className="mr-2 grid size-10 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 sm:mr-3 sm:size-11 dark:bg-brand-500/15 dark:text-brand-300">
+          <Icon name="user" size={22} />
+        </span>
         <span className="mr-1 block max-w-[32vw] truncate text-theme-sm font-medium sm:max-w-48">
           {user.name}
         </span>

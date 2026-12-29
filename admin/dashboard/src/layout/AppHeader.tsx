@@ -1,4 +1,5 @@
 'use client'
+import { AdminBrand } from '@/components/common/AdminBrand'
 import { ThemeToggleButton } from '@/components/common/ThemeToggleButton'
 import NotificationDropdown from '@/components/header/NotificationDropdown'
 import UserDropdown from '@/components/header/UserDropdown'
@@ -53,6 +54,10 @@ const AppHeader: React.FC = () => {
               </svg>
             )}
           </button>
+
+          <div className="lg:hidden">
+            <AdminBrand />
+          </div>
 
           <button
             onClick={toggleApplicationMenu}

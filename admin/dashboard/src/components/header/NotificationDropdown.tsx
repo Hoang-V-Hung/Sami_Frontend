@@ -1,5 +1,6 @@
 'use client'
 
+import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { useState, useEffect } from 'react'
 import { useStaff } from '@/context/StaffContext'
 import { BellIcon } from '@/icons'
@@ -48,14 +49,15 @@ export default function NotificationDropdown() {
       >
         <h2 className="mb-3 font-semibold text-gray-800 dark:text-white">Thông báo</h2>
         {alerts.map((item) => (
-          <a
+          <WorkspaceLink
             key={item.href}
             className="block border-t border-gray-100 py-3 text-theme-sm text-gray-700 hover:text-brand-500 dark:border-gray-800 dark:text-gray-300"
             href={item.href}
+            onFollow={() => setOpen(false)}
           >
             <span className="block text-theme-xs text-gray-500 dark:text-gray-400">{item.info}</span>
             {item.name}
-          </a>
+          </WorkspaceLink>
         ))}
         {!alerts.length && (
           <p className="text-theme-sm text-gray-500 dark:text-gray-400">Chưa có việc cần xử lý.</p>

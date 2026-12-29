@@ -1,10 +1,10 @@
-import { clone } from '../view/controls'
+import { snapshot } from '../data/artwork'
 import { type Editor, type Snapshot } from './context'
 import { save } from '../data/persistence'
 import { render } from '../view/render'
 
 function state(ctx: Editor) {
-  return { doc: clone(ctx.doc), id: ctx.id, line: ctx.line, tab: ctx.tab }
+  return { doc: snapshot(ctx.doc), id: ctx.id, line: ctx.line, tab: ctx.tab }
 }
 
 export function keep(ctx: Editor) {

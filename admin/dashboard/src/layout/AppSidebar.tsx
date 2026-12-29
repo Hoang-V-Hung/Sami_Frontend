@@ -1,7 +1,8 @@
 'use client'
+import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import React, { useState } from 'react'
 
-import Image from 'next/image'
+import { AdminBrand } from '@/components/common/AdminBrand'
 import { states } from '../components/workspace/model'
 import { useStaff } from '../context/StaffContext'
 import { useSidebar } from '../context/SidebarContext'
@@ -16,7 +17,7 @@ type NavItem = {
 
 const AppSidebar: React.FC = () => {
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar()
-  const { office, page } = useStaff()
+  const { office, page, selected } = useStaff()
   const { role } = office.user
   const expanded = isExpanded || isHovered || isMobileOpen
   const navItems: NavItem[] = [
@@ -37,12 +38,10 @@ const AppSidebar: React.FC = () => {
       : []),
     { name: 'Danh sách chức năng', icon: <DocsIcon />, path: '/admin?page=backlog' },
   ]
-  const params = new URLSearchParams(window.location.search)
-  const status = page === 'cms' ? params.get('status') : ''
   const pathname =
     page === 'home'
       ? '/admin'
-      : '/admin?page=' + page + (status ? '&status=' + encodeURIComponent(status) : '')
+      : '/admin?page=' + page + (selected ? '&status=' + encodeURIComponent(selected) : '')
   const [clickedSubmenu, setClickedSubmenu] = useState<{
     pathname: string
     index: number
@@ -66,11 +65,8 @@ const AppSidebar: React.FC = () => {
       onMouseEnter={() => !isExpanded && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="flex h-20 shrink-0 items-center">
-        <a href="/admin" aria-label="Trang quản trị" className="flex items-center gap-3 px-1 font-semibold">
-          <Image src="/favicon.svg" unoptimized alt="" width={36} height={36} />
-          {expanded && <span>SAMI · 12 Giây</span>}
-        </a>
+      <div className="hidden h-20 shrink-0 items-center lg:flex">
+        <AdminBrand compact={!expanded} />
       </div>
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
         <nav className="mb-6">
@@ -106,7 +102,7 @@ const AppSidebar: React.FC = () => {
                       )}
                     </button>
                   ) : (
-                    <a aria-label={name} href={path} className={style}>{label}</a>
+                    path && <WorkspaceLink aria-label={name} href={path} aria-current={active ? 'page' : undefined} className={style}>{label}</WorkspaceLink>
                   )}
                   {subItems && expanded && (
                     <div inert={!active} className={'grid transition-[grid-template-rows] duration-300 ' +
@@ -115,10 +111,10 @@ const AppSidebar: React.FC = () => {
                         <ul className="mt-2 space-y-1 ml-9">
                           {subItems.map(item => (
                             <li key={item.path}>
-                              <a href={item.path} className={'menu-dropdown-item ' +
+                              <WorkspaceLink href={item.path} aria-current={isActive(item.path) ? 'page' : undefined} className={'menu-dropdown-item ' +
                                 (isActive(item.path) ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive')}>
                                 {item.name}
-                              </a>
+                              </WorkspaceLink>
                             </li>
                           ))}
                         </ul>

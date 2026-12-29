@@ -48,23 +48,34 @@
   .studio-editor {
     --top: 57px;
   }
-  .studio-editor .brand strong,
   .studio-editor .devices {
     display: none;
   }
   .studio-editor .brand {
-    border: 0;
-    padding: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding-right: 6px;
+    margin: 0;
   }
-  .studio-editor .brand svg {
-    width: 29px;
+  .studio-editor .brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .studio-editor .brand-back {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  .studio-editor #studio-actions .grow,
+  .studio-editor .brand-back svg {
+    display: none;
   }
   .studio-editor .project {
     font-size: 0.85rem;
     gap: 3px;
   }
   .studio-editor .project strong {
-    max-width: 36vw;
+    max-width: none;
   }
   .studio-editor #bar {
     gap: 5px;

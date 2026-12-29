@@ -1,5 +1,5 @@
 // Generated from be/shared by npm run shared:sync.
-import { actorNames } from './model.ts'
+import { actorNames, type Casting } from './model.ts'
 
 // Stable profile IDs keep existing casts usable when changing synthesis engines.
 export const profiles = [
@@ -21,4 +21,12 @@ export const roles = [
   { who: 1, label: actorNames[1], defaultId: 'namnam' },
   { who: 2, label: actorNames[2], defaultId: 'teacher' },
 ]
+export function voiceRoles(casting?: Casting) {
+  if (!casting) return roles
+  const extra = Object.keys(casting).map(Number).filter(id => id >= actorNames.length)
+  return [...roles, ...extra.map(who => ({
+    who, label: 'Nhân vật ' + (who + 1), defaultId: casting[who].profile,
+  }))]
+}
+
 export const speeds = [0.85, 0.95, 1, 1.05, 1.15]

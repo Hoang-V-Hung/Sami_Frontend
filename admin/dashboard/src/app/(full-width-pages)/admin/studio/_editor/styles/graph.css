@@ -21,15 +21,22 @@
 }
 .studio-editor .graphscroll {
   display: flex;
+  overflow: scroll;
+  overscroll-behavior: contain;
+  user-select: none;
+  cursor: grab;
+}
+.studio-editor .graphscroll.panning,
+.studio-editor .graphscroll.panning * {
+  cursor: move;
 }
 .studio-editor .mapwrap {
   position: relative;
   flex: none;
-  margin: auto;
+  overflow: clip;
 }
 .studio-editor .mapcanvas {
   position: absolute;
-  inset: 0 auto auto 0;
   transform-origin: top left;
 }
 .studio-editor .node {

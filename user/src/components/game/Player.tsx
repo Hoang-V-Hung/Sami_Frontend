@@ -100,7 +100,7 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
       {book && p.role && p.stage !== 'end' && (
         <div className="role-band">
           <button data-a="book-switch" onClick={() => open('switch')}>
-            <Avatar who={p.role === 'minh' ? 0 : 1} />
+            <Avatar art={book?.art} who={p.role === 'minh' ? 0 : 1} />
             <b>Bạn là {book.bookNames[p.role]}</b>
             <span>
               <Icon name="people" size={17} /> Đổi vai
@@ -165,6 +165,7 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
         <SettingsDialog
           prefs={prefs}
           casting={doc?.casting ?? book?.casting}
+          art={doc?.art ?? book?.art}
           onApply={(casting) => {
             if (script.doc) setScript({ ...script, doc: { ...script.doc, casting } })
             else if (script.published !== undefined) setScript({ ...script, book: { ...script.book, casting } })

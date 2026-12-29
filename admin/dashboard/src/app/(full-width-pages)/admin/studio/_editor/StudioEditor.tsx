@@ -1,8 +1,17 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { AdminBrand } from '@/components/common/AdminBrand'
 
 export default function StudioEditor() {
+  const params = useSearchParams()
+  return <StudioSession key={params.toString()} />
+}
+
+function StudioSession() {
+  const router = useRouter()
   const editor = useRef<HTMLDivElement>(null)
   const [error, setError] = useState<{ message: string; back: string } | null>(null)
 
@@ -15,7 +24,7 @@ export default function StudioEditor() {
     // React can immediately run cleanup before the first import settles in development.
     void import('./main')
       .then(({ initStudio }) => {
-        if (!signal.aborted) return initStudio(root, signal)
+        if (!signal.aborted) return initStudio(root, signal, router)
       })
       .catch((cause: unknown) => {
         if (signal.aborted) return
@@ -28,7 +37,7 @@ export default function StudioEditor() {
       })
 
     return () => controller.abort()
-  }, [])
+  }, [router])
 
   if (error) {
     return (
@@ -37,9 +46,9 @@ export default function StudioEditor() {
           <div role="alert">
             <h1>Không thể mở trình biên tập</h1>
             <p>{error.message}</p>
-            <a className="btn purple" href={error.back}>
-              Về quản trị
-            </a>
+            <Link className="btn purple" href={error.back}>
+              {error.back === '/admin' ? 'Về tổng quan' : 'Về thông tin kịch bản'}
+            </Link>
           </div>
         </main>
       </div>
@@ -48,7 +57,10 @@ export default function StudioEditor() {
 
   return (
     <div ref={editor} className="studio-editor">
-      <header id="bar" />
+      <header id="bar">
+        <AdminBrand studio />
+        <div id="studio-actions" />
+      </header>
       <div id="layout">
         <aside id="left" />
         <main>

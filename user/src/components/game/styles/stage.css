@@ -260,8 +260,9 @@ body .scene-dialog .btn.primary:not(:disabled):hover {
 .large .scene-dialog .scene-caption {
   font-size: 1.1rem;
 }
-.draft-game .player-cutout.draft-actor {
-  left: clamp(10%, var(--at), 90%);
+.visual-novel .player-cutout.draft-actor {
+  animation: none;
+  left: var(--at);
   transform: translateX(-50%) scale(var(--scale));
   transform-origin: center bottom;
 }

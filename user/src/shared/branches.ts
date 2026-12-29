@@ -51,7 +51,7 @@ export function validate(doc: StudioDoc) {
     if (s.lines.some((l) => !l.text.trim())) fail('Còn lượt thoại trống.', 'voice')
     if (s.type === 'choice') {
       if (!s.question.trim()) fail('Chưa nhập câu hỏi.', 'links')
-      if (s.options.length !== 3) fail('Bản thử 12 Giây cần 3 phương án.', 'links')
+      if (!doc.chapters && s.options.length < 2) fail('Thêm ít nhất hai phương án để người chơi lựa chọn.', 'links')
       s.options.forEach((o, i) => {
         if (!o.text.trim()) fail('Phương án ' + letter(i) + ' còn trống.', 'links')
       })
@@ -62,6 +62,9 @@ export function validate(doc: StudioDoc) {
     })
     if (!end.has(s.id) && edges(s).every((n) => nodes.has(n)))
       fail('Không có đường đến phần suy ngẫm.', 'links')
+  }
+  if (!doc.scenes.some(s => s.type === 'choice') || !doc.scenes.some(s => s.type === 'effect')) {
+    out.push({ id: doc.scenes[0].id, msg: 'Cần ít nhất một điểm lựa chọn và một cảnh hệ quả.', area: 'map' })
   }
   if (doc.guide.some((x) => !x.trim()))
     out.push({ id: 0, msg: 'Hướng dẫn phụ huynh chưa đủ ba bước.', area: 'guide' })

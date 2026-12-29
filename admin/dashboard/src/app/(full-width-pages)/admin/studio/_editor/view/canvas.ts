@@ -1,3 +1,4 @@
+import { appearance, backdrop } from '@shared/artwork'
 import { esc, btn, pill, ic } from './controls'
 import { type Editor } from '../core/context'
 import { cur, seq } from '../core/selection'
@@ -5,11 +6,18 @@ import { graph } from './graph'
 import { type Scene } from '@shared/model'
 
 export function sprite(ctx: Editor, a: Scene['cast'][number], active = false) {
-  return `<span class="actor ${active ? 'chosen' : ''}" data-who="${a.who}" style="--x:${a.x}%;--height:${a.size}%;--pos:${50 * a.who}%" role="img" aria-label="${esc(ctx.names[a.who])}"></span>`
+  const image = appearance(ctx.doc.art, a.who)
+  const photo = typeof image === 'string' ? 'background-image:var(--actor-' + a.who + ')' : '--pos:' + 50 * image + '%'
+  const style = `--x:${a.x}%;--height:${a.size}%;bottom:${a.y ?? 0}%;transform:translateX(-50%) scaleX(${a.flip ? -1 : 1});${photo}`
+  return `<span class="actor ${typeof image === 'string' ? 'uploaded' : ''} ${active ? 'chosen' : ''}" data-who="${a.who}" style="${style}" role="img" aria-label="${esc(ctx.names[a.who])}"></span>`
+}
+
+export function scenery(ctx: Editor, bg: number) {
+  return backdrop(ctx.doc.art, bg) ? `style="background:var(--place-${bg}) center/cover no-repeat"` : ''
 }
 
 export function thumb(ctx: Editor, s: Scene) {
-  return `<span class="thumb scenery bg${s.bg}">${s.cast.map((a) => sprite(ctx, a)).join('')}</span>`
+  return `<span class="thumb scenery bg${s.bg}" ${scenery(ctx, s.bg)}>${s.cast.map((a) => sprite(ctx, a)).join('')}</span>`
 }
 
 export function tools(ctx: Editor) {
@@ -23,7 +31,7 @@ function artwork(ctx: Editor, s: Scene, play: boolean) {
   const actors = s.cast
     .map((actor) => sprite(ctx, actor, !play && ctx.tab === 'visual' && ctx.actor === actor.who))
     .join('')
-  return `<div class="scenery art bg${s.bg} ${play ? 'live' : ''}" ${play ? '' : 'data-do="backdrop"'}>${actors}</div>`
+  return `<div  ${scenery(ctx, s.bg)} class="scenery art bg${s.bg} ${play ? 'live' : ''}" ${play ? '' : 'data-do="backdrop"'}>${actors}</div>`
 }
 
 function dialogue(ctx: Editor, line: Scene['lines'][number], play: boolean) {
@@ -34,9 +42,16 @@ function dialogue(ctx: Editor, line: Scene['lines'][number], play: boolean) {
 
 export function frame(ctx: Editor, s: Scene, i: number, play = false) {
   const show = i === s.lines.length - 1
+  const line = s.lines[i]
+  const speaker = s.cast.find(actor => actor.who === line.who)
+  const hasSpace = s.cast.every(actor => actor.x <= 29 || actor.x >= 71)
+  const bubble = !play && !ctx.phone && line.who >= 0 && line.text.length <= 72 &&
+    !line.text.includes('\n') && hasSpace
   return `<div class="frame ${ctx.phone ? 'mobile' : ''}">
- ${artwork(ctx, s, play)}
- ${dialogue(ctx, s.lines[i], play)}
+ <div class="scene-stage ${bubble ? 'with-bubble' : ''} ${speaker && speaker.x < 50 ? 'speaker-left' : ''}">
+   ${artwork(ctx, s, play)}
+   ${dialogue(ctx, line, play)}
+ </div>
  <div class="responses">
  ${
    show && s.type === 'choice'

@@ -34,11 +34,11 @@ Truyện xuất bản hiện ở cả **Chơi ngay** và **Thư viện**. Biên 
 
 Sau khi chạy migration, danh sách kịch bản trên DB mới sẽ trống. Chạy `npm.cmd run db:seed` trong thư mục `be` để tạo ba bản nháp local gồm **Chiếc ghế xanh**, **Lắng nghe để hiểu** và **Gọi tên cảm xúc**. Dự án mới bắt đầu với một cảnh trống. Khi duyệt cần kiểm tra mọi nhánh đã nối đến cảnh kết và có đủ ba gợi ý cho phụ huynh.
 
-Để soạn truyện hai vai, chọn **Tạo kịch bản → Dùng mẫu** rồi sửa một trong hai truyện ba chương. Mỗi chương có một đoạn mở chung, hai câu hỏi riêng theo vai và ba hệ quả cho mỗi vai. Ba dòng cuối của hệ quả lần lượt là suy nghĩ của vai thứ nhất, suy nghĩ của vai thứ hai và lời kể dẫn sang cảnh sau. Dùng **Thử hai vai** để kiểm tra cả hành trình. Dự án cũ giữ nguyên nội dung và trạng thái thẩm định.
+Để soạn truyện hai vai, chọn **Tạo kịch bản mới → Dùng mẫu** ở cột Phân cảnh rồi sửa một trong hai truyện ba chương. Mỗi chương có một đoạn mở chung, hai câu hỏi riêng theo vai và ba hệ quả cho mỗi vai. Ba dòng cuối của hệ quả lần lượt là suy nghĩ của vai thứ nhất, suy nghĩ của vai thứ hai và lời kể dẫn sang cảnh sau. Lưu bản nháp, sau đó dùng **Xem thử** để kiểm tra cả hành trình.
 
 ### Thử một vòng xuất bản
 
-1. Dùng `bientap`, chọn **Tạo kịch bản**, nhập tiêu đề, chọn chủ đề trong thư viện và mô tả bối cảnh. Mở Studio, sửa một câu, kiểm tra nhánh và trở về trang kịch bản để gửi duyệt.
+1. Đăng nhập bằng `bientap`. Từ **Tổng quan** hoặc **Kịch bản**, chọn **Tạo kịch bản mới** để mở Studio. Soạn cảnh, chọn **Lưu bản nháp** rồi nhập tên, chủ đề và tóm tắt. Kiểm tra các nhánh và chọn **Gửi duyệt**.
 2. Dùng `kiemduyet`, mở kịch bản đang chờ, chọn **Xem trước**. Gửi nhận xét nếu cần sửa. Khi nhận lại bản sửa, kiểm tra đủ sáu tiêu chí rồi duyệt.
 3. Dùng `quantri` để xuất bản. Kiểm tra trạng thái **Đã xuất bản** trên trang kịch bản. Sau thu hồi, chọn **Mở lại để sửa**, gửi kiểm duyệt và duyệt lại trước khi xuất bản.
 
@@ -52,11 +52,23 @@ Sau khi chạy migration, danh sách kịch bản trên DB mới sẽ trống. C
 
 ## Studio và giọng đọc
 
-Mở Studio từ chi tiết kịch bản để lưu đúng phiên bản. Kéo nhân vật để đổi vị trí, sửa lời thoại, chọn cảnh đích rồi kiểm tra các nhánh. Dùng Ctrl+Z để hoàn tác, Ctrl+S để lưu. Khi có xung đột phiên bản, tải bản JSON về máy để giữ thay đổi trước khi tải lại.
+Studio mở một cảnh trống tại `/admin/studio?new=1`. Hãy lưu trước khi đóng trang. Lần lưu đầu tiên tạo một bản nháp riêng trên máy chủ. Các thay đổi sau đó được tự động lưu theo phiên bản. Dùng Ctrl+Z để hoàn tác, Ctrl+S để lưu.
 
-Trong **Lời thoại → Thư viện giọng nói**, đổi tên ba vai nhân vật, chọn giọng cho từng vai và người kể, chỉnh tốc độ rồi nghe thử. Bấm **Áp dụng** để lưu phân vai trong trường `casting`. Đổi tên chỉ thay nhãn người nói. Tranh và nội dung lời thoại vẫn giữ nguyên. Lưu kịch bản trước khi nghe lời thoại vừa sửa. VieNeu chạy tại [backend](../../../be/README.md) và dùng chung danh mục giọng với game.
+Nhấn tên truyện trên thanh công cụ để tìm, mở, nhân bản, đổi tên hoặc nhập và xuất tệp JSON. Khi có xung đột phiên bản, tải bản JSON về máy trước khi tải lại. Mở **Thông tin và học liệu** để soạn câu hỏi bổ trợ. Nhấn logo dấu chân **SAMI · 12 Giây** có nhãn **Về tổng quan** ở góc trên bên trái để quay lại. Với kịch bản mới chưa lưu, chọn **Lưu và về tổng quan**, **Ở lại** hoặc **Bỏ thay đổi**. Các bản nháp đã tạo sẽ lưu xong trước khi rời Studio.
 
-[Studio độc lập](http://127.0.0.1:3001/admin/studio) có một bản nháp thử dùng chung cho biên tập viên và quản trị viên. Muốn đưa truyện vào quy trình phê duyệt, thao tác trên một kịch bản trong dashboard. Các trang xem trước chạy tại cổng 3001 và gọi API theo quyền hiện tại.
+### Dựng cảnh bằng ảnh riêng
+
+Trong **Hình ảnh**, chọn **Thêm nền** hoặc **Thêm nhân vật**. Chọn hoặc thả ảnh JPG, PNG, WebP tối đa 12 MB mỗi tệp. Nên dùng ảnh ngang cho nền và PNG trong suốt cho nhân vật. Studio nén ảnh sang WebP và lưu trong kịch bản. Các cảnh dùng lại cùng một ảnh chỉ tính dung lượng một lần. Tổng dữ liệu ảnh sau mã hóa tối đa 1,75 MB, tính cả ảnh bìa thu nhỏ.
+
+- Chọn ảnh nền hoặc nhấn dấu cộng bên cạnh nhân vật để dùng lại trong cảnh khác. Kéo nhân vật trên khung hình để di chuyển. Bảng bên phải có các nút đổi kích thước, lật và xếp lớp.
+- Dấu trừ chỉ ẩn nhân vật ở cảnh đang chọn. Nút bút chì sửa tên, ảnh và giọng cho mọi cảnh. Khi xóa hẳn nhân vật tự thêm, lời thoại của nhân vật đó chuyển cho người kể. Dùng Ctrl+Z để hoàn tác.
+- Với mẫu đổi vai, chỉnh hai nhân vật được đánh dấu **Vai người chơi** để thay hình và tên hai vai chính. Các nhân vật bổ sung cũng có thể nói trong truyện.
+- Kịch bản tự soạn có từ 2 đến 6 phương án tại mỗi điểm lựa chọn. Mẫu đổi vai dùng 3 phương án cho mỗi vai. Trước khi gửi duyệt, nối các cảnh đến phần suy ngẫm và điền ba gợi ý cho phụ huynh.
+- Kiểm duyệt viên mở **Nội dung kịch bản** để xem từng cảnh và đối chiếu ảnh bìa, hình nhân vật, giọng và lời thoại trước khi duyệt.
+
+Trong **Lời thoại → Thư viện giọng nói**, đổi tên các nhân vật, chọn giọng cho từng vai và người kể, chỉnh tốc độ rồi nghe thử. Bấm **Áp dụng** để lưu phân vai trong trường `casting`. Đổi tên chỉ thay nhãn người nói. Tranh và nội dung lời thoại vẫn giữ nguyên. Lưu kịch bản trước khi nghe lời thoại vừa sửa. VieNeu chạy tại [backend](../../../be/README.md) và dùng chung danh mục giọng với game.
+
+[Bản thử chung](http://127.0.0.1:3001/admin/studio) dành cho biên tập viên và quản trị viên. Chọn **Lưu bản nháp** để tạo kịch bản riêng từ nội dung đang thử rồi gửi duyệt. Các trang xem trước chạy tại cổng 3001 và gọi API theo quyền hiện tại.
 
 ## Cấu trúc
 

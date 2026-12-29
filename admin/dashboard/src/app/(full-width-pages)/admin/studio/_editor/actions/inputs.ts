@@ -1,4 +1,5 @@
 import { canvas, redraw } from '../view/canvas'
+import { editableArt } from '../data/artwork'
 import { cur } from '../core/selection'
 import { keep, change } from '../core/history'
 import { sidebar } from '../view/sidebar'
@@ -30,8 +31,9 @@ export function bindInputs(ctx: Editor) {
     if (kind === 'question') s.question = el.value
     if (kind === 'answer') s.options[+index].text = el.value
     if (kind === 'range') {
+      ctx.doc.art ??= editableArt(ctx.doc)
       const p = s.cast.find((a) => a.who === ctx.actor)
-      if (p && (index === 'x' || index === 'size')) p[index] = +el.value
+      if (p && (index === 'x' || index === 'size' || index === 'y')) p[index] = +el.value
       el.previousElementSibling!.textContent = el.value + '%'
       sidebar(ctx)
     }

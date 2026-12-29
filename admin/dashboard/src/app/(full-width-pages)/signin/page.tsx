@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { adminName } from '@/components/common/AdminBrand'
 import SignInForm from '@/components/auth/SignInForm'
 import { ThemeProvider } from '@/context/ThemeContext'
 import '../../globals.css'
@@ -37,7 +38,7 @@ export default function SignIn() {
               alt=""
               className="mb-4 rounded-[30%] shadow-lg"
             />
-            <p className="mb-2 text-3xl font-bold text-white">12 Giây</p>
+            <p className="mb-2 text-3xl font-bold text-white">{adminName}</p>
             <p className="text-lg text-gray-300 dark:text-white/80">Hệ thống quản trị</p>
           </div>
         </aside>

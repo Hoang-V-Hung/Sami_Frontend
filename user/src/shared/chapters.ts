@@ -60,7 +60,7 @@ export function playable(doc: StudioDoc, summary: string, published: boolean, pr
   if (chapterIssues(doc, scenes).length) throw Error('Chưa nối đủ chương và hai góc nhìn.')
   const get = (id: number) => scenes.get(id)!
   const book: Book = {
-    bookTitle: doc.title, bookSummary: summary, bookGuide: doc.guide, casting: doc.casting,
+    bookTitle: doc.title, bookSummary: summary, bookGuide: doc.guide, casting: doc.casting, art: doc.art,
     bookNames: bookNames(doc.casting),
     chapters: [], bio: { minh: [], an: [] }, chaptersByRole: { minh: [], an: [] },
     afterthought: { minh: {}, an: {} }, handoffs: [],

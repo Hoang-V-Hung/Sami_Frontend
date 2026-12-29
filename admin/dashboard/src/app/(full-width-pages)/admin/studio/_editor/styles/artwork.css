@@ -1,0 +1,96 @@
+.studio-editor .art-heading {
+  justify-content: space-between;
+}
+.studio-editor .art-heading .btn,
+.studio-editor .pose-tools .btn {
+  font-size: 0.81rem;
+  padding-inline: 8px;
+  min-height: 34px;
+}
+.studio-editor .pose-tools,
+.studio-editor .voice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.studio-editor .pose-tools .btn,
+.studio-editor .voice-options .btn:first-child {
+  flex: 1;
+}
+.studio-editor .art-budget,
+.studio-editor #art-form small {
+  color: var(--muted);
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+.studio-editor .art-dialog .actions {
+  flex-wrap: wrap;
+}
+.studio-editor .art-dialog .danger {
+  margin-right: auto;
+}
+.studio-editor #art-form {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.studio-editor .image-picker {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #b4a5ed;
+  background: #f8f7ff;
+  color: var(--v);
+  padding: 15px;
+  text-align: center;
+  gap: 7px;
+  border-radius: 12px;
+  font-size: 0.89rem;
+  cursor: pointer;
+}
+.studio-editor .image-picker:hover,
+.studio-editor .image-picker:focus-within {
+  background: var(--soft);
+  border-color: var(--v);
+}
+.studio-editor .image-picker.processing {
+  cursor: progress;
+  opacity: 0.6;
+}
+.studio-editor .image-picker input[type=file] {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  min-height: 0;
+}
+.studio-editor .image-picker span:not(.image-preview) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.studio-editor .image-preview {
+  width: 100%;
+  height: 132px;
+}
+.studio-editor .image-preview.preset {
+  width: 88px;
+}
+.studio-editor .actor.uploaded {
+  background-size: contain;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+.studio-editor .avatar .actor.uploaded {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+}
+.studio-editor .playable-label {
+  display: block;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}

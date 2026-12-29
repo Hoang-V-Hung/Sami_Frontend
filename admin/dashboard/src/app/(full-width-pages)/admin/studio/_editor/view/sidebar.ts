@@ -19,7 +19,8 @@ export function sidebar(ctx: Editor) {
        `<button class="tile ${s.id === ctx.id ? 'active' : ''}" data-do="scene:${s.id}"><span class="number">${seq(ctx, s.id)}</span>${thumb(ctx, s)}<span class="tiletext"><strong>${esc(s.title || 'Chưa đặt tên')}</strong>${badge(s)}</span></button>`,
    )
    .join('')}
- ${btn('new', 'add', 'Thêm cảnh', 'dashed wide')}</div>
+ ${btn('new', 'add', 'Thêm cảnh', 'dashed wide')}
+ ${ctx.isNew ? btn('templates', 'book', 'Dùng mẫu', 'soft wide') : ''}</div>
  <button class="parent" data-do="guide">${ic('book', 20)}<strong>Hướng dẫn phụ huynh</strong>${ic('right', 16)}</button>`
   ctx.$('#scenes').scrollTop = scroll
 }

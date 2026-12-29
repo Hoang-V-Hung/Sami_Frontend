@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { OfficeProvider } from '@/context/OfficeProvider'
 
 export const metadata: Metadata = {
   title: 'Quản trị · 12 Giây',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi">
-      <body className="dark:bg-gray-900">{children}</body>
+      <body className="dark:bg-gray-900"><OfficeProvider>{children}</OfficeProvider></body>
     </html>
   )
 }

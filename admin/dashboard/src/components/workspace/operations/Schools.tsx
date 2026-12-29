@@ -1,3 +1,4 @@
+import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { useState } from 'react'
 import type { SchoolView } from '@shared/services'
 import { useResource } from '@game/ui/useResource'
@@ -46,7 +47,7 @@ export default function Schools() {
             <p>Mã mời <strong>{c.code}</strong> · {c.completed === null ? 'Chưa đủ mẫu' : c.completed + ' học sinh đã hoàn thành ít nhất một truyện được giao'}</p>
             {c.lessons.map(l => <div className="list-item" key={l.id}>
               <div className="body"><strong>{l.title}</strong><p>{l.guide ? 'Kèm hướng dẫn phụ huynh' : 'Truyện nhập vai'}</p></div>
-              <a className="text-btn" href={'/preview?preview='+encodeURIComponent(l.id)}>Trình chiếu</a>
+              <WorkspaceLink className="text-btn" href={'/preview?preview='+encodeURIComponent(l.id)}>Trình chiếu</WorkspaceLink>
               <Button action="remove" kind="secondary" onClick={() => void load(path,'PUT',{project:l.id,guide:false,remove:true})}>Gỡ khỏi lớp</Button>
             </div>)}
             {data.stories.length ? <form className="actions" onSubmit={e => {

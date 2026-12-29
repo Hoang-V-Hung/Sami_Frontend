@@ -20,6 +20,7 @@ function issue(error: unknown) {
   return detail.message
 }
 export default function Operations() {
+  const [retry, setRetry] = useState(0)
   const [data, set] = useState<Data>()
   const [view, show] = useState<keyof typeof sections>('stats')
   const [busy, wait] = useState(false)
@@ -30,7 +31,7 @@ export default function Operations() {
     staffRequest<Data>('/operations').then(result => { if (active) set(result) })
       .catch(e => { if (active) warn(issue(e)) })
     return () => { active = false }
-  }, [])
+  }, [retry])
   const change: Change = async (action, id, extra) => {
     if (busy) return false
     wait(true)
@@ -49,7 +50,7 @@ export default function Operations() {
     <fieldset disabled={busy} className="stack">
       <SectionNav<keyof typeof sections> admin label="Chọn mục quản lý" options={sections} selected={view}
         onSelect={key => { show(key); ask('') }}/>
-      {error && <p className="error" role="alert">{error} <button className="text-btn" onClick={() => location.reload()}>Tải lại</button></p>}
+      {error && <p className="error" role="alert">{error} <button className="text-btn" onClick={() => { warn(''); setRetry(n => n + 1) }}>Tải lại</button></p>}
       {!data && !error && <p role="status">Đang tải…</p>}
       {data && view === 'stats' && <>
         <p className="meta">Tính theo hồ sơ còn lưu. Lượt chưa hoàn thành gồm cả lượt đang chơi. Trước và sau dùng bài gần nhất mỗi truyện của mỗi học sinh, ẩn tỷ lệ dưới 5 mẫu. Kết quả mô phỏng không phản ánh hành vi thực tế.</p>

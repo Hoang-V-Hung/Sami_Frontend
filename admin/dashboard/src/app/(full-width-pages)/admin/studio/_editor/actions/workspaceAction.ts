@@ -6,6 +6,8 @@ import { canvas } from '../view/canvas'
 import { showPlay } from '../preview/preview'
 import { showSaveError, saveNow, leaveStudio, launchGame } from '../data/persistence'
 import { pane, go, editTab } from '../core/navigation'
+import { library } from '../dialogs/library'
+import { createDraft, returnToOverview, submitDraft, templates } from '../dialogs/projects'
 import { project } from '../dialogs/dialogs'
 import { exportFile, confirmReplace } from '../data/files'
 import { bookDocument } from '@shared/story'
@@ -22,6 +24,7 @@ export function workspaceAction(ctx: Editor, k: string, x: string, i: number, s:
       stopSpeech(ctx)
       openVoiceLibrary({
         casting: ctx.doc.casting,
+        art: ctx.doc.art,
         allowRename: true,
         onApply: (casting) => {
           if (ctx.signal.aborted) return
@@ -41,6 +44,7 @@ export function workspaceAction(ctx: Editor, k: string, x: string, i: number, s:
       showPlay(ctx)
       break
     case 'save':
+      if (ctx.isNew) return createDraft(ctx)
       if (ctx.staff && ctx.status === 'error') showSaveError(ctx)
       else saveNow(ctx)
       break
@@ -49,10 +53,11 @@ export function workspaceAction(ctx: Editor, k: string, x: string, i: number, s:
       saveNow(ctx)
       break
     case 'admin':
+      return leaveStudio(ctx, ctx.adminUrl)
     case 'home':
-      leaveStudio(ctx, k === 'admin' ? ctx.adminUrl : '/')
-      break
+      return returnToOverview(ctx)
     case 'launch':
+      if (ctx.isNew) return createDraft(ctx)
       launchGame(ctx)
       break
     case 'list':
@@ -93,6 +98,16 @@ export function workspaceAction(ctx: Editor, k: string, x: string, i: number, s:
     case 'redo':
       restore(ctx, ctx.redo, ctx.undo)
       break
+    case 'templates':
+      return templates(ctx)
+    case 'library':
+      return library(ctx)
+    case 'draft':
+      return createDraft(ctx)
+    case 'new-project':
+      return leaveStudio(ctx, '/admin/studio?new=1')
+    case 'submit':
+      return submitDraft(ctx)
     case 'project':
       project(ctx)
       break

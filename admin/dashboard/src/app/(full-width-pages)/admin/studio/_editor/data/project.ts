@@ -28,10 +28,10 @@ export function projectError(error: unknown) {
 
 // Keep the revision in this editor session. A stale tab must never overwrite
 // a more recent save or an approval from the administration screen.
-export async function loadProject(id: string, request: typeof staffRequest) {
+export async function loadProject(id: string, request: typeof staffRequest, office?: Office) {
   if (!/^[\w-]+$/.test(id)) throw Error('Đường dẫn kịch bản không hợp lệ.')
   const path = '/projects/' + encodeURIComponent(id)
-  const { user } = await request<Office>('')
+  const { user } = office ?? await request<Office>('')
   if (!['editor', 'admin'].includes(user?.role)) {
     throw Error('Chỉ biên tập viên và quản trị viên được chỉnh sửa kịch bản.')
   }

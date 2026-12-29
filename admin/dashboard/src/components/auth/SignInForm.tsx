@@ -11,9 +11,10 @@ const fieldClass =
 function returnPath() {
   const next = new URLSearchParams(window.location.search).get('next')
   if (!next) return '/admin'
+  if (next === '/admin/studio?new=1') return next
   if (/^\/admin(?:\/studio)?(?:\?project=[\w-]+)?$/.test(next)) return next
   if (/^\/admin\?page=(?:cms|operations|support|backlog)(?:&status=[\w-]+)?$/.test(next)) return next
-  if (/^\/preview\?(?:preview=[\w-]+|play=studio)$/.test(next)) return next
+  if (/^\/preview\?(?:preview=[\w-]+(?:&from=studio)?|play=studio)$/.test(next)) return next
   return '/admin'
 }
 

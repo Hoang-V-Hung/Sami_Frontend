@@ -1,5 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import type { Preferences } from './useSettings'
+import { appearance } from '@shared/artwork'
+import type { Artwork } from '@shared/model'
 import { readerAges } from '@shared/lessons'
 import { Icon, type IconName } from './Icon'
 
@@ -21,10 +23,10 @@ export function StoryToolbar({ home, avatar = 'plane', disabled, children }: {
   </header>
 }
 
-function ToolButton({ icon, label, action, onClick, pressed }: {
+export function ToolButton({ icon, label, action, onClick, pressed }: {
   icon: IconName; label: string; action: string; onClick: () => void; pressed?: boolean
 }) {
-  return <button type="button" className="hud-icon" data-a={action} aria-label={label}
+  return <button type="button" className="hud-icon" data-a={action} aria-label={label} title={label}
     aria-pressed={pressed} onClick={onClick}><Icon name={icon}/></button>
 }
 
@@ -68,20 +70,26 @@ export function Button({
   )
 }
 
-export function Figure({ who, size = 100 }: { who: number; size?: number }) {
-  return (
-    <span
-      className={'figure f' + who}
-      style={{ '--x': '50%', '--size': size + '%' } as CSSProperties}
-      aria-hidden="true"
-    />
-  )
+interface Portrait {
+  who: number
+  art?: Artwork
 }
 
-export function Avatar({ who }: { who: number }) {
+export function Figure({ who, art, size = 100, flip }: Portrait & { size?: number; flip?: boolean }) {
+  const look = appearance(art, who)
+  const style = {
+    '--x': '50%',
+    '--size': size + '%',
+    ...(typeof look === 'string' && { background: 'url("' + look + '") center ' + (size > 100 ? 'top / cover' : 'bottom / contain') + ' no-repeat' }),
+    ...(flip && { transform: 'translateX(-50%) scaleX(-1)' }),
+  } as CSSProperties
+  return <span className={typeof look === 'number' ? 'figure f' + look : 'figure'} style={style} aria-hidden="true" />
+}
+
+export function Avatar({ who, art }: Portrait) {
   return (
     <span aria-hidden="true" className={'cast-avatar cast-' + (who ? 'an' : 'minh')}>
-      <Figure who={who} size={167} />
+      <Figure who={who} art={art} size={167} />
     </span>
   )
 }

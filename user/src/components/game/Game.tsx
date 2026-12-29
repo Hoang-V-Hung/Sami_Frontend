@@ -19,7 +19,7 @@ const Login = dynamic(() => import('./account/Login').then(m => m.Login), { load
 const FamilyPanel = dynamic(() => import('./account/Family').then(m => m.FamilyPanel), { loading })
 const Player = dynamic(() => import('./Player').then(m => m.Player), { loading })
 
-export default function Game() {
+export default function Game({ homeMusic }: { homeMusic?: string }) {
   const [view, browse] = useState<Browse>()
   const [selection, select] = useState<ShelfSelection>({ topic: 'all', query: '' })
   const [opening, setOpening] = useState<string>()
@@ -72,7 +72,7 @@ export default function Game() {
         {view ? <StoryBrowser items={cards} shelf={shelf} account={account} view={view} prefs={prefs}
           selection={selection} select={select} home={home} start={start} pending={opening}
           save={story => void send({ action: 'save', story })} /> :
-          <Home prefs={prefs} account={account?.role === 'child' ? 'Hành trình' : account ? 'Gia đình' : undefined}
+          <Home prefs={prefs} music={homeMusic} account={account?.role === 'child' ? 'Hành trình' : account ? 'Gia đình' : undefined}
             browse={browse} profile={() => show(account ? 'account' : 'login')}
             info={() => show(account?.role === 'parent' ? 'account' : 'info')}/>}
         {prefs.open && <SettingsDialog prefs={prefs} />}

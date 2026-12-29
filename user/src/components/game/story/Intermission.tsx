@@ -27,6 +27,8 @@ interface Props {
 export function Intermission({ screen, script, prefs, go, quit, help, card, begin, resume, saving, saveStatus, child, quiz }: Props) {
   const [allowed, set] = useState(false)
   const { book, doc } = script
+  const art = book?.art ?? doc?.art
+  const faces = doc && art ? doc.scenes[0].cast.slice(0, 2).map(a => a.who) : [0, 1]
   const { title } = card
   const lesson = (card.education ?? lessons[card.topic] ?? lessons.friendship)
   const back = <Button kind="outline" action="quit" onClick={quit}>Chọn truyện khác</Button>
@@ -35,7 +37,8 @@ export function Intermission({ screen, script, prefs, go, quit, help, card, begi
     <main id="main" className="world-content">
       {screen !== 'before' && saveStatus}
       {screen === 'consent' && <article className="family-paper">
-        <div className={'paper-art paper-' + card.cover}>
+        <div className={'paper-art paper-' + card.cover}
+          style={card.coverImage ? { background: 'linear-gradient(transparent, #03253fcc), url("' + card.coverImage + '") center / cover' } : undefined}>
           <div className="chapter-box">
             <span><Icon name="book" size={19}/>{book ? 'Đổi vai · ' + book.chapters.length + ' chương' : 'Đã phát hành'}</span>
             <h2>{title}</h2><p>{card.minimumAge}–15 tuổi · Khoảng {card.minutes} phút</p>
@@ -56,7 +59,9 @@ export function Intermission({ screen, script, prefs, go, quit, help, card, begi
         </div>
       </article>}
       {screen === 'start' && <article className="invite-card">
-        <div className="mini-duo big"><Avatar who={0}/><Avatar who={1}/></div>
+        {!!faces.length && <div className="mini-duo big">
+          {faces.map(who => <Avatar key={who} who={who} art={art}/>)}
+        </div>}
         <div className="kicker">{card.minimumAge}–15 tuổi · Khoảng {card.minutes} phút</div>
         <h1 id="page-title" tabIndex={-1}>{title}</h1>
         <p>{card.description} {book && <>Bạn có thể đổi vai giữa {book.bookNames.minh} và {book.bookNames.an}.</>}</p>

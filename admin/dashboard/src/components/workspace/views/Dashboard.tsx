@@ -1,3 +1,4 @@
+import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { Heading } from '../Controls'
 import { Icon, type IconName } from '@game/ui/Icon'
 import { roleIcon, type Status } from '../model'
@@ -17,7 +18,7 @@ function Stat({
   href: string
 }) {
   return (
-    <a className="stat" href={href}>
+    <WorkspaceLink className="stat" href={href}>
       <div className="flex items-center justify-between gap-2">
         <h3 className="font-medium text-gray-500 dark:text-gray-400">{name}</h3>
         <span className={'topic-icon metric-' + icon}>
@@ -28,7 +29,7 @@ function Stat({
         <span className="number text-2xl font-bold text-gray-900 dark:text-white">{count}</span>
         <p className="caption">{caption}</p>
       </div>
-    </a>
+    </WorkspaceLink>
   )
 }
 
@@ -114,14 +115,14 @@ export function Dashboard({
           </div>
           <div className="actions">
             {candidate && (
-              <a className="btn primary" href={'/admin?project=' + encodeURIComponent(candidate.id)}>
+              <WorkspaceLink className="btn primary" href={'/admin?project=' + encodeURIComponent(candidate.id)}>
                 <Icon name={roleIcon[role]} />
                 Mở kịch bản
-              </a>
+              </WorkspaceLink>
             )}
-            <a className="text-btn" href="?page=cms">
+            <WorkspaceLink className="text-btn" href="?page=cms">
               Xem tất cả
-            </a>
+            </WorkspaceLink>
           </div>
         </section>
         <section className="panel resource">
@@ -131,10 +132,10 @@ export function Dashboard({
           <h2>Phạm vi chức năng</h2>
           <p>Tra cứu 161 yêu cầu nghiệp vụ theo phân hệ, mức ưu tiên và giai đoạn triển khai.</p>
           <div className="actions">
-            <a className="btn secondary" href="?page=backlog">
+            <WorkspaceLink className="btn secondary" href="?page=backlog">
               <Icon name="file" />
               Tra cứu chức năng
-            </a>
+            </WorkspaceLink>
           </div>
         </section>
       </div>

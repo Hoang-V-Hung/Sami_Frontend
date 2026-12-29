@@ -1,10 +1,17 @@
 // Generated from be/shared by npm run shared:sync.
+export interface Artwork {
+  // Custom backgrounds follow the built-in ones. Each character uses a built-in
+  // appearance index or an embedded WebP image, shared across all scenes.
+  backgrounds: Array<{ label: string; image: string; preview: string }>
+  characters: Array<number | string>
+}
+
 export interface Scene {
   id: number
   title: string
   type: SceneKind
   bg: number
-  cast: Array<{ who: number; x: number; size: number }>
+  cast: Array<{ who: number; x: number; size: number; y?: number; flip?: boolean }>
   lines: Array<{ who: number; text: string }>
   question: string
   to: number
@@ -16,6 +23,7 @@ export interface StudioDoc {
   scenes: Scene[]
   guide: string[]
   casting?: Casting
+  art?: Artwork
   chapters?: Chapter[]
 }
 
@@ -42,6 +50,7 @@ export interface BookScene extends Scene {
 }
 export interface Book {
   casting?: Casting
+  art?: Artwork
   conclusion?: { title: string; message: string }
   bookTitle: string
   bookSummary: string

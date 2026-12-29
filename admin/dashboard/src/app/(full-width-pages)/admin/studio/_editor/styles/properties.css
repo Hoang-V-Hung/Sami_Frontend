@@ -183,12 +183,13 @@
 }
 .studio-editor .bglist {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 12px;
 }
 .studio-editor .bglist button {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-content: stretch;
   gap: 6px;
   font-size: 0.82rem;
@@ -219,12 +220,20 @@
   background: #f7f5ff;
 }
 .studio-editor .cast button:first-child {
+  min-width: 0;
   justify-content: flex-start;
   flex: 1;
   font-weight: 600;
   gap: 12px;
 }
+.studio-editor .cast button:first-child > span:last-child,
+.studio-editor .bglist button > span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .studio-editor .avatar {
+  flex-shrink: 0;
   position: relative;
   overflow: hidden;
   display: block;
@@ -236,7 +245,7 @@
 .studio-editor .controls {
   display: grid;
   gap: 17px;
-  margin-top: 6px;
+  margin-top: -8px;
   background: var(--bg);
   padding: 17px;
   border-radius: 12px;

@@ -9,6 +9,14 @@ import { valid } from '@shared/schema'
 import { type StudioDoc } from '@shared/model'
 
 export function confirmReplace(ctx: Editor, d: StudioDoc) {
+  function replace() {
+    keep(ctx)
+    ctx.doc = d
+    closeModal(ctx)
+    save(ctx)
+    go(ctx, list(ctx)[0].id)
+  }
+  if (ctx.status === 'new') return replace()
   modal(
     ctx,
     'Thay bản nháp hiện tại?',
@@ -19,13 +27,7 @@ export function confirmReplace(ctx: Editor, d: StudioDoc) {
       cancel() +
       btn('replace', null, 'Tiếp tục', 'purple'),
   )
-  ctx.$('[data-do="replace"]').onclick = () => {
-    keep(ctx)
-    ctx.doc = d
-    closeModal(ctx)
-    save(ctx)
-    go(ctx, list(ctx)[0].id)
-  }
+  ctx.$('[data-do="replace"]').onclick = replace
 }
 
 export function bindImport(ctx: Editor) {
@@ -43,7 +45,7 @@ export function bindImport(ctx: Editor) {
       modal(
         ctx,
         'Không mở được tệp',
-        '<p>Chọn tệp JSON của 12 Giây Studio, dung lượng tối đa 2 MB.</p>',
+        '<p>Chọn tệp JSON của SAMI Studio, dung lượng tối đa 2 MB.</p>',
         btn('project', 'left', 'Quay lại', 'border'),
       )
     }

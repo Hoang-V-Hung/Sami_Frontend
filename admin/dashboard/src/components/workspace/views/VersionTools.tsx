@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useStaff } from '@/context/StaffContext'
 import { staffRequest } from '@/lib/staff'
 import type { Project } from '../model'
 import { Button } from '../Controls'
 
 export function VersionTools({project,busy}:{project:Project;busy:boolean}) {
+  const { navigate, refresh } = useStaff()
   const [version,set] = useState(project.revision)
   const [error,warn] = useState('')
   const [working,wait] = useState(false)
@@ -14,12 +16,14 @@ export function VersionTools({project,busy}:{project:Project;busy:boolean}) {
     try {
       if (remove) {
         await staffRequest(base+'?revision='+project.revision,'DELETE')
-        location.assign('/admin?page=cms')
+        navigate('/admin?page=cms', true)
       } else {
         const copy = await staffRequest<Project>(base+'/versions/'+version+'/copies','POST')
-        location.assign('/admin?project='+encodeURIComponent(copy.id))
+        navigate('/admin?project='+encodeURIComponent(copy.id))
       }
-    } catch (e) { warn(e instanceof Error ? e.message : 'Chưa thể cập nhật kịch bản.'); wait(false) }
+      void refresh()
+    } catch (e) { warn(e instanceof Error ? e.message : 'Chưa thể cập nhật kịch bản.') }
+    finally { wait(false) }
   }
   return <details className="panel">
     <summary>Nhân bản và quản lý phiên bản</summary>

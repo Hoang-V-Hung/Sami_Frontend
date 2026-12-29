@@ -1,22 +1,25 @@
 import { setVoiceSession } from '@/voice/player'
 import { staffRequest, staffHeaders, signInAgain } from '@/lib/staff'
 import type { Office } from '@/components/workspace/model'
+import { newDocument } from '@shared/document'
 import { loadDraft, type Initial } from './data/storage'
 import { loadProject, projectError } from './data/project'
-import { createEditor } from './core/context'
+import { createEditor, type StudioRouter } from './core/context'
 import { start } from './core/lifecycle'
 
-export async function initStudio(root: HTMLElement, signal: AbortSignal) {
+export async function initStudio(root: HTMLElement, signal: AbortSignal, router: StudioRouter) {
   setVoiceSession(staffHeaders)
-  const projectId = new URLSearchParams(location.search).get('project')
+  const params = new URLSearchParams(location.search)
+  const projectId = params.get('project')
   let initial: Initial
   try {
-    if (!projectId) {
-      const { user } = await staffRequest<Office>('')
-      if (user.role === 'reviewer')
-        throw new Error('Chỉ biên tập viên và quản trị viên được chỉnh sửa kịch bản.')
-    }
-    initial = projectId === null ? await loadDraft(signal) : await loadProject(projectId, staffRequest)
+    const office = await staffRequest<Office>('')
+    if (signal.aborted) return
+    if (office.user.role === 'reviewer')
+      throw new Error('Chỉ biên tập viên và quản trị viên được chỉnh sửa kịch bản.')
+    if (projectId) initial = await loadProject(projectId, staffRequest, office)
+    else if (params.get('new') === '1') initial = { doc: newDocument('Kịch bản mới'), status: 'new' }
+    else initial = await loadDraft(signal)
   } catch (error) {
     if (error instanceof Error && 'status' in error && error.status === 401) {
       signInAgain()
@@ -24,5 +27,5 @@ export async function initStudio(root: HTMLElement, signal: AbortSignal) {
     }
     throw new Error(projectError(error))
   }
-  if (!signal.aborted) start(createEditor(initial, root, signal))
+  if (!signal.aborted) start(createEditor(initial, root, signal, router))
 }

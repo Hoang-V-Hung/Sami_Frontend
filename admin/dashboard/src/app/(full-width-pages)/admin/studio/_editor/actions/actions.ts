@@ -1,3 +1,6 @@
+import { editableArt } from '../data/artwork'
+import { artworkDialog } from '../dialogs/artwork'
+import { change } from '../core/history'
 import { closeModal } from '../dialogs/modal'
 import { editTab } from '../core/navigation'
 import { cur } from '../core/selection'
@@ -30,6 +33,24 @@ export function bindActions(ctx: Editor) {
       s = cur(ctx)
     if (k === 'home' || k === 'admin') e.preventDefault()
     switch (k) {
+      case 'place':
+      case 'character':
+        return artworkDialog(ctx, k === 'character', i)
+      case 'front':
+      case 'behind':
+      case 'flip': {
+        const actor = s.cast.find(a => a.who === ctx.actor)
+        if (!actor) return
+        return change(ctx, () => {
+          ctx.doc.art ??= editableArt(ctx.doc)
+          if (k === 'flip') actor.flip = !actor.flip
+          else {
+            s.cast = s.cast.filter(a => a !== actor)
+            if (k === 'front') s.cast.push(actor)
+            else s.cast.unshift(actor)
+          }
+        })
+      }
       case 'dismiss':
       case 'voices':
       case 'speak':
@@ -52,6 +73,11 @@ export function bindActions(ctx: Editor) {
       case 'question':
       case 'undo':
       case 'redo':
+      case 'templates':
+      case 'library':
+      case 'draft':
+      case 'new-project':
+      case 'submit':
       case 'project':
       case 'title':
       case 'export':

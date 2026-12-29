@@ -190,3 +190,37 @@
 .studio-editor .pager {
   gap: 11px;
 }
+@container (min-width: 520px) {
+  .studio-editor .with-bubble {
+    position: relative;
+  }
+  .studio-editor .with-bubble .narrate {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 0;
+    border-radius: 3cqw;
+    padding: 2.4cqw 3cqw;
+    width: 38%;
+    line-height: 1.38;
+    font-weight: 600;
+    box-shadow: 0 4px 20px #20164926;
+  }
+  .studio-editor .with-bubble .narrate::after {
+    content: '';
+    position: absolute;
+    right: 2%;
+    bottom: -1.8cqw;
+    width: 3.6cqw;
+    height: 3.8cqw;
+    background: white;
+    clip-path: polygon(0 0, 74% 0, 100% 100%);
+  }
+  .studio-editor .speaker-left .narrate::after {
+    right: auto;
+    left: 2%;
+    transform: scaleX(-1);
+  }
+}

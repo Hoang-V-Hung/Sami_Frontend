@@ -7,11 +7,11 @@ import { list, seq } from '../core/selection'
 export function project(ctx: Editor) {
   modal(
     ctx,
-    ctx.staff ? 'Kịch bản · Phiên bản ' + ctx.staff.revision : 'Kịch bản của bạn',
+    ctx.staff ? 'Kịch bản · Phiên bản ' + ctx.staff.revision : ctx.isNew ? 'Kịch bản mới' : 'Bản thử chung',
     `<label class="field">Tên kịch bản<input id="title" value="${esc(ctx.doc.title)}" maxlength="88"></label>
  ${ctx.staff?.note ? `<p class="result issues">Góp ý từ người duyệt<br>${esc(ctx.staff.note)}</p>` : ''}
  <p>${ctx.status === 'saved' || ctx.status === 'saving' ? 'Kịch bản được tự động lưu trên máy chủ.' : ctx.statusText[ctx.status] + '.'} Tải tệp JSON để chuyển sang máy khác hoặc giữ một phiên bản riêng.</p>
- <div class="fileactions">${btn('export', 'save', 'Tải bản nháp JSON', 'border')}${btn('import', 'open', 'Mở tệp JSON', 'border')}${btn('blank', 'add', 'Tạo kịch bản mới', 'border')}${btn('sample:minh', 'book', 'Chiếc ghế xanh · Minh', 'border')}${btn('sample:an', 'book', 'Chiếc ghế xanh · An', 'border')}</div>`,
+ <div class="fileactions">${btn('export', 'save', 'Tải bản nháp JSON', 'border')}${btn('import', 'open', 'Mở tệp JSON', 'border')}${btn('blank', 'add', 'Đặt lại trang trắng', 'border')}${btn('sample:minh', 'book', 'Chiếc ghế xanh · Minh', 'border')}${btn('sample:an', 'book', 'Chiếc ghế xanh · An', 'border')}</div>`,
     cancel() + btn('title', null, 'Lưu tên', 'purple'),
   )
 }

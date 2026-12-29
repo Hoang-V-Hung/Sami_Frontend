@@ -14,7 +14,7 @@ export function Roles({ book, p, pick }: { book: Book; p: Progress; pick: (role:
           onClick={() => pick(role)}
         >
           <span className="actor-portrait">
-            <Figure who={i} size={150} />
+            <Figure who={i} art={book.art} size={150} />
           </span>
           <strong>{book.bookNames[role]}</strong>
           <p>{p.stage === 'thought' ? thought(book, p, role) : book.bio[role][chapter(p, book)]}</p>

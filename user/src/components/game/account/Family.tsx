@@ -8,7 +8,7 @@ import { Achievements } from './Achievements'
 import { useState, useEffect } from 'react'
 import { topicName, type Topic } from '@shared/topics'
 import type { Household, ChildView, ParentView } from '@shared/family'
-import { filterStories, topicOptions, type StoryCard } from '../library/stories'
+import { coverStyle, filterStories, topicOptions, type StoryCard } from '../library/stories'
 import { lessons } from '@shared/lessons'
 import { Button, Modal, StoryToolbar } from '../ui/Controls'
 import { Icon } from '../ui/Icon'
@@ -101,7 +101,7 @@ function Companion({ parent, cards, send, open }: { parent?: ParentView; cards: 
       <input type="search" aria-label="Tìm hướng dẫn" placeholder="Tìm hướng dẫn" value={query} onChange={e => search(e.target.value)}/>
     </div>
     {matches.map(c => <button key={c.id} className="guide-link" onClick={() => open(c)}>
-      <span className={'story-art art-' + c.cover}/><span><strong>{c.title}</strong><small>{c.topicTitle ?? topicName(c.topic)} · Gợi ý 5 phút</small></span>
+      <span className={'story-art art-' + c.cover} style={coverStyle(c)}/><span><strong>{c.title}</strong><small>{c.topicTitle ?? topicName(c.topic)} · Gợi ý 5 phút</small></span>
       <Icon name="play"/>
     </button>)}
     {!matches.length && <p>Chưa có hướng dẫn phù hợp. Hãy thử chủ đề khác.</p>}

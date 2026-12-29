@@ -11,6 +11,7 @@ export function modal(ctx: Editor, title: string, body: string, foot = '', cls =
 
 export function closeModal(ctx: Editor) {
   stopSpeech(ctx)
+  if (ctx.dlg.inert) return
   ctx.dlg.close()
   ctx.dlg.innerHTML = ''
   ctx.player = null

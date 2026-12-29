@@ -8,7 +8,7 @@ export function DecisionHistory({card,journey}:{card:StoryCard;journey:Journey})
   const [steps, show] = useState<Progress['steps']>()
   const [busy,wait] = useState(false)
   const [error,warn] = useState(false)
-  if (!/[012]/.test(journey.path)) return null
+  if (!/[0-5]/.test(journey.path)) return null
   if (card.revision !== journey.revision) return <p>Truyện đã thay đổi từ lần chơi trước.</p>
   return <>
     <Button kind="text" icon="book" disabled={busy} onClick={async () => {

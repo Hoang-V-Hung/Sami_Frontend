@@ -1,4 +1,5 @@
-import { actorNames, backgrounds, type Scene, type StudioDoc } from '@shared/model'
+import type { useRouter } from 'next/navigation'
+import type { Artwork, Scene, StudioDoc } from '@shared/model'
 import { createSaver, type Initial } from '../data/storage'
 import { saved } from '../data/persistence'
 
@@ -9,11 +10,16 @@ type Drag = {
   a: Scene['cast'][number]
   start: number
   width: number
+  y: number
+  bottom: number
+  height: number
   moved: boolean
 }
 type Events = GlobalEventHandlersEventMap & WindowEventMap
 
-export function createEditor(initial: Initial, root: HTMLElement, signal: AbortSignal) {
+export type StudioRouter = Pick<ReturnType<typeof useRouter>, 'push' | 'replace'>
+
+export function createEditor(initial: Initial, root: HTMLElement, signal: AbortSignal, router: StudioRouter) {
   const { project: staff, doc } = initial
   const $ = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!
   const $$ = (selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector))
@@ -24,11 +30,12 @@ export function createEditor(initial: Initial, root: HTMLElement, signal: AbortS
   ) {
     target.addEventListener(type, handler as EventListener, { signal })
   }
-  const first = doc.scenes.find((s) => s.type === 'choice') || doc.scenes[0]
-  const defaultNames: string[] = [...actorNames]
+  const first = doc.scenes[0]
   const saver = createSaver((next, reason, code) => saved(ctx, next, reason, code), staff)
   const ctx = {
     initial,
+    router,
+    isNew: initial.status === 'new',
     root,
     signal,
     $,
@@ -39,11 +46,13 @@ export function createEditor(initial: Initial, root: HTMLElement, signal: AbortS
     saver,
     adminUrl: staff ? '/admin?project=' + encodeURIComponent(staff.id) : '/admin',
     dlg: $<HTMLDialogElement>('#popup'),
-    defaultNames,
-    names: defaultNames,
-    bgNames: backgrounds,
+    names: [] as string[],
+    bgNames: [] as string[],
+    painted: undefined as Artwork | undefined,
     guideNames: ['Mở lời', 'Lắng nghe', 'Kết nối'],
     statusText: {
+      new: 'Chưa lưu',
+      pending: 'Chưa lưu',
       saved: 'Đã lưu',
       saving: 'Đang lưu…',
       local: 'Đã lưu trên máy',
@@ -53,7 +62,7 @@ export function createEditor(initial: Initial, root: HTMLElement, signal: AbortS
     status: initial.status,
     id: first.id,
     line: 0,
-    tab: first.type === 'choice' ? 'links' : 'voice',
+    tab: initial.status === 'new' ? 'visual' : first.type === 'choice' ? 'links' : 'voice',
     mode: 'edit',
     phone: false,
     actor: 0,
@@ -71,7 +80,6 @@ export function createEditor(initial: Initial, root: HTMLElement, signal: AbortS
     saveError: '',
     saveBlocked: false,
   }
-  root.classList.toggle('staff', Boolean(staff))
   return ctx
 }
 export type Editor = ReturnType<typeof createEditor>

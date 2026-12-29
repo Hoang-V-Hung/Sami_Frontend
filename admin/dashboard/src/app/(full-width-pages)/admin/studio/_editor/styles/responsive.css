@@ -163,8 +163,11 @@
     padding: 0 16px;
     gap: 9px;
   }
-  .studio-editor .brand {
-    font-size: 1.13rem;
+  .studio-editor .brand strong {
+    display: none;
+  }
+  .studio-editor .brand-back {
+    margin-top: 0;
   }
   .studio-editor .pair {
     padding-right: 8px;

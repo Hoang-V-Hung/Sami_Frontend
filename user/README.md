@@ -70,6 +70,12 @@ Trong `src/components/game`, thư mục `library` phụ trách tìm và mở tru
 
 Giao diện dùng ảnh và phông chữ từ HTML mẫu. `game.css` nạp các tệp theo nhóm trong `src/components/game/styles`. Cấu hình Next.js nằm trong `next.config.ts`.
 
+## Nhạc nền trang chủ
+
+Đặt một tệp nhạc gốc tại `fe/user/public/game/home-theme.mp3`. Có thể dùng đuôi `.m4a`, `.ogg` hoặc `.wav` với cùng tên. Tải lại trang khi chạy dev hoặc build lại nếu chạy bản production. Khi chưa có tệp, trang chủ ẩn nút nhạc và không gửi yêu cầu âm thanh.
+
+Nhấn biểu tượng nốt nhạc để bật hoặc tắt. Trang chủ ghi nhớ lựa chọn trên trình duyệt, phát lặp ở mức âm lượng 20% và tạm dừng khi mở cài đặt, xem hướng dẫn, chuyển thẻ hoặc rời trang chủ. Nếu trình duyệt chặn tự phát sau khi tải lại, nhấn nốt nhạc để phát tiếp.
+
 ## Giọng nói
 
 1. Tại trang chơi, mở **Cài đặt trải nghiệm** bằng nút hình thanh trượt cạnh loa. Bật **Tự đọc lời kể và lời thoại**.

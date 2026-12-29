@@ -1,18 +1,21 @@
 import { speechStatus } from './transport'
-import type { Casting } from '@shared/model'
+import { appearance } from '@shared/artwork'
+import type { Artwork, Casting } from '@shared/model'
 interface VoiceLibraryOptions {
   casting?: Casting
+  art?: Artwork
   allowRename?: boolean
   onApply?: (selection: Casting) => void
 }
-import { profiles, roles, speeds, voicePreview } from '@shared/catalog'
+import { profiles, roles as defaultsForRoles, voiceRoles, speeds, voicePreview } from '@shared/catalog'
 import { preferences, savePreferences, playSample, stopLine } from './player'
 
-export function openVoiceLibrary({ casting, allowRename = false, onApply }: VoiceLibraryOptions = {}) {
+export function openVoiceLibrary({ casting, art, allowRename = false, onApply }: VoiceLibraryOptions = {}) {
   if (document.getElementById('voice-library')) return
   const dialog = document.createElement('dialog')
   dialog.id = 'voice-library'
   dialog.setAttribute('aria-labelledby', 'voice-title')
+  const roles = voiceRoles(casting)
   const selection = casting ? structuredClone(casting) : preferences()
   const options = (who: number) =>
     profiles
@@ -48,6 +51,12 @@ export function openVoiceLibrary({ casting, allowRename = false, onApply }: Voic
   for (const { who, label } of roles) {
     const row = dialog.querySelector('[data-role="' + who + '"]')!
     const name = casting?.[who]?.label || label
+    if (who >= 0) {
+      const avatar = row.querySelector<HTMLElement>('.vl-photo')!
+      const look = appearance(art, who)
+      if (typeof look === 'number') avatar.dataset.face = String(look)
+      else avatar.style.background = 'url("' + look + '") center top / cover no-repeat'
+    }
     const target = row.querySelector('[data-label]')!
     if (allowRename && who >= 0) {
       const input = document.createElement('input')
@@ -119,7 +128,7 @@ export function openVoiceLibrary({ casting, allowRename = false, onApply }: Voic
         selection[who].label = input.value.trim()
       }
       const defaults = Object.fromEntries(
-        roles.map(({ who }) => {
+        defaultsForRoles.map(({ who }) => {
           const { profile, rate } = selection[who]
           return [who, { profile, rate }]
         }),

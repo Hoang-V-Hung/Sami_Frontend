@@ -1,13 +1,15 @@
 'use client'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { staffRequest, staffHeaders, signInAgain } from '@/lib/staff'
+import { staffRequest } from '@/lib/staff'
 import { StaffContext } from '@/context/StaffContext'
 import AdminLayout from '@/layout/AdminLayout'
 import { Button } from './Controls'
 import { Dashboard } from './views/Dashboard'
 import { Listing } from './views/Listing'
 import { Support } from './views/Support'
-import { loadWorkspace, failure, projectPath, type Workspace } from './loadWorkspace'
+import { failure, projectPath, type Workspace } from './loadWorkspace'
+import { useWorkspace } from './useWorkspace'
+import { useWorkspaceNavigation } from './useWorkspaceNavigation'
 import ProjectDetail from './ProjectDetail'
 import WorkspaceDialog from './WorkspaceDialog'
 import {
@@ -25,50 +27,16 @@ const Operations = lazy(() => import('./operations/Operations'))
 const Backlog = lazy(() => import('./Backlog'))
 
 export default function AdminWorkspace() {
-  const [workspace, setWorkspace] = useState<Workspace | null>(null)
-  const [loadError, setLoadError] = useState('')
+  const { workspace, project, projectError, loadError, refresh, updateProject, reload } = useWorkspace()
+  const { setDirty, navigate } = useWorkspaceNavigation()
   const [dialog, setDialog] = useState<Modal | null>(null)
   const [dialogError, setDialogError] = useState('')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
-  const dirty = useRef(false)
   const inFlight = useRef(false)
   const toastTimer = useRef<number | undefined>(undefined)
-  const project = workspace?.project
+  useEffect(() => () => window.clearTimeout(toastTimer.current), [])
 
-  useEffect(() => {
-    if (!staffHeaders().Authorization) {
-      signInAgain()
-      return
-    }
-    let current = true
-    loadWorkspace()
-      .then((data) => {
-        if (current) setWorkspace(data)
-      })
-      .catch((e) => {
-        if (!current) return
-        if (failure(e).status === 401) signInAgain()
-        else setLoadError(failure(e).message)
-      })
-    function beforeUnload(e: BeforeUnloadEvent) {
-      if (dirty.current) {
-        e.preventDefault()
-        e.returnValue = true
-      }
-    }
-    function restore(e: PageTransitionEvent) {
-      if (e.persisted) location.reload()
-    }
-    window.addEventListener('beforeunload', beforeUnload)
-    window.addEventListener('pageshow', restore)
-    return () => {
-      current = false
-      window.clearTimeout(toastTimer.current)
-      window.removeEventListener('beforeunload', beforeUnload)
-      window.removeEventListener('pageshow', restore)
-    }
-  }, [])
   function toast(message: string) {
     setNotice(message)
     window.clearTimeout(toastTimer.current)
@@ -77,10 +45,6 @@ export default function AdminWorkspace() {
   function show(modal: Modal | null) {
     setDialogError('')
     setDialog(modal)
-  }
-  function reload() {
-    dirty.current = false
-    location.reload()
   }
   async function run(operation: () => Promise<void>) {
     if (inFlight.current) return
@@ -103,42 +67,31 @@ export default function AdminWorkspace() {
       const path = '/reports/' + encodeURIComponent(id)
       if (decision) await staffRequest(path+'/triage','PUT',{decision})
       else await staffRequest(path+'/resolve','POST')
-      setWorkspace(await loadWorkspace())
+      await refresh()
       toast(decision ? 'Đã cập nhật đánh giá.' : 'Đã xử lý báo cáo.')
     })
   }
   function createProject(input: Metadata) {
     void run(async () => {
       const created = await staffRequest<Project>('/projects', 'POST', input)
-      location.assign('/admin?project=' + encodeURIComponent(created.id))
+      show(null)
+      navigate('/admin?project=' + encodeURIComponent(created.id))
+      void refresh()
     })
-  }
-  function updateProject(next: Project) {
-    dirty.current = false
-    setWorkspace((previous) =>
-      previous
-        ? {
-            ...previous,
-            project: next,
-            office: {
-              ...previous.office,
-              projects: previous.office.projects.map((p) => (p.id === next.id ? next : p)),
-            },
-          }
-        : previous,
-    )
   }
   async function transition(current: Project, action: Transition, review?: Review) {
     const next = await staffRequest<Project>(projectPath(current.id) + '/' + action, 'POST', {
       revision: current.revision,
       ...review,
     })
+    setDirty(false)
+    show(null)
     if (action === 'reject') {
-      location.assign('/admin?page=cms')
+      navigate('/admin?page=cms', true)
+      void refresh()
       return
     }
     updateProject(next)
-    show(null)
     toast(messages[action])
     window.requestAnimationFrame(() => {
       window.scrollTo(0, 0)
@@ -154,23 +107,35 @@ export default function AdminWorkspace() {
           revision: project.revision,
           ...metadata,
         })
+        setDirty(false)
         updateProject(next)
       }
       if (action === 'submit') await transition(next, 'submit')
       else if (action === 'save') toast('Đã lưu bản nháp.')
       else
-        location.assign(
+        navigate(
           (action === 'studio' ? '/admin/studio?project=' : '/preview?preview=') +
             encodeURIComponent(project.id),
         )
     })
   }
-  function content({ office, page, selected }: Workspace) {
-    const create = () => show({ type: 'create' })
+  function content({ office, page, selected, projectId }: Workspace) {
+    const create = () => {
+      if (office.user.role === 'editor') navigate('/admin/studio?new=1')
+      else show({ type: 'create' })
+    }
     switch (page) {
       case 'home':
         return <Dashboard office={office} onCreate={create} />
       case 'cms':
+        if (projectId && !project) {
+          return projectError ? (
+            <section className="panel" role="alert">
+              <p>{projectError}</p>
+              <Button action="retry" onClick={reload}>Thử lại</Button>
+            </section>
+          ) : <p role="status">Đang mở kịch bản…</p>
+        }
         return project ? (
           <ProjectDetail
             key={project.id + '-' + project.revision}
@@ -178,9 +143,7 @@ export default function AdminWorkspace() {
             project={project}
             busy={busy}
             toast={toast}
-            onDirty={(value) => {
-              dirty.current = value
-            }}
+            onDirty={setDirty}
             onEdit={editProject}
             onReview={(action, review) => void run(() => transition(project, action, review))}
             onConfirm={(action) => show({ type: 'confirmation', action })}
@@ -209,9 +172,10 @@ export default function AdminWorkspace() {
       </div>
       <div id="app" aria-busy={busy || undefined}>
         {workspace ? (
-          <StaffContext.Provider value={{ office: workspace.office, page: workspace.page, busy }}>
+          <StaffContext.Provider value={{ office: workspace.office, page: workspace.page, selected: workspace.selected, busy, navigate, refresh }}>
             <AdminLayout>
               <main id="main" className="content-workspace" tabIndex={-1}>
+                {loadError && <p role="alert" className="error">{loadError} <button className="text-btn" onClick={() => void refresh()}>Thử lại</button></p>}
                 {content(workspace)}
               </main>
             </AdminLayout>
@@ -222,9 +186,6 @@ export default function AdminWorkspace() {
               <h1>Không mở được trang</h1>
               <p>{loadError}</p>
               <div className="actions">
-                <a className="btn primary" href="/admin">
-                  Về tổng quan
-                </a>
                 <Button action="reload" kind="secondary" onClick={reload}>
                   Thử lại
                 </Button>
@@ -247,7 +208,11 @@ export default function AdminWorkspace() {
           onConfirm={(action) => {
             if (project) void run(() => transition(project, action))
           }}
-          reload={reload}
+          reload={() => {
+            setDirty(false)
+            show(null)
+            reload()
+          }}
         />
         <div id="toast" role="status" hidden={!notice}>
           {notice}
