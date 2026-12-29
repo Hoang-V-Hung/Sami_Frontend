@@ -1,3 +1,4 @@
+import { sessionKey as key } from '../../../lib/api/session'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Access, Action, Household } from '@shared/family'
 import { changeFamily, loadFamily, logout } from '../../../lib/api/family'
@@ -5,7 +6,7 @@ import { ApiError, standalone } from '../../../lib/api/game'
 
 export type Update = (action: Action) => Promise<Household | null | undefined>
 export const pictures = ['plane','book','heart','controller'] as const
-const key = 'sami.session'
+
 export function useFamily() {
   const [account, set] = useState<Household>()
   const [recovery, code] = useState<string>()
@@ -42,7 +43,7 @@ export function useFamily() {
         if (current !== token.current) return
         if (e instanceof ApiError && e.status === 401) leave()
         if (!action && token.current && ready && !(e instanceof ApiError)) return
-        if (action?.action === 'progress' && !(e instanceof ApiError)) return
+        if ((action?.action === 'progress' || action?.action === 'quiz') && !(e instanceof ApiError)) return
         warn(e instanceof ApiError ? e.message : 'Chưa kết nối được máy chủ. Dữ liệu mới chưa được lưu.')
       }
     })

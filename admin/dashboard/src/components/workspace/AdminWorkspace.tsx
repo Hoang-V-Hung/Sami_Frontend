@@ -98,11 +98,13 @@ export default function AdminWorkspace() {
       setBusy(false)
     }
   }
-  function resolveReport(id: string) {
+  function resolveReport(id: string, decision?: 'review' | 'urgent' | 'safe') {
     void run(async () => {
-      await staffRequest('/reports/' + encodeURIComponent(id) + '/resolve', 'POST')
+      const path = '/reports/' + encodeURIComponent(id)
+      if (decision) await staffRequest(path+'/triage','PUT',{decision})
+      else await staffRequest(path+'/resolve','POST')
       setWorkspace(await loadWorkspace())
-      toast('Đã xử lý báo cáo.')
+      toast(decision ? 'Đã cập nhật đánh giá.' : 'Đã xử lý báo cáo.')
     })
   }
   function createProject(input: Metadata) {
@@ -131,6 +133,10 @@ export default function AdminWorkspace() {
       revision: current.revision,
       ...review,
     })
+    if (action === 'reject') {
+      location.assign('/admin?page=cms')
+      return
+    }
     updateProject(next)
     show(null)
     toast(messages[action])

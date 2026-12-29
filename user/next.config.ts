@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 
-const origin = new URL(process.env.API_ORIGIN || 'http://127.0.0.1:4000')
+const origin = new URL(process.env.API_ORIGIN || 'http://127.0.0.1:3000')
 if (
   !['http:', 'https:'].includes(origin.protocol) ||
   origin.pathname !== '/' ||
@@ -21,7 +21,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   async rewrites() {
     if (standalone) return []
-    return ['family', 'family/:action', 'login', 'published', 'published/:id', 'reports', 'speech'].map((route) => ({
+    return ['family/:path*', 'login', 'topics', 'settings', 'published', 'published/:id', 'reports', 'speech'].map((route) => ({
       source: `/api/${route}`,
       destination: `${origin.origin}/api/${route}`,
     }))

@@ -1,3 +1,6 @@
+import { useResource } from '@game/ui/useResource'
+import { staffRequest } from '@/lib/staff'
+import type { TopicRow } from '@shared/topics'
 import { LessonFields } from './views/LessonFields'
 import { defaultTopic, isTopic, topics } from '@shared/topics'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -60,6 +63,7 @@ export function Badge({ status }: { status: Status }) {
 }
 
 export function Fields({ value, disabled }: { value?: Project; disabled: boolean }) {
+  const { data } = useResource<TopicRow[]>(staffRequest,'/topics')
   const [topic, choose] = useState(value?.topic ?? defaultTopic)
   return (
     <>
@@ -79,7 +83,7 @@ export function Fields({ value, disabled }: { value?: Project; disabled: boolean
       <div className="form-row">
         <label htmlFor="draftTopic">Chủ đề trong thư viện</label>
         <select id="draftTopic" name="topic" value={topic} onChange={e => { if (isTopic(e.target.value)) choose(e.target.value) }} disabled={disabled}>
-          {Object.entries(topics).map(([key, label]) => (
+          {(data?.map(t => [t.code,t.title + (t.visible ? '' : ' · đang ẩn')]) ?? Object.entries(topics)).map(([key, label]) => (
             <option value={key} key={key}>{label}</option>
           ))}
         </select>

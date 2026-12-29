@@ -1,3 +1,4 @@
+import { sessionToken } from '../lib/api/session'
 export function isSpeech(response: Response) {
   const mime = response.headers.get('content-type')?.split(';')[0].trim()
   return mime === 'audio/wav' || mime === 'audio/mpeg'
@@ -13,7 +14,9 @@ export async function fetchSpeech(request: SpeechRequest, signal: AbortSignal, v
   if (process.env.NEXT_PUBLIC_STANDALONE === '1' && !request.document) {
     return Response.json({ device: true })
   }
-  const { body, headers } = request
+  const { body } = request
+  const token = sessionToken()
+  const headers = token ? { Authorization: 'Bearer ' + token, ...request.headers } : request.headers
   return fetch('/api/speech', {
     method: 'POST',
     body,

@@ -23,6 +23,7 @@ export const checks = [
 export const messages = {
   submit: 'Đã gửi kịch bản cho kiểm duyệt viên.',
   approve: 'Đã duyệt. Quản trị viên có thể xuất bản.',
+  reject: 'Đã trả phiên bản về bản nháp.',
   changes: 'Đã gửi nhận xét cho biên tập viên.',
   publish: 'Đã xuất bản kịch bản.',
   unpublish: 'Đã thu hồi kịch bản.',
@@ -64,6 +65,8 @@ export function readMetadata(form: HTMLFormElement): Metadata | null {
       return { prompt: value(key + 'prompt'), choices: [value(key + 'a'), value(key + 'b')], correct: Number(value(key + 'correct')), why: value(key + 'why') }
     }
     education = { goal: value('goal'), notice: value('notice'), minutes: Number(value('minutes')),
+      ...(data.has('premium') && { premium:true }),
+      ...(Number(value('unlockAfter')) > 0 && { unlockAfter:Number(value('unlockAfter')) }),
       minimumAge: Number(value('minimumAge')), reflect: value('reflect'), exercise: value('exercise'),
       before: question('before'), after: [0,1,2].map(i => question('after' + i)) }
     if (!validEducation(education)) {

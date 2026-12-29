@@ -104,18 +104,14 @@ it('discards late audio after a scene change', async () => {
   expect(sources).toEqual([])
 })
 
-it('reveals the caption on playing and adjusts word timing to playback speed', async () => {
+it.each(['0', '0.3', '1'])('adjusts timing only before word two appears (opacity %s)', async (opacity) => {
   const onReady = vi.fn()
-  const classes = new Set()
   const caption = {
-    classList: {
-      add: (c: string) => classes.add(c),
-      remove: (c: string) => classes.delete(c),
-      contains: (c: string) => classes.has(c),
-    },
-    querySelectorAll: () => Array(5),
+    classList: { add: vi.fn() },
+    querySelectorAll: () => Array.from({ length: 5 }, () => ({})),
     style: { setProperty: vi.fn() },
   }
+  vi.stubGlobal('getComputedStyle', () => ({ opacity }))
   vi.spyOn(Audio.prototype, 'play').mockResolvedValue(undefined)
   fetchSpeech.mockResolvedValueOnce(wav())
   const casting = { '-1': { profile: 'narrator', rate: 1.15 } }
@@ -128,11 +124,11 @@ it('reveals the caption on playing and adjusts word timing to playback speed', a
   await vi.waitFor(() => expect(instances).toHaveLength(1))
   const audio = instances[0]
   expect(onReady).not.toHaveBeenCalled()
-  expect(classes.has('awaiting-voice')).toBe(true)
+  expect(caption.classList.add).not.toHaveBeenCalled()
   audio.duration = 2.3
   audio.onplaying()
-  expect(classes.size).toBe(0)
-  expect(caption.style.setProperty).toHaveBeenCalledWith('--word-time', '400ms')
+  if (opacity === '0') expect(caption.style.setProperty).toHaveBeenCalledWith('--word-time', '400ms')
+  else expect(caption.style.setProperty).not.toHaveBeenCalled()
   expect(onReady).toHaveBeenCalledTimes(1)
   audio.onended()
   expect(await done).toBe(true)
@@ -181,18 +177,18 @@ it('prepares a line once without playing it and rechecks access on playback', as
   expect(sources).toEqual([])
 })
 
-it('shows text again when audio is unavailable', async () => {
-  const caption = { classList: { add: vi.fn(), remove: vi.fn() } }
+it('does not hide the text when audio is unavailable', async () => {
+  const caption = { classList: { add: vi.fn() } }
   fetchSpeech.mockRejectedValueOnce(new Error('offline'))
   expect(
     await player.playLine(-1, opening, { source: 'story', caption: caption as unknown as HTMLElement }),
   ).toBe(false)
-  expect(caption.classList.remove).toHaveBeenCalledWith('awaiting-voice')
+  expect(caption.classList.add).not.toHaveBeenCalled()
 })
 
-it('unblocks the caption and ignores late audio if synthesis stalls', async () => {
+it('keeps text visible and ignores late audio if synthesis stalls', async () => {
   vi.useFakeTimers()
-  const caption = { classList: { add: vi.fn(), remove: vi.fn(), contains: () => true } }
+  const caption = { classList: { add: vi.fn() } }
   const onError = vi.fn()
   const delayed = Promise.withResolvers()
   fetchSpeech.mockReturnValueOnce(delayed.promise)
@@ -202,7 +198,7 @@ it('unblocks the caption and ignores late audio if synthesis stalls', async () =
     onError,
   })
   await vi.advanceTimersByTimeAsync(8000)
-  expect(caption.classList.remove).toHaveBeenCalledWith('awaiting-voice')
+  expect(caption.classList.add).not.toHaveBeenCalled()
   expect(onError).toHaveBeenCalledTimes(1)
   delayed.resolve(wav())
   expect(await result).toBe(false)

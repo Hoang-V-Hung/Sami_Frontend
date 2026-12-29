@@ -1,5 +1,7 @@
 'use client'
 
+import { ApiError } from '../../lib/api/game'
+
 import { useState, useEffect, useMemo } from 'react'
 import dynamic from 'next/dynamic'
 import type { Script } from '@shared/progress'
@@ -45,8 +47,8 @@ export default function Game() {
     try {
       const [source] = await Promise.all([openStory(card), import('./Player')])
       play({ source, card, owner: account?.id })
-    } catch {
-      warn('Kịch bản chưa sẵn sàng hoặc đã ngừng phát hành.')
+    } catch (e) {
+      warn(e instanceof ApiError ? e.message : 'Kịch bản chưa sẵn sàng hoặc đã ngừng phát hành.')
     } finally { setOpening(undefined) }
   }
   const age = account?.role === 'child' ? account.age : 15

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Script } from '@shared/progress'
 import { Avatar, Button, Tools } from '../ui/Controls'
 import { Icon } from '../ui/Icon'
@@ -20,18 +20,20 @@ interface Props {
   begin: (before?: boolean) => void
   resume?: () => void
   saving: boolean
+  saveStatus: ReactNode
   child: boolean
   quiz: (score: number, total: number) => void
 }
-export function Intermission({ screen, script, prefs, go, quit, help, card, begin, resume, saving, child, quiz }: Props) {
+export function Intermission({ screen, script, prefs, go, quit, help, card, begin, resume, saving, saveStatus, child, quiz }: Props) {
   const [allowed, set] = useState(false)
   const { book, doc } = script
   const { title } = card
-  const lesson = (card.education ?? lessons[card.topic])
+  const lesson = (card.education ?? lessons[card.topic] ?? lessons.friendship)
   const back = <Button kind="outline" action="quit" onClick={quit}>Chọn truyện khác</Button>
   return <div className="world-screen">
     <header className="game-head"><Tools prefs={prefs} help={help}>{back}</Tools></header>
     <main id="main" className="world-content">
+      {screen !== 'before' && saveStatus}
       {screen === 'consent' && <article className="family-paper">
         <div className={'paper-art paper-' + card.cover}>
           <div className="chapter-box">

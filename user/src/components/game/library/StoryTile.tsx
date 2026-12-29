@@ -1,4 +1,4 @@
-import { topics } from '@shared/topics'
+import { topicName } from '@shared/topics'
 import { Figure } from '../ui/Controls'
 import { Icon } from '../ui/Icon'
 import type { Browse, StoryCard } from './stories'
@@ -25,7 +25,7 @@ function Cover({ card, choosing }: { card: StoryCard; choosing: boolean }) {
       )}
       <span className="story-tag">
         <Icon name={choosing && book ? 'people' : 'book'} size={17} />
-        {choosing && book ? card.chapterCount + ' chương' : topics[card.topic]}
+        {choosing && book ? card.chapterCount + ' chương' : card.topicTitle ?? topicName(card.topic)}
       </span>
     </div>
   )
@@ -43,6 +43,8 @@ export function StoryTile({ card, view, pending, start, resume, saved, save }: P
       <div className="story-copy">
         <h2>{card.title}</h2>
         {save && <button className="mark-story" aria-label={'Yêu thích · ' + card.title} aria-pressed={saved} onClick={save}><Icon name="heart"/></button>}
+        {card.education?.premium && <strong className="kicker">Gói gia đình</strong>}
+        {!!card.education?.unlockAfter && <small>Mở sau {card.education.unlockAfter} truyện</small>}
         <p>{choosing ? card.description : card.detail}</p>
             <button
               type="button"

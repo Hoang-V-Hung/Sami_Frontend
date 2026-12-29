@@ -12,6 +12,9 @@ export interface Data {
 export type Change = (action: string, id: string, extra?: Record<string,string>) => Promise<boolean>
 
 export const labels: Record<string,string> = {
+  export: 'Xuất báo cáo', settings:'Cấu hình', 'role-permissions':'Điều chỉnh quyền', 'report-resolve':'Đóng báo cáo',
+  'topic-hide':'Ẩn chủ đề','topic-save':'Lưu chủ đề','class-leave':'Rời lớp','class-consent':'Tham gia lớp',
+  simulate:'Mô phỏng giao dịch', 'cancel-renewal':'Tắt gia hạn', archive:'Xóa bản nháp', plan:'Lưu gói',
   'request-delete': 'Yêu cầu xóa', access: 'Đặt lại mật khẩu', register: 'Đăng ký', recover: 'Khôi phục',
   'guardian-consent': 'Đồng ý tham gia', allow: 'Mở lại quyền', withdraw: 'Dừng tham gia', suggest: 'Gợi ý truyện',
   lock: 'Khóa nhân sự', unlock: 'Mở khóa nhân sự', employee: 'Lưu quyền nhân sự', resolve: 'Xử lý yêu cầu',

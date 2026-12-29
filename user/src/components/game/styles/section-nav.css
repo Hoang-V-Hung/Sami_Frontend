@@ -1,0 +1,24 @@
+.section-nav .section-dropdown { display:none; }
+.section-nav .section-links button {transition: box-shadow .15s ease, transform .15s ease;}
+@media (max-width:680px) {
+  .section-nav.compact-nav .section-links { display:none; }
+  .section-nav.compact-nav .section-dropdown {
+    display:grid;
+    gap:6px;
+    color:inherit;
+    font-size:14px;
+    font-weight:650;
+  }
+  .section-dropdown select {
+    width:100%;
+    min-height:46px;
+    font:inherit;
+    font-size:16px;
+    border:1px solid #96aebe;
+    border-radius:12px;
+    padding:0 12px;
+    background:transparent;
+    color:inherit;
+  }
+  .section-dropdown option {background:white; color:#082f49;}
+}

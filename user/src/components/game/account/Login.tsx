@@ -1,3 +1,4 @@
+import { channels } from '@shared/services'
 import { useState, type FormEvent } from 'react'
 import type { Access } from '@shared/family'
 import { signIn } from '../../../lib/api/family'
@@ -18,7 +19,7 @@ export function Login({ back, enter, play }: { back: () => void; enter: (access:
     try {
       const access = await signIn(mode, {
         identity: value('identity'), password: value('password'),
-        ...(mode === 'register' && { name: value('name'), guardian: data.has('guardian') }),
+        ...(mode === 'register' && { name: value('name'), channel:value('channel'), guardian: data.has('guardian') }),
         ...(mode === 'recover' && { recovery: value('recovery') }),
       })
       if (form.isConnected) enter(access)
@@ -46,6 +47,9 @@ export function Login({ back, enter, play }: { back: () => void; enter: (access:
             <input id="pass" name="password" type="password" required minLength={8} maxLength={128}
               autoComplete={login ? 'current-password' : 'new-password'} placeholder={login ? '' : 'Ít nhất 8 ký tự'} />
           </label>
+          {mode === 'register' && <label>Bạn biết Dấu Chân từ đâu?
+            <select name="channel"><option value="">Có thể bỏ qua</option>{channels.map(c => <option key={c}>{c}</option>)}</select>
+          </label>}
           {mode === 'register' && <label className="check-row"><input type="checkbox" required name="guardian" />
             Tôi là phụ huynh hoặc người giám hộ và đồng ý lưu hồ sơ để sử dụng SAMI.</label>}
           {error && <div className="error" role="alert">{error}</div>}

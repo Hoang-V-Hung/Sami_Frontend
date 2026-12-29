@@ -13,7 +13,7 @@ export function FamilyGuide({ card, prompts, send }: { card: StoryCard; prompts:
     <h3>5 phút cùng con</h3>
     {['Mở lời · 1 phút', 'Lắng nghe · 2 phút', 'Cùng thử · 2 phút'].map((t, i) =>
       <div className="guide-step" key={t}><span className="step-num">{i + 1}</span>
-        <div><strong>{t}</strong><p>{prompts[i]}</p>{i === 2 && <p>{(card.education ?? lessons[card.topic]).exercise}</p>}</div>
+        <div><strong>{t}</strong><p>{prompts[i]}</p>{i === 2 && <p>{(card.education ?? lessons[card.topic] ?? lessons.friendship).exercise}</p>}</div>
       </div>)}
     <p>Để con chọn có trò chuyện hay không. Hãy chờ con nói hết và chỉ hỏi về nhân vật, không ép con kể chuyện riêng.</p>
     {send && (done ? <p className="family-note" role="status">Đã ghi nhận hoạt động của gia đình.</p> :

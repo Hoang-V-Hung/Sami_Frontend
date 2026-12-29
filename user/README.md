@@ -1,6 +1,6 @@
 # 12 Giây · Dấu Chân
 
-Ứng dụng Next.js cho người chơi và phụ huynh tại [cổng 3000](http://127.0.0.1:3000/). Nhân sự dùng [cổng quản trị](http://127.0.0.1:3001/signin).
+Ứng dụng Next.js cho người chơi và phụ huynh tại [cổng 30002](http://127.0.0.1:30002/). Nhân sự dùng [cổng quản trị](http://127.0.0.1:3001/signin).
 
 Xem [cấu hình Vercel](../README.md). Khi triển khai trang chơi, dùng Root Directory `user` và đặt `API_ORIGIN` trỏ đến NestJS để tải truyện. Chọn chế độ đọc trên NestJS nếu muốn dùng VieNeu.
 
@@ -10,8 +10,8 @@ Dùng Node.js từ 22.18. Mở từng thư mục dưới đây trong một cửa
 
 | Thứ tự | Thư mục tính từ gốc dự án | Cấu hình cục bộ | Lệnh | Cổng |
 | --- | --- | --- | --- | --- |
-| 1 | [be](../../be/README.md) | `.env` | `npm.cmd run dev` | 4000 |
-| 2 | `fe/user` | `.env.local` | `npm.cmd run dev` | 3000 |
+| 1 | [be](../../be/README.md) | `.env` | `npm.cmd run db:local` rồi `npm.cmd run dev` | 3000 |
+| 2 | `fe/user` | `.env.local` | `npm.cmd run dev` | 30002 |
 | 3 | [fe/admin/dashboard](../admin/dashboard/README.md) | `.env.local` | `npm.cmd run dev` | 3001 |
 
 Ở mỗi thư mục có `.env.example`. Nếu thiếu cấu hình giao diện, sao chép trong thư mục ứng dụng tương ứng.
@@ -20,11 +20,11 @@ Dùng Node.js từ 22.18. Mở từng thư mục dưới đây trong một cửa
 if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.example -Destination .env.local }
 ```
 
-Trong `fe/user/.env.local`, đặt `API_ORIGIN=http://127.0.0.1:4000` để Next.js chuyển tiếp yêu cầu đến NestJS.
+Trong `fe/user/.env.local`, đặt `API_ORIGIN=http://127.0.0.1:3000` để Next.js chuyển tiếp yêu cầu đến NestJS.
 
 ## Tài khoản gia đình dùng thử
 
-Mở [trang người chơi](http://127.0.0.1:3000/), chọn **Đăng nhập** và nhập một trong hai tài khoản sau. Trên form không có mật khẩu điền sẵn.
+Mở [trang người chơi](http://127.0.0.1:30002/), chọn **Đăng nhập** và nhập một trong hai tài khoản sau. Trên form không có mật khẩu điền sẵn.
 
 | Vai trò | Tên đăng nhập | Mật khẩu |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Trong `src/components/game`, thư mục `library` phụ trách tìm và mở tru
 ## Chơi thử
 
 - Cả khi phát triển và triển khai, **Chơi ngay** và **Thư viện** chỉ hiển thị dự án từ `/api/published`. Trình chơi và hướng dẫn phụ huynh lấy nội dung từ `/api/published/:id`.
-- Để phát hành truyện mẫu, biên tập viên chọn **Tạo kịch bản → Dùng mẫu** trong quản trị rồi gửi kiểm duyệt. Sau khi kiểm duyệt viên phê duyệt, quản trị viên chọn **Xuất bản**.
+- Xem [hướng dẫn local](../../be/docs/local.md) để chạy với bộ ba truyện thử. Để phát hành truyện mẫu thủ công, biên tập viên chọn **Tạo kịch bản → Dùng mẫu** trong quản trị rồi gửi kiểm duyệt. Sau khi kiểm duyệt viên phê duyệt, quản trị viên chọn **Xuất bản**.
 - Với truyện nhiều chương như **Gọi tên cảm xúc** hoặc **Lắng nghe để hiểu**, chọn Minh hoặc An sau phần mở đầu. Dùng **Xem phía** để nghe suy nghĩ của bạn kia rồi sang chương tiếp theo.
 - **Thư viện** cho phép tìm không dấu, lọc chủ đề, tuổi, yêu thích và trạng thái. Hồ sơ học sinh chỉ hiển thị truyện đúng tuổi. Khi đổi phiên bản truyện, lượt cũ không được dùng để nối cảnh mới.
 - Chọn **Đăng nhập → Đăng ký phụ huynh**, lưu mã khôi phục, vào **Hồ sơ con → Thêm hồ sơ con**, tạo biệt danh và mật khẩu khác phụ huynh. Đăng xuất rồi đăng nhập bằng tài khoản con. Có thể dùng hai cửa sổ trình duyệt độc lập để thử hai vai.
@@ -78,7 +78,7 @@ Giao diện dùng ảnh và phông chữ từ HTML mẫu. `game.css` nạp các 
 
 VieNeu đọc lời kể và lời nhân vật. Game chuẩn bị câu tiếp theo trong lúc phát câu hiện tại. Chữ bắt đầu hiện khi trình duyệt phát tiếng. Nhịp hiện từ được chia đều theo thời lượng câu và tốc độ đã chọn.
 
-Nếu cần nghe giọng mới, lần đầu có thể mất vài giây. Bấm vào lời thoại để hiện cả câu hoặc tắt loa để xem chữ liên tục. Nếu chưa có giọng, xem [cấu hình backend](../../be/README.md) và [trạng thái giọng nói](http://127.0.0.1:3000/api/speech). Chọn **Nghe lại** sau khi máy chủ sẵn sàng.
+Nếu cần nghe giọng mới, lần đầu có thể mất vài giây. Bấm vào lời thoại để hiện cả câu hoặc tắt loa để xem chữ liên tục. Nếu chưa có giọng, xem [cấu hình backend](../../be/README.md) và [trạng thái giọng nói](http://127.0.0.1:30002/api/speech). Chọn **Nghe lại** sau khi máy chủ sẵn sàng.
 
 ## Kiểm tra
 

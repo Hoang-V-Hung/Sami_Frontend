@@ -6,9 +6,9 @@
   "scripts": {
     "shared:sync": "node scripts/sync-shared.ts",
     "shared:check": "node scripts/sync-shared.ts --check",
-    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3000",
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 30002",
     "build": "next build --webpack",
-    "start": "next start --hostname 127.0.0.1 --port 3000",
+    "start": "next start --hostname 127.0.0.1 --port 30002",
     "test": "vitest run --pool threads --configLoader native",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src"

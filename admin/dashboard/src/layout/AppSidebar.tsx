@@ -66,12 +66,11 @@ const AppSidebar: React.FC = () => {
       onMouseEnter={() => !isExpanded && setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="flex justify-center py-8">
-        {!expanded && (
-          <a href="/admin" aria-label="Trang quản trị">
-            <Image src="/favicon.svg" unoptimized alt="" width={32} height={32} />
-          </a>
-        )}
+      <div className="flex h-20 shrink-0 items-center">
+        <a href="/admin" aria-label="Trang quản trị" className="flex items-center gap-3 px-1 font-semibold">
+          <Image src="/favicon.svg" unoptimized alt="" width={36} height={36} />
+          {expanded && <span>SAMI · 12 Giây</span>}
+        </a>
       </div>
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
         <nav className="mb-6">

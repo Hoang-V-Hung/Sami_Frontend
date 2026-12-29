@@ -61,7 +61,7 @@ export function Dashboard({
   const count = (status: Status) => projects.filter((p) => p.status === status).length
   const candidate = sorted[0]
   const focus = {
-    editor: 'Kịch bản đang viết',
+    editor: 'Kịch bản gần đây',
     reviewer: 'Kịch bản cần rà soát',
     admin: 'Nội dung và xuất bản',
   }

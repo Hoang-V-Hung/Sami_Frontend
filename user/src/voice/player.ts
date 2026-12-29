@@ -110,18 +110,14 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
   const controller = new AbortController()
   current = controller
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(150000)])
-  // Pause the first frame until the browser actually plays audio. Never block reading
-  // indefinitely if the machine is busy, autoplay is blocked or the user stops speech.
-  const reveal = () => caption?.classList.remove('awaiting-voice')
-  caption?.classList.add('awaiting-voice')
+  // Keep the caption readable even while synthesis or playback is pending.
   const fallback = caption
     ? setTimeout(() => {
-        if (controller.signal.aborted || !caption.classList.contains('awaiting-voice')) return
+        if (controller.signal.aborted) return
         controller.abort()
         onError?.('Giọng đọc chưa sẵn sàng. Bấm Nghe lại để thử lại.')
       }, 8000)
     : undefined
-  controller.signal.addEventListener('abort', reveal, { once: true })
   let url
   try {
     const saved = await readBuffer(request, signal)
@@ -142,7 +138,6 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
         if ((await response.json()).device !== true) throw new Error()
         const ok = await speakOnDevice(text, profile, rate, signal, () => {
           clearTimeout(fallback)
-          reveal()
           onReady?.('device')
         })
         if (!ok && !signal.aborted) onError?.('Thiết bị chưa phát được giọng tiếng Việt. Kiểm tra gói giọng đọc và thử lại.')
@@ -158,11 +153,11 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
     audio.preservesPitch = true
     const ok = await play(audio, controller.signal, (seconds) => {
       clearTimeout(fallback)
-      if (caption?.classList.contains('awaiting-voice') && Number.isFinite(seconds)) {
-        const count = caption.querySelectorAll('[data-word]').length
-        if (count) caption.style.setProperty('--word-time', (seconds * 1000) / count + 'ms')
+      // Changing the animation delay after a word appears would hide it again.
+      const words = caption?.querySelectorAll('[data-word]')
+      if (caption && words?.[1] && seconds > 0 && Number.isFinite(seconds) && getComputedStyle(words[1]).opacity === '0') {
+        caption.style.setProperty('--word-time', (seconds * 1000) / words.length + 'ms')
       }
-      reveal()
       onReady?.('vieneu')
     })
     if (!ok && !controller.signal.aborted) onError?.('Không phát được âm thanh. Bấm Nghe lại để thử lại.')
@@ -172,7 +167,6 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
     return false
   } finally {
     clearTimeout(fallback)
-    reveal()
     if (url) URL.revokeObjectURL(url)
     if (current === controller) current = null
   }

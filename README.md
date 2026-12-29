@@ -1,4 +1,10 @@
-# 12 Giây trên Vercel
+# 12 Giây · Hai ứng dụng Next.js
+
+[Học sinh và phụ huynh](http://127.0.0.1:30002/) · [Nhân sự](http://127.0.0.1:3001/signin) · [API](http://127.0.0.1:3000/api/docs) · [Hướng dẫn thử local](../be/docs/local.md)
+
+Mỗi ứng dụng có `.env.local` riêng. Dùng `API_ORIGIN=http://127.0.0.1:3000` cho cả hai ứng dụng trên máy này.
+
+## Cấu hình Vercel
 
 Hai ứng dụng Next.js nằm trong cùng repo `fe`. NestJS nằm trong repo riêng `be`. Chọn Node.js 22.18 trở lên. Dùng các tên miền của anh thay cho tên miền ví dụ trong bảng.
 
@@ -51,6 +57,6 @@ npm.cmd --prefix fe/user run shared:check
 
 Đưa cả `user/src/shared` đã đồng bộ lên Git cùng mã FE. Hai ứng dụng Next.js dùng chung bản này và có thể build khi kho BE nằm riêng. Chỉ mở dữ liệu chi tiết khi chọn truyện hoặc xem gợi ý cho phụ huynh. Kịch bản biên tập qua Studio không cần bước đồng bộ.
 
-## Giới hạn bản demo
+## Lưu trữ
 
-Nhân sự dùng phiên trong bộ nhớ. Hồ sơ gia đình dùng tệp mã hóa và cần cấu hình khóa cùng mật khẩu quản trị riêng trên NestJS. Xem phần Hồ sơ gia đình trong README của BE. Trên Vercel, [thư mục tạm chỉ tồn tại trong từng phiên bản máy chủ](https://vercel.com/docs/functions/runtimes). Bản nháp, phiên đăng nhập và thay đổi có thể mất khi máy chủ đổi phiên bản. Trước khi đưa dữ liệu thật lên, cần thay tài khoản mẫu, lưu phiên và dữ liệu ở kho lưu trữ bền vững dùng chung.
+Phiên nhân sự, hồ sơ đăng ký, dự án và trạng thái xuất bản được lưu trong PostgreSQL. Hai tài khoản gia đình dùng thử vẫn dùng bộ nhớ tạm. Trước khi triển khai BE, chạy `npm run migration:run` trên DB đích và đặt `DATABASE_URL`, `FAMILY_DATA_KEY`, `STAFF_EDITOR_PASSWORD`, `STAFF_REVIEWER_PASSWORD` và `STAFF_ADMIN_PASSWORD` trên BE. Hai giao diện chỉ dùng `API_ORIGIN` trỏ đến NestJS.

@@ -34,6 +34,13 @@ export function LessonFields({ value, topic, locked = false }: { value: Project;
       </div>
       <div className="form-row"><label htmlFor="minutes">Thời lượng dự kiến (phút)</label>
         <input id="minutes" name="minutes" required type="number" min={1} max={120} defaultValue={info.minutes}/></div>
+      <div className="form-row"><label htmlFor="unlockAfter">Điều kiện mở cho học sinh</label>
+        <select name="unlockAfter" id="unlockAfter" defaultValue={info.unlockAfter ?? 0}>
+          <option value="0">Mở ngay</option>
+          {[1,2,3].map(n => <option value={n} key={n}>Đã hoàn thành {n} truyện khác</option>)}
+        </select></div>
+      <label className="flex items-center gap-2 py-3"><input type="checkbox" name="premium" defaultChecked={info.premium}/>
+        Dành cho gói gia đình</label>
       <Text name="goal" label="Mục tiêu giáo dục" value={info.goal}/>
       <Text name="notice" label="Lưu ý nội dung" value={info.notice}/>
       <Text name="reflect" label="Câu hỏi suy ngẫm" value={info.reflect}/>

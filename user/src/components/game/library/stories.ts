@@ -1,5 +1,5 @@
 import { readingMinutes, type Education } from '@shared/lessons'
-import { defaultTopic, isTopic, topics, type Topic } from '@shared/topics'
+import { defaultTopic, isTopic, topicName, type Topic } from '@shared/topics'
 import type { Script } from '@shared/progress'
 import type { Published } from '@shared/project'
 import { getPublished } from '../../../lib/api/game'
@@ -20,6 +20,7 @@ export interface StoryCard {
   description: string
   detail: string
   topic: Topic
+  topicTitle?: string
   cover: number
   education?: Education
   minimumAge: number
@@ -37,6 +38,7 @@ export function storyCard(item: Published): StoryCard {
   return {
     id: item.id, title: item.title, description: item.summary, chapterCount, roleNames,
     detail: [minimumAge + '–15 tuổi', size].filter(Boolean).join(' · '),
+    ...(item.topicTitle && { topicTitle:item.topicTitle }),
     topic: isTopic(item.topic) ? item.topic : defaultTopic,
     cover: item.cover === 1 || item.cover === 2 ? item.cover : 0,
     education, minimumAge, revision: item.revision ?? 1,
@@ -74,6 +76,10 @@ export function filterStories(cards: StoryCard[], topic: Filter, search: string)
   const query = normalize(search)
   return cards.filter(card => {
     if (topic !== 'all' && topic !== card.topic) return false
-    return !query || normalize([card.title, topics[card.topic], card.description].join(' ')).includes(query)
+    return !query || normalize([card.title, card.topicTitle ?? topicName(card.topic), card.description].join(' ')).includes(query)
   })
+}
+
+export function topicOptions(cards: StoryCard[]) {
+  return Object.fromEntries(cards.map(c => [c.topic, c.topicTitle ?? topicName(c.topic)]))
 }

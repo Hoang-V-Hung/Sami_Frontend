@@ -28,6 +28,7 @@ const dialogs = {
   switch: 'Bạn muốn nhìn từ phía ai?',
   pause: 'Tạm dừng',
   exit: 'Rời câu chuyện?',
+  replay: 'Chơi lại từ đầu?',
   help: 'Cần trợ giúp?',
   broken: 'Cảnh chưa được nối',
 }
@@ -63,6 +64,13 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   })
+  const pending = !!child && (saving || unsaved)
+  const requestExit = () => pending ? open('exit') : quit()
+  const saveStatus = pending && (
+    <div className="save-status" role="status">
+      {saving ? 'Đang lưu…' : <button onClick={() => void sync()}>Chưa lưu · Thử lại</button>}
+    </div>
+  )
   const header = (
     <>
       <header className="play-hud">
@@ -87,8 +95,7 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
             Thoát
           </Button>
         </Tools>
-        {child && (saving || unsaved) && <div className="save-status" role="status">{saving ? 'Đang lưu…' :
-          <button onClick={() => void sync()}>Chưa lưu · Thử lại</button>}</div>}
+        {saveStatus}
       </header>
       {book && p.role && p.stage !== 'end' && (
         <div className="role-band">
@@ -107,16 +114,16 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
     <>
       {screen === 'story' ? (
         <Stage
-          {...{ script, p, update, next, speech, header, quit }}
+          {...{ script, p, update, next, speech, header }} quit={requestExit}
           settings={prefs.values}
           handover={() => go('guide')}
           practice={() => go('practice')}
           invite={child ? () => void send({ action: 'invite', story: card.id }) : undefined}
           invited={child?.invited === card.id}
-          replay={() => go('start')}
+          replay={() => pending ? open('replay') : go('start')}
         />
       ) : (
-        <Intermission {...{ screen, script, card, prefs, go, quit, begin, resume, quiz, saving }}
+        <Intermission {...{ screen, script, card, prefs, go, begin, resume, quiz, saving, saveStatus }} quit={requestExit}
           child={!!child} help={() => open('help')} />
       )}
       {modal && (
@@ -135,6 +142,7 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
             </>
           )}
           {modal === 'help' && <Help story={card.id}/>}
+          {modal === 'replay' && <p>{pending ? 'Phần vừa chơi chưa được lưu xong. Chơi lại sẽ bỏ phần chưa lưu.' : 'Bạn sẽ bắt đầu một lượt chơi mới.'}</p>}
           {modal === 'exit' && <p>{child ? unsaved || saving ? 'Lượt này chưa lưu xong. Nếu rời đi, bạn có thể mất phần mới nhất.' :
             'Bạn có thể trở lại từ vị trí đã lưu trong Hành trình.' : 'Lượt chơi thử sẽ không được lưu.'}</p>}
           {modal === 'pause' && <Button kind="outline" onClick={() => open('help')}>Trợ giúp và báo cáo</Button>}
@@ -143,8 +151,10 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
             <Button action="dismiss" onClick={close}>
               Quay lại
             </Button>
-            {modal !== 'switch' && (
-              <Button action="quit" kind="outline" onClick={quit}>
+            {modal === 'replay' ? (
+              <Button kind="outline" onClick={() => { close(); go('start') }}>Chơi lại</Button>
+            ) : modal !== 'switch' && (
+              <Button action="quit" kind="outline" onClick={modal === 'exit' ? quit : requestExit}>
                 Kết thúc
               </Button>
             )}

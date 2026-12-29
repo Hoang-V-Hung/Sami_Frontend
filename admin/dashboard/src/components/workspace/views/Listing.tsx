@@ -1,3 +1,4 @@
+import { Topics } from './Topics'
 import { useState } from 'react'
 import { Heading } from '../Controls'
 import { states, normalize } from '../model'
@@ -23,6 +24,7 @@ export function Listing({
       <Heading title={titles[role]} subtitle="Mở kịch bản để đọc từng cảnh và xem lịch sử duyệt.">
         <CreateButton role={role} onCreate={onCreate} />
       </Heading>
+      {role !== 'reviewer' && <Topics/>}
       <section className="panel">
         <div className="project-filters">
           <div className="form-row">

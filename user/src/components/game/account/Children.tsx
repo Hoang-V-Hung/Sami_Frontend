@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { topics } from '@shared/topics'
+import { topicName } from '@shared/topics'
 import type { ParentView, Student } from '@shared/family'
 import type { StoryCard } from '../library/stories'
 import { AgeOptions, Button } from '../ui/Controls'
@@ -43,7 +43,7 @@ function ChildRow({ item: c, cards, send, demo }: { item: Student; cards: StoryC
     {!c.consent ? <p>{c.deletion ? 'Đã yêu cầu xóa hồ sơ.' : 'Đã dừng quyền tham gia.'}</p> :
       <>
         {!c.history ? <p>Con đang giữ riêng tiến độ.</p> : !c.history.length ? <p>Con chưa bắt đầu câu chuyện nào.</p> :
-          c.history.map(j => <p key={j.story}>{j.title} · {topics[j.topic]} · {j.active ? 'Đang chơi' : 'Đã hoàn thành'}</p>)}
+          c.history.map(j => <p key={j.story}>{j.title} · {cards.find(item => item.id === j.story)?.topicTitle ?? topicName(j.topic)} · {j.active ? 'Đang chơi' : 'Đã hoàn thành'}</p>)}
         {suggestion && <div className="family-inline">
           <label>Gợi ý truyện cho con<select value={suggestion.id} onChange={e => choose(e.target.value)}>
             {cards.map(card => <option key={card.id} value={card.id}>{card.title}</option>)}</select></label>

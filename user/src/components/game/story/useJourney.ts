@@ -15,7 +15,10 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
   const attempt = useRef('')
   const path = useRef('')
   const sequence = useRef(0)
+  const pendingQuiz = useRef<{ score: number; total: number } | null>(null)
   function jump(position: Progress, route: string, id: string) {
+    sequence.current++
+    pendingQuiz.current = null
     path.current = route
     attempt.current = id
     retry(false)
@@ -45,11 +48,19 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
     if (!child || !attempt.current) return
     const ticket = ++sequence.current
     wait(true)
-    const result = await send({ action: 'progress', story, attempt: attempt.current, path: path.current })
-    if (ticket === sequence.current) {
-      wait(false)
-      retry(!result)
+    const attemptId = attempt.current
+    const answers = pendingQuiz.current
+    // Restore the final scene first if the connection dropped before the quiz.
+    const saved = record?.attempt === attemptId && record.path === path.current
+    let ok = saved || !!await send({ action: 'progress', story, attempt: attemptId, path: path.current })
+    if (ticket !== sequence.current) return
+    if (ok && answers) {
+      ok = !!await send({ action: 'quiz', story, attempt: attemptId, ...answers })
+      if (ticket !== sequence.current) return
+      if (ok) pendingQuiz.current = null
     }
+    wait(false)
+    retry(!ok)
   }
   function update(next: Progress) {
     const symbol = turn(p, next)
@@ -60,7 +71,9 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
     }
   }
   function quiz(score: number, total: number) {
-    if (child) void send({ action: 'quiz', story, attempt: attempt.current, score, total })
+    if (!child) return
+    pendingQuiz.current = { score, total }
+    void sync()
   }
   return { p, screen, go, update, begin, resume, quiz, saving, unsaved, sync }
 }

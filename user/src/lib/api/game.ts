@@ -1,3 +1,4 @@
+import { sessionToken } from './session'
 import type { StudioDoc } from '@shared/model'
 import type { Published } from '@shared/project'
 
@@ -21,5 +22,5 @@ export async function request<T>(path: string, body?: unknown, method = 'GET', t
 
 export const standalone = process.env.NEXT_PUBLIC_STANDALONE === '1'
 export const listPublished = () => request<Published[]>('published')
-export const getPublished = (id: string) => request<StudioDoc>('published/' + encodeURIComponent(id))
+export const getPublished = (id: string) => request<StudioDoc>('published/' + encodeURIComponent(id), undefined, 'GET', sessionToken())
 export const report = (reason: string, story?: string) => request<void>('reports', { reason, story }, 'POST')

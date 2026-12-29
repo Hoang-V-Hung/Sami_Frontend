@@ -1,9 +1,10 @@
+import type { Report } from '@shared/project'
 import { safetyReason } from '@shared/family'
 import { Heading, Button } from '../Controls'
 import { Icon } from '@game/ui/Icon'
 import { formatDate, type Office } from '../model'
 
-export function Support({ office, onResolve }: { office: Office; onResolve: (id: string) => void }) {
+export function Support({ office, onResolve }: { office: Office; onResolve: (id: string, decision?: Report['decision']) => void }) {
   const { reports, projects, user } = office
   const sorted = [...reports].sort((a, b) => Number(a.resolved) - Number(b.resolved))
   return (
@@ -21,6 +22,12 @@ export function Support({ office, onResolve }: { office: Office; onResolve: (id:
             <div className="body">
               <h3>{r.reason}</h3>
               <p>{formatDate(r.createdAt)} · {r.reason === safetyReason ? 'An toàn nội dung' : 'Hỗ trợ'}</p>
+              {r.decision && <p><strong>{{review:'Đang xem xét', urgent:'Cần tạm ẩn', safe:'Đã rà soát'}[r.decision]}</strong> · {r.assigned}</p>}
+              {!r.resolved && <div className="actions mt-2">
+                <Button action="assign" kind="secondary" onClick={() => onResolve(r.id,'review')}>Nhận xử lý</Button>
+                <Button action="escalate" kind="secondary" onClick={() => onResolve(r.id,'urgent')}>Đề nghị tạm ẩn</Button>
+                <Button action="checked" kind="ghost" onClick={() => onResolve(r.id,'safe')}>Đã rà soát</Button>
+              </div>}
               {r.story && (projects.some(p => p.id === r.story) ?
                 <a className="text-btn" href={'?project=' + encodeURIComponent(r.story)}>Rà soát · {projects.find(p => p.id === r.story)?.title}</a>
                 : <p>Truyện · {r.story}</p>)}

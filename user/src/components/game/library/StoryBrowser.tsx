@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { topics } from '@shared/topics'
 import { AgeOptions, SettingsButton, StoryToolbar } from '../ui/Controls'
 import { Icon } from '../ui/Icon'
 import type { Preferences } from '../ui/useSettings'
-import { filterStories, type Browse, type Filter, type ShelfSelection, type StoryCard } from './stories'
+import { filterStories, topicOptions, type Browse, type Filter, type ShelfSelection, type StoryCard } from './stories'
 import { StoryTile } from './StoryTile'
 import type { usePublished } from './usePublished'
 import type { Household } from '@shared/family'
@@ -22,8 +21,8 @@ interface Props {
   pending?: string
 }
 
-const filters = { all: 'Tất cả', ...topics }
 export function StoryBrowser({ items, shelf, account, save, view, prefs, home, start, pending, selection, select }: Props) {
+  const filters: Record<string,string> = { all:'Tất cả', ...topicOptions(items) }
   const { stories, status, refresh } = shelf
   const { topic, query } = selection
   const search = (value: string) => select({ ...selection, query: value })

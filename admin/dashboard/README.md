@@ -6,7 +6,7 @@ Xem [cấu hình Vercel](../../README.md). Đặt Root Directory là `admin/dash
 
 ## Chạy
 
-Dùng Node.js từ 22.18. Khởi động [NestJS](../../../be/README.md) trên cổng 4000. Mở PowerShell tại thư mục này và chạy các lệnh sau khi cài lần đầu.
+Dùng Node.js từ 22.18. Khởi động [NestJS](../../../be/README.md) trên cổng 3000. Mở PowerShell tại thư mục này và chạy các lệnh sau khi cài lần đầu.
 
 ```powershell
 npm.cmd ci
@@ -14,13 +14,15 @@ if (-not (Test-Path -LiteralPath .env.local)) { Copy-Item -LiteralPath .env.exam
 npm.cmd run dev
 ```
 
-Mở [trang đăng nhập](http://127.0.0.1:3001/signin). Để kiểm tra truyện sau khi xuất bản, chạy thêm [ứng dụng người chơi](../../user/README.md) trên cổng 3000.
+Mở [trang đăng nhập](http://127.0.0.1:3001/signin). Để kiểm tra truyện sau khi xuất bản, chạy thêm [ứng dụng người chơi](../../user/README.md) trên cổng 30002.
 
-`API_ORIGIN` mặc định là `http://127.0.0.1:4000`. Chỉ đặt địa chỉ gốc trong `.env.local`. Khi đổi cấu hình, khởi động lại dev hoặc build lại bản triển khai.
+`API_ORIGIN` mặc định là `http://127.0.0.1:3000`. Chỉ đặt địa chỉ gốc trong `.env.local`. Khi đổi cấu hình, khởi động lại dev hoặc build lại bản triển khai.
+
+Xem [hướng dẫn kiểm tra năm vai trò](../../../be/docs/local.md) để thử toàn bộ quy trình với dữ liệu local.
 
 ## Ba tài khoản trên một cổng
 
-Khi chạy cục bộ, mật khẩu mẫu là `12giay-demo`. Khi muốn đổi tài khoản, mở menu góc phải và chọn **Đăng xuất**. Hệ thống lấy vai trò từ phiên đăng nhập do NestJS cấp. Phiên lưu trong `sessionStorage` của từng thẻ trình duyệt và hết hiệu lực khi đăng xuất hoặc khởi động lại NestJS.
+Khi chạy cục bộ, mật khẩu mặc định là `12giay-demo` nếu BE chưa cấu hình mật khẩu riêng cho vai trò. Để đổi tài khoản, mở menu góc phải và chọn **Đăng xuất**. Token nằm trong `sessionStorage` của từng thẻ trình duyệt. Phiên nhân sự lưu tại PostgreSQL và hết hiệu lực sau tối đa 8 giờ hoặc khi bị thu hồi.
 
 | Tài khoản | Phạm vi công việc |
 | --- | --- |
@@ -30,7 +32,7 @@ Khi chạy cục bộ, mật khẩu mẫu là `12giay-demo`. Khi muốn đổi t
 
 Truyện xuất bản hiện ở cả **Chơi ngay** và **Thư viện**. Biên tập viên chọn chủ đề ở **Thông tin kịch bản**. Thư viện lấy ảnh bìa theo bối cảnh đầu tiên. Truyện cũ chưa chọn chủ đề được xếp vào **Tình bạn**.
 
-Khi chưa có dữ liệu, danh sách chỉ có bản nháp **Chiếc ghế xanh** theo góc nhìn Minh. Dự án mới bắt đầu với một cảnh trống. Khi duyệt cần kiểm tra mọi nhánh đã nối đến cảnh kết và có đủ ba gợi ý cho phụ huynh.
+Sau khi chạy migration, danh sách kịch bản trên DB mới sẽ trống. Chạy `npm.cmd run db:seed` trong thư mục `be` để tạo ba bản nháp local gồm **Chiếc ghế xanh**, **Lắng nghe để hiểu** và **Gọi tên cảm xúc**. Dự án mới bắt đầu với một cảnh trống. Khi duyệt cần kiểm tra mọi nhánh đã nối đến cảnh kết và có đủ ba gợi ý cho phụ huynh.
 
 Để soạn truyện hai vai, chọn **Tạo kịch bản → Dùng mẫu** rồi sửa một trong hai truyện ba chương. Mỗi chương có một đoạn mở chung, hai câu hỏi riêng theo vai và ba hệ quả cho mỗi vai. Ba dòng cuối của hệ quả lần lượt là suy nghĩ của vai thứ nhất, suy nghĩ của vai thứ hai và lời kể dẫn sang cảnh sau. Dùng **Thử hai vai** để kiểm tra cả hành trình. Dự án cũ giữ nguyên nội dung và trạng thái thẩm định.
 

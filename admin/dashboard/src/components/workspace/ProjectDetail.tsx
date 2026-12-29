@@ -1,5 +1,6 @@
+import { VersionTools } from './views/VersionTools'
 import { LessonFields } from './views/LessonFields'
-import { defaultTopic, topics } from '@shared/topics'
+import { defaultTopic, topicName } from '@shared/topics'
 import { useMemo, useRef } from 'react'
 import { ScriptPanel } from './views/ScriptPanel'
 import { Timeline } from './views/Timeline'
@@ -30,7 +31,7 @@ type Props = {
   project: Project
   busy: boolean
   onEdit: (action: EditAction, metadata?: Metadata) => void
-  onReview: (action: 'approve' | 'changes', review: Review) => void
+  onReview: (action: 'approve' | 'changes' | 'reject', review: Review) => void
   onConfirm: (action: Confirmation) => void
   onDirty: (value: boolean) => void
   toast: (message: string) => void
@@ -65,7 +66,7 @@ export default function ProjectDetail({
         String(data.get('title')).trim() !== p.title || String(data.get('summary')).trim() !== p.summary ||
           data.get('topic') !== (p.topic ?? defaultTopic) ||
           Array.from(form.current.querySelectorAll('details input, details select')).some(field =>
-            field instanceof HTMLInputElement ? field.value !== field.defaultValue :
+            field instanceof HTMLInputElement ? field.type === 'checkbox' ? field.checked !== field.defaultChecked : field.value !== field.defaultValue :
               field instanceof HTMLSelectElement && !field.selectedOptions[0]?.defaultSelected),
       )
     } else {
@@ -82,10 +83,10 @@ export default function ProjectDetail({
     const input = form.current ? readMetadata(form.current) : undefined
     if (input !== null) onEdit(action, input)
   }
-  function handleReview(action: 'changes' | 'approve') {
+  function handleReview(action: 'changes' | 'approve' | 'reject') {
     const text = note.current?.value.trim() || ''
     const items = boxes()
-    if (action === 'changes' && !text) {
+    if (action !== 'approve' && !text) {
       note.current?.focus()
       toast('Hãy ghi rõ nội dung cần chỉnh sửa.')
       return
@@ -112,7 +113,7 @@ export default function ProjectDetail({
           <section className="panel">
             <div className="chips">
               <span className="chip">{p.education?.minimumAge ?? 10}–15 tuổi</span>
-              {!edit && <span className="chip neutral">{topics[p.topic ?? defaultTopic]}</span>}
+              {!edit && <span className="chip neutral">{p.topicTitle ?? topicName(p.topic ?? defaultTopic)}</span>}
               <span className="chip neutral">{p.doc.scenes.length} cảnh</span>
               <span className="chip neutral">Bản lưu {p.revision}</span>
             </div>
@@ -224,6 +225,7 @@ export default function ProjectDetail({
                   />
                 </div>
                 <div className="actions">
+                  <Button action="reject" kind="danger" onClick={() => handleReview('reject')}>Từ chối</Button>
                   <Button action="changes" kind="secondary" onClick={() => handleReview('changes')}>
                     Yêu cầu chỉnh sửa
                   </Button>
@@ -234,6 +236,7 @@ export default function ProjectDetail({
               </>
             )}
           </section>
+          {role !== 'reviewer' && <VersionTools project={p} busy={busy}/>}
           <Timeline history={p.history} />
         </div>
       </div>

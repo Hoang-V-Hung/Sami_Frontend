@@ -4,12 +4,6 @@ import { useState, type FormEvent } from 'react'
 import { useTheme } from '@/context/ThemeContext'
 import { loginStaff } from '@/lib/staff'
 
-const demoAccounts = [
-  { label: 'Biên tập viên', identity: 'bientap' },
-  { label: 'Kiểm duyệt viên', identity: 'kiemduyet' },
-  { label: 'Quản trị viên', identity: 'quantri' },
-]
-const demoPassword = '12giay-demo'
 const labelClass = 'mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300'
 const fieldClass =
   'h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-base text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-hidden disabled:opacity-60 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-gray-500 dark:focus:border-brand-500 sm:text-sm'
@@ -18,7 +12,7 @@ function returnPath() {
   const next = new URLSearchParams(window.location.search).get('next')
   if (!next) return '/admin'
   if (/^\/admin(?:\/studio)?(?:\?project=[\w-]+)?$/.test(next)) return next
-  if (/^\/admin\?page=(?:cms|support|backlog)(?:&status=[\w-]+)?$/.test(next)) return next
+  if (/^\/admin\?page=(?:cms|operations|support|backlog)(?:&status=[\w-]+)?$/.test(next)) return next
   if (/^\/preview\?(?:preview=[\w-]+|play=studio)$/.test(next)) return next
   return '/admin'
 }
@@ -30,12 +24,6 @@ export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-
-  function fillDemo(name: string) {
-    setIdentity(name)
-    setPassword(demoPassword)
-    setError('')
-  }
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -173,27 +161,6 @@ export default function SignInForm() {
             {loading ? 'Đang đăng nhập…' : 'Đăng nhập'}
           </button>
         </form>
-        {process.env.NODE_ENV === 'development' && <div className="mt-7 border-t border-gray-200 pt-5 dark:border-gray-800">
-          <h2 className="text-sm font-medium text-gray-700 dark:text-gray-200">Điền nhanh tài khoản mẫu</h2>
-          <div className="mt-3 grid gap-2 xsm:grid-cols-3">
-            {demoAccounts.map((account) => (
-              <button
-                key={account.identity}
-                type="button"
-                disabled={loading}
-                onClick={() => fillDemo(account.identity)}
-                className="flex min-h-11 items-center justify-between gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 hover:border-brand-300 hover:bg-brand-50 dark:border-gray-700 dark:text-gray-200 dark:hover:border-brand-500 dark:hover:bg-brand-500/10 xsm:flex-col xsm:justify-center xsm:px-1"
-              >
-                <span className="font-medium">{account.label}</span>
-                <span className="text-theme-xs text-gray-500 dark:text-gray-400">{account.identity}</span>
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 text-theme-xs text-gray-500 dark:text-gray-400">
-            Mật khẩu mẫu{' '}
-            <strong className="font-medium text-gray-700 dark:text-gray-200">{demoPassword}</strong>
-          </p>
-        </div>}
       </div>
     </section>
   )

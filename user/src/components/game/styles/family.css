@@ -63,6 +63,8 @@
 .practice .answers { width: 100%; }
 .practice .story-filters { justify-content: center; }
 .save-status { position: absolute; top: 100%; right: 16px; background: var(--marine); color: white; padding: 6px 12px; border-radius: 10px; }
+.world-content > .save-status { position: static; width: fit-content; margin: 0 auto 12px; }
+.save-status button { min-height: 32px; color: inherit; text-decoration: underline; }
 .family-form a { color: var(--brand); text-decoration: underline; font-weight: 700; }
 @media (min-width: 1050px) {
   .choose .story-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
@@ -82,3 +84,22 @@
   .family-page label { min-width: 0; }
   .family-page input { max-width: 100%; }
 }
+.journey-pass, .medal {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:clamp(16px,3vw,28px);
+  border-radius:22px;
+  border:1px solid var(--line);
+}
+.journey-pass {justify-content:space-between; flex-wrap:wrap; background:#09344b; color:#fffdf3;}
+.journey-pass :is(h3,small) {color:inherit;}
+.journey-pass .kicker {color:#ffe07c;}
+.journey-pass progress {display:block; width:100%; height:14px; accent-color:#ffcd48;}
+.journey-pass > div:last-child {flex:1 1 200px; max-width:380px;}
+.medal {background:#fff; align-items:start;}
+.medal > span {border-radius:50%; display:grid; place-items:center; flex:0 0 54px; height:54px; background:#edf3f3; color:#395c71;}
+.medal.earned {background:#edfcf7; border-color:#6fbaa6;}
+.medal.earned > span {background:#ffda62; color:#09344b; box-shadow:0 3px #c48720;}
+.medal small {font-weight:800; color:#136761;}
+@media(max-width:600px){.family-columns {grid-template-columns: minmax(0,1fr);}}

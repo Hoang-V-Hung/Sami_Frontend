@@ -1,3 +1,8 @@
+import { SectionNav } from '@game/ui/SectionNav'
+import Permissions from './Permissions'
+import Schools from './Schools'
+import Billing from './Billing'
+import Configuration from './Configuration'
 import { useEffect, useState } from 'react'
 import { staffRequest, signInAgain } from '@/lib/staff'
 import { Heading, Button } from '../Controls'
@@ -6,7 +11,7 @@ import { failure } from '../loadWorkspace'
 import { Staff } from './Staff'
 import { labels, exportSummary, type Change, type Data } from './data'
 
-const sections = { stats: 'Thống kê', users: 'Hồ sơ và xóa dữ liệu', trials: 'Lịch thử nghiệm', tickets: 'Yêu cầu', employees: 'Nhân sự', log: 'Nhật ký' }
+const sections = { stats: 'Thống kê', users: 'Hồ sơ và xóa dữ liệu', trials: 'Lịch thử nghiệm', tickets: 'Yêu cầu', employees: 'Nhân sự', log: 'Nhật ký', billing:'Gói và giao dịch', permissions:'Phân quyền', settings:'Cấu hình', schools:'Trường và lớp' }
 const states = { pending: 'Chờ xác nhận', confirmed: 'Đã xác nhận', done: 'Đã hoàn tất', cancelled: 'Đã hủy' }
 const short = (id: string) => id.length === 36 ? id.slice(0,8) : id
 function issue(error: unknown) {
@@ -16,7 +21,7 @@ function issue(error: unknown) {
 }
 export default function Operations() {
   const [data, set] = useState<Data>()
-  const [view, show] = useState<keyof Data>('stats')
+  const [view, show] = useState<keyof typeof sections>('stats')
   const [busy, wait] = useState(false)
   const [error, warn] = useState('')
   const [confirm, ask] = useState('')
@@ -39,13 +44,11 @@ export default function Operations() {
   }
   return <div className="operations">
     <Heading title="Gia đình và vận hành" subtitle="Quản lý quyền truy cập và theo dõi hoạt động thử nghiệm.">
-      {data && view === 'stats' && <Button action="export" onClick={() => exportSummary(data.stats)}>Xuất CSV tổng hợp</Button>}
+      {data && view === 'stats' && <Button action="export" onClick={() => void staffRequest<Data['stats']>('/operations/report').then(exportSummary).catch(e => warn(issue(e)))}>Xuất CSV tổng hợp</Button>}
     </Heading>
     <fieldset disabled={busy} className="stack">
-      <div className="flex flex-wrap gap-2">
-        {(Object.keys(sections) as (keyof Data)[]).map(key => <Button key={key} action={key}
-          kind={view === key ? 'primary' : 'secondary'} onClick={() => { show(key); ask('') }}>{sections[key]}</Button>)}
-      </div>
+      <SectionNav<keyof typeof sections> admin label="Chọn mục quản lý" options={sections} selected={view}
+        onSelect={key => { show(key); ask('') }}/>
       {error && <p className="error" role="alert">{error} <button className="text-btn" onClick={() => location.reload()}>Tải lại</button></p>}
       {!data && !error && <p role="status">Đang tải…</p>}
       {data && view === 'stats' && <>
@@ -55,7 +58,11 @@ export default function Operations() {
         </div>)}</div>
       </>}
       {data && view === 'employees' && <Staff employees={data.employees} change={change}/>}
-      {data && view !== 'stats' && view !== 'employees' && <section className="panel">
+      {view === 'schools' && <Schools/>}
+      {view === 'permissions' && <Permissions/>}
+      {view === 'billing' && <Billing/>}
+      {view === 'settings' && <Configuration/>}
+      {data && (view === 'log' || view === 'trials' || view === 'tickets' || view === 'users') && <section className="panel">
         <h2>{sections[view]} · {data[view].length}</h2>
         {!data[view].length && <p>Chưa có dữ liệu.</p>}
         {view === 'users' && [...data.users].sort((a,b) => Number(!!b.deletion) - Number(!!a.deletion)).map(u =>

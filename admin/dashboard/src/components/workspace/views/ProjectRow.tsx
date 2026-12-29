@@ -1,4 +1,4 @@
-import { defaultTopic, topics } from '@shared/topics'
+import { defaultTopic, topicName } from '@shared/topics'
 import { Badge, Button } from '../Controls'
 import { Icon } from '@game/ui/Icon'
 import { formatDate, type Office, type Role, type ProjectRow } from '../model'
@@ -13,7 +13,7 @@ export function Row({ item }: { item: ProjectRow }) {
       <div className="body">
         <h3>{item.title}</h3>
         <p>
-          {topics[item.topic ?? defaultTopic]} · {item.sceneCount} cảnh · {formatDate(item.updatedAt)}
+          {item.topicTitle ?? topicName(item.topic ?? defaultTopic)} · {item.sceneCount} cảnh · {formatDate(item.updatedAt)}
         </p>
       </div>
       <Badge status={item.status} />

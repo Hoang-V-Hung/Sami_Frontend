@@ -13,6 +13,7 @@ export async function staffRequest<T = unknown>(path: string, method = 'GET', bo
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(10000),
   })
+  if (response.status === 204 && method === 'DELETE') return undefined as T
   const data = await response.json().catch(() => null)
   if (!response.ok || !data) {
     throw Object.assign(new Error(data?.error || 'Không kết nối được với máy chủ 12 Giây.'), {

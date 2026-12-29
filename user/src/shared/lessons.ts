@@ -61,6 +61,8 @@ export const lessons: Record<Topic, Lesson> = {
 }
 
 export interface Education extends Lesson {
+  premium?: boolean
+  unlockAfter?: number
   minimumAge: number
   minutes: number
 }
@@ -68,7 +70,7 @@ export function readingMinutes(sceneCount = 6, chapterCount?: number) {
   return chapterCount ? 2 * chapterCount + 1 : Math.max(2, Math.ceil(sceneCount / 2))
 }
 export function lessonFor(topic: Topic, sceneCount?: number, chapterCount?: number): Education {
-  return { ...lessons[topic], minimumAge: readerAges[0], minutes: readingMinutes(sceneCount, chapterCount) }
+  return { ...(lessons[topic] ?? lessons.friendship), minimumAge: readerAges[0], minutes: readingMinutes(sceneCount, chapterCount) }
 }
 export function validEducation(value: unknown): value is Education {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
@@ -79,7 +81,10 @@ export function validEducation(value: unknown): value is Education {
       && Array.isArray(q.choices) && q.choices.length === 2 && q.choices.every(text)
       && (q.correct === 0 || q.correct === 1)
   }
-  return Object.keys(info).length === 8 && [info.goal, info.notice, info.reflect, info.exercise].every(text)
+  return Object.keys(info).length === 8 + Number('premium' in info) + Number('unlockAfter' in info)
+    && (!('premium' in info) || typeof info.premium === 'boolean')
+    && (!('unlockAfter' in info) || [0,1,2,3].includes(info.unlockAfter!))
+    && [info.goal, info.notice, info.reflect, info.exercise].every(text)
     && readerAges.includes(info.minimumAge)
     && Number.isInteger(info.minutes) && info.minutes > 0 && info.minutes <= 120
     && valid(info.before) && Array.isArray(info.after) && info.after.length === 3 && info.after.every(valid)

@@ -1,3 +1,4 @@
+@import '../../../../../user/src/components/game/styles/section-nav.css';
 @import './styles/layout.css';
 @import './styles/lists.css';
 @import './styles/controls.css';
@@ -10,4 +11,9 @@
 .operations .stat { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .operations .stat-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width:640px) {
+  .content-workspace .operations .list-item:has(.body) { display:flex; align-items:center; }
+  .content-workspace .operations .list-item .body { flex-basis:100%; min-width:0; }
+  .operations .actions > :is(input,select,label) { flex:1 1 100%; max-width:100%; }
 }
