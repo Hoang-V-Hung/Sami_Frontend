@@ -231,12 +231,12 @@
 }
 @media (hover: hover) {
   .game-tools button:hover,
-  .menu-choice:hover {
+  .menu-choice:where(:not(.story-start)):hover {
     filter: brightness(1.08);
   }
 }
 .game-tools button:active,
-.menu-choice:active {
+.menu-choice:where(:not(.story-start)):active {
   transform: translateY(3px) scale(0.99);
   box-shadow: 0 1px 0 var(--marine);
 }

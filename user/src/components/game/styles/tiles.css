@@ -67,7 +67,8 @@
 .story-copy h2 { font-size: clamp(var(--sami-text-xl), 1.36vw, var(--sami-text-2xl)); }
 .story-copy p, .story-copy .btn { font-size: var(--game-copy); }
 .story-copy .btn { padding: 0.7em 1.1em; }
-.story-start { margin-top: auto; }
+/* Keep the tile as the containing block for the full-card hit area. */
+.story-start { margin-top: auto; position: static; }
 .story-start:after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
 .story-tile:has(.story-start:focus-visible) { outline: 4px solid var(--focus); outline-offset: 4px; }
 .choose .story-grid {
@@ -118,7 +119,6 @@
   box-shadow: inset 0 2px #fff8d9, inset 0 -4px #eab333, 0 3px var(--marine);
 }
 .choose .story-start svg { fill: currentColor; }
-.choose .story-start { position: static; }
 .choose .story-tile:has(.story-start:focus-visible) { outline-color: #ffe68e; }
 .cover-duo .figure, .cover-solo .figure { height: 118%; bottom: -22%; }
 .cover-duo .f0 { left: 35%; }
@@ -129,8 +129,9 @@
     padding: 16px;
   }
 }
-@media (hover: hover) {
-  .story-tile:has(.story-start:enabled:hover) { transform: translateY(-4px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not(.quiet) .story-tile:has(.story-start:enabled:hover) { transform: translateY(-4px); }
+  :root:not(.quiet) .story-start:enabled:hover:after { bottom: -4px; }
 }
 @media (max-width: 980px) {
   .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
