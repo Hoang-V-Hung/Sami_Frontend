@@ -11,9 +11,16 @@
   font-display: swap;
 }
 :root {
+  --game-copy: clamp(var(--sami-text-base), 1.125vw, var(--sami-text-xl));
+  --game-action: clamp(var(--sami-text-xl), 1.55vw, var(--sami-text-2xl));
+  --game-heading: clamp(var(--sami-text-2xl), 1.75vw, var(--sami-text-3xl));
+  --game-title: clamp(var(--sami-text-3xl), 2.65vw, var(--sami-text-5xl));
   --marine: #092e49;
   --sky: #d9f3fe;
   --paper: #fffdf3;
+}
+@media (max-width: 375px) {
+  :root { --game-title: clamp(var(--sami-text-2xl), 8vw, var(--sami-text-3xl)); }
 }
 body {
   font-family: NunitoS, system-ui, sans-serif;
@@ -36,7 +43,6 @@ body :is(h1, h2, .btn, .answer, .menu-choice, .step-num, .kicker, .speaker) {
   -webkit-text-stroke: 0.015em;
 }
 body .btn {
-  font-size: 1rem;
   min-height: 46px;
   line-height: 1.25;
 }
@@ -77,6 +83,6 @@ body #page-title:focus {
   min-height: 100dvh;
   background: var(--sky);
   color: var(--marine);
-  font-size: 1.25rem;
+  font-size: var(--sami-text-xl);
   font-weight: 800;
 }

@@ -1,8 +1,8 @@
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import type { Browse } from '../library/stories'
 import { HomeMusic } from './HomeMusic'
 import { HowToPlay } from './HowToPlay'
-import { Button, Modal, Tools } from './Controls'
+import { Button, Modal, Petals, Tools } from './Controls'
 import { Icon } from './Icon'
 import type { Preferences } from './useSettings'
 import { standalone } from '../../../lib/api/game'
@@ -30,20 +30,7 @@ export function Home({ prefs, account, music, browse, profile, info }: Props) {
   }
   return (
     <main id="main" className="title-screen">
-      <div className="summer" aria-hidden="true">
-        {[76, 97, 12, 64, 81, 57, 99, 46].map((x, i) => (
-          <i
-            key={x}
-            style={
-              {
-                '--start': x + '%',
-                '--delay': -i * 3.1 + 's',
-                '--duration': 12 + (i % 4) * 2.7 + 's',
-              } as CSSProperties
-            }
-          />
-        ))}
-      </div>
+      <Petals/>
       <header className="game-head">
         <Tools prefs={prefs}>
           {music && <HomeMusic src={music} paused={prefs.open || help} />}

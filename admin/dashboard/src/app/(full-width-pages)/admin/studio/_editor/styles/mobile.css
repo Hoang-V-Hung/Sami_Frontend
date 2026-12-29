@@ -41,7 +41,7 @@
     padding: 0 15px;
   }
   .studio-editor .tabs .btn {
-    font-size: 0.9rem;
+    font-size: var(--sami-text-sm);
   }
 }
 @media (max-width: 660px) {
@@ -63,7 +63,7 @@
     height: 28px;
   }
   .studio-editor .brand-back {
-    font-size: 0.75rem;
+    font-size: var(--sami-text-xs);
     line-height: 1.2;
   }
   .studio-editor #studio-actions .grow,
@@ -71,7 +71,7 @@
     display: none;
   }
   .studio-editor .project {
-    font-size: 0.85rem;
+    font-size: var(--sami-text-sm);
     gap: 3px;
   }
   .studio-editor .project strong {
@@ -105,7 +105,7 @@
     padding: 3px;
   }
   .studio-editor #tools .segment .btn {
-    font-size: 0.81rem;
+    font-size: var(--sami-text-compact);
     min-height: 32px;
     padding: 0 9px;
     gap: 5px;
@@ -123,17 +123,17 @@
     gap: 3px;
   }
   .studio-editor .scene-title button:first-of-type {
-    font-size: 0.95rem;
+    font-size: var(--sami-text-base);
   }
   .studio-editor .scene-title .btn {
     max-width: 26px;
   }
   .studio-editor .eyebrow {
-    font-size: 0.75rem;
+    font-size: var(--sami-text-xs);
     padding: 5px 6px;
   }
   .studio-editor .hint {
-    font-size: 0.76rem;
+    font-size: var(--sami-text-xs);
     margin: 14px auto;
   }
   .studio-editor .pophead,
@@ -145,7 +145,7 @@
     padding: 18px 14px;
   }
   .studio-editor .actions .btn {
-    font-size: 0.8rem;
+    font-size: var(--sami-text-compact);
     padding: 0 9px;
     gap: 5px;
   }
@@ -156,28 +156,28 @@
     padding: 9px;
   }
   .studio-editor .preview .actions .muted {
-    font-size: 0.75rem;
+    font-size: var(--sami-text-xs);
   }
   .studio-editor .graphlabel {
     gap: 8px;
   }
   .studio-editor .responses .row .btn {
-    font-size: 0.8125rem;
+    font-size: var(--sami-text-compact);
     padding: 0 9px;
   }
   .studio-editor .frame {
     border-radius: 14px;
   }
   .studio-editor .entry textarea {
-    font-size: 0.91rem;
+    font-size: var(--sami-text-sm);
   }
   .studio-editor textarea,
   .studio-editor select,
   .studio-editor input {
-    font-size: 1rem !important;
+    font-size: var(--sami-text-base) !important;
   }
   .studio-editor .destination select {
-    font-size: 0.86rem !important;
+    font-size: var(--sami-text-sm) !important;
   }
   .studio-editor .work {
     margin-top: 5px;
@@ -189,7 +189,7 @@
   }
   .studio-editor #tools .segment .btn {
     padding: 0 6px;
-    font-size: 0.77rem;
+    font-size: var(--sami-text-xs);
   }
   .studio-editor #tools .segment .btn svg {
     display: none;
@@ -198,7 +198,7 @@
     width: 30px;
   }
   .studio-editor .tabs .btn {
-    font-size: 0.8rem;
+    font-size: var(--sami-text-compact);
   }
   .studio-editor .actions .muted {
     display: none;

@@ -12,7 +12,7 @@
   .title-screen .game-tools .menu-choice.user-pill {
     height: 44px;
     min-height: 44px;
-    font-size: 0.95rem;
+    font-size: var(--sami-text-base);
     padding: 0 11px;
     gap: 6px;
   }
@@ -29,11 +29,11 @@
   .game-foot {
     padding: 0 16px max(8px, env(safe-area-inset-bottom));
     gap: 10px;
-    font-size: 0.84rem;
+    font-size: var(--sami-text-sm);
     line-height: 1.3;
   }
   .game-foot .btn.text {
-    font-size: 0.85rem;
+    font-size: var(--sami-text-sm);
     gap: 5px;
     text-align: right;
     justify-content: flex-end;
@@ -59,7 +59,7 @@
     padding: 22px 20px;
   }
   .paper-copy h1 {
-    font-size: 1.72rem;
+    font-size: var(--sami-text-3xl);
   }
   .paper-copy .actions .btn {
     width: 100%;
@@ -73,16 +73,10 @@
     padding: 18px 20px;
   }
   .chapter-box h2 {
-    font-size: 1.53rem;
-  }
-  .paper-row {
-    font-size: 1rem;
+    font-size: var(--sami-text-2xl);
   }
   .invite-card {
     padding: 23px 18px;
-  }
-  .invite-card p {
-    font-size: 1.09rem;
   }
   .invite-card .actions {
     display: grid;
@@ -100,11 +94,11 @@
     border-radius: 15px;
   }
   .scene-status h1 {
-    font-size: 0.95rem;
+    font-size: var(--sami-text-base);
     gap: 8px;
   }
   .scene-status h1 span {
-    font-size: 0.82rem;
+    font-size: var(--sami-text-sm);
   }
   .chapter-track {
     margin-top: 6px;
@@ -120,7 +114,7 @@
     padding: 0 11px;
     min-height: 44px;
     height: 44px;
-    font-size: 0.92rem;
+    font-size: var(--sami-text-sm);
   }
   .visual-novel .game-tools .btn svg {
     display: none;
@@ -154,17 +148,16 @@
     border-radius: 21px;
   }
   .scene-dialog h2 {
-    font-size: 1.3rem;
+    font-size: var(--sami-text-xl);
   }
   .scene-dialog p {
-    font-size: 1.05rem;
+    font-size: var(--sami-text-base);
   }
   .scene-dialog .spoken {
-    font-size: 1.19rem;
     min-height: 3em;
   }
   .scene-dialog .answer {
-    font-size: 1.02rem;
+    font-size: var(--sami-text-base);
     padding: 9px 10px;
     gap: 9px;
     min-height: 54px;
@@ -177,7 +170,6 @@
     gap: 8px;
   }
   .scene-caption {
-    font-size: 0.94rem;
     margin: 0;
   }
   .dialog-actions:has(.scene-caption) {
@@ -215,24 +207,6 @@
     width: 90px;
     height: 90px;
   }
-  .portraits .person-option p {
-    font-size: 0.94rem;
-  }
-  .page-login #root {
-    padding: 12px 14px 20px;
-  }
-  .page-login .login-visual {
-    max-height: 170px;
-    min-height: 150px;
-  }
-  .page-login .login-form {
-    padding: 22px 20px;
-    gap: 13px;
-  }
-  .page-login .login-caption {
-    font-size: 1.12rem;
-    padding: 42px 20px 16px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -250,7 +224,7 @@
   }
   .game-head .game-tools .user-pill {
     min-height: 37px;
-    font-size: 0.87rem;
+    font-size: var(--sami-text-sm);
     padding: 7px 10px;
   }
   .draft-game .scene-status h1 {

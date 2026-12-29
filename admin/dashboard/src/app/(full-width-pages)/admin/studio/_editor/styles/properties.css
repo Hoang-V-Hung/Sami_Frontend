@@ -22,7 +22,7 @@
   }
   .studio-editor .answer {
     padding: 9px;
-    font-size: 0.9rem;
+    font-size: var(--sami-text-sm);
     gap: 10px;
   }
   .studio-editor .responses {
@@ -46,7 +46,7 @@
   border: 0;
   min-height: 43px;
   color: var(--muted);
-  font-size: 0.855rem;
+  font-size: var(--sami-text-sm);
   margin-bottom: -1px;
   gap: 6px;
   border-bottom: 2px solid transparent;
@@ -63,7 +63,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 23px var(--pad);
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
 }
 .studio-editor #props > * {
   flex-shrink: 0;
@@ -71,7 +71,7 @@
 .studio-editor .field {
   display: grid;
   gap: 10px;
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -83,7 +83,7 @@
 .studio-editor select {
   border-radius: 9px;
   border: 1px solid #dfe1e9;
-  font-size: 0.89rem;
+  font-size: var(--sami-text-sm);
   font-weight: 400;
   padding: 10px 12px;
   display: block;
@@ -129,7 +129,7 @@
   gap: 10px;
 }
 .studio-editor .entry textarea {
-  font-size: 0.88rem;
+  font-size: var(--sami-text-sm);
   line-height: 1.5;
   padding: 2px 0;
   resize: none;
@@ -146,7 +146,7 @@
 .studio-editor .entry .tag {
   width: 26px;
   height: 26px;
-  font-size: 0.81rem;
+  font-size: var(--sami-text-compact);
 }
 .studio-editor .del {
   margin: -3px -6px 0 -3px;
@@ -165,7 +165,7 @@
   border: 0;
   min-height: 24px;
   font-weight: 550;
-  font-size: 0.8125rem;
+  font-size: var(--sami-text-compact);
   color: #52556e;
 }
 .studio-editor .compact {
@@ -175,10 +175,10 @@
   font-weight: 550;
   padding: 5px 6px;
   min-height: 34px;
-  font-size: 0.84rem;
+  font-size: var(--sami-text-compact);
 }
 .studio-editor .muted {
-  font-size: 0.84rem;
+  font-size: var(--sami-text-compact);
   color: var(--muted);
 }
 .studio-editor .bglist {
@@ -192,7 +192,7 @@
   grid-template-columns: minmax(0, 1fr);
   justify-content: stretch;
   gap: 6px;
-  font-size: 0.82rem;
+  font-size: var(--sami-text-compact);
 }
 .studio-editor .bglist .scenery {
   width: 100%;
@@ -251,7 +251,7 @@
   border-radius: 12px;
 }
 .studio-editor .controls label {
-  font-size: 0.855rem;
+  font-size: var(--sami-text-sm);
   color: #50546d;
 }
 .studio-editor .controls output {

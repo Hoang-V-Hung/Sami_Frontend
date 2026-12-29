@@ -67,7 +67,7 @@
   background: #fffbed;
 }
 .book-cards strong {
-  font-size: 1.5rem;
+  font-size: var(--sami-text-2xl);
   line-height: 1.12;
 }
 .book-cards p {
@@ -98,7 +98,7 @@
   color: var(--marine);
   font-weight: 700;
   gap: 9px;
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
 }
 .role-band button > span:last-child {
   gap: 6px;
@@ -148,7 +148,7 @@
   display: block;
 }
 .trace small {
-  font-size: 0.88rem;
+  font-size: var(--sami-text-sm);
   color: #2d5664;
 }
 @media (min-aspect-ratio: 1/1) and (min-height: 621px) {
@@ -225,25 +225,25 @@
   }
   .book-cards .pick-label {
     padding: 10px 8px;
-    font-size: 0.95rem;
+    font-size: var(--sami-text-base);
   }
   .book-cards .pick-label svg {
     display: none;
   }
   .book-cards .person-option p {
-    font-size: 0.95rem;
+    font-size: var(--sami-text-base);
   }
   .long-play .scene-status h1 {
-    font-size: 0.97rem;
+    font-size: var(--sami-text-base);
   }
   .long-play .scene-status .chapter-track i {
     width: 14px;
   }
   .long-play .scene-dialog .inward {
-    font-size: 1rem;
+    font-size: var(--sami-text-base);
   }
   .long-play .scene-dialog .speak-heading h2 {
-    font-size: 1.17rem;
+    font-size: var(--sami-text-lg);
   }
 }
 @media (max-height: 620px) and (orientation: landscape) {

@@ -26,7 +26,7 @@ body dialog header {
   flex: none;
 }
 body dialog header h2 {
-  font-size: 1.45rem;
+  font-size: var(--sami-text-2xl);
 }
 body dialog .modal-body {
   padding: 12px 24px;
@@ -57,7 +57,7 @@ body dialog.speech-notice {
   border-radius: 50%;
   box-shadow: 0 3px var(--marine);
 }
-.speech-notice h2 { font-size: clamp(1.25rem, 5vw, 1.55rem); }
+.speech-notice h2 { font-size: clamp(var(--sami-text-xl), 5vw, var(--sami-text-2xl)); }
 .speech-notice p { margin-top: 10px; line-height: 1.5; text-wrap: pretty; color: var(--muted); }
 .speech-notice-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 .speech-notice-actions .btn { flex: 1 1 124px; padding-inline: 10px; }
@@ -81,13 +81,13 @@ dialog .pick-cast {
 }
 .pick-cast strong {
   display: block;
-  font-size: 1.05rem;
+  font-size: var(--sami-text-base);
   line-height: 1.25;
 }
 .pick-cast small {
   display: block;
   margin-top: 4px;
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
   line-height: 1.35;
   color: #325669;
 }
@@ -115,15 +115,15 @@ body dialog.how-to {
   letter-spacing: 0.11em;
   color: var(--brand);
   margin: 0 0 12px;
-  font-size: clamp(0.85rem, 1vw, 1rem);
+  font-size: clamp(var(--sami-text-sm), 1vw, var(--sami-text-base));
 }
-.how-to h2 { font-size: clamp(2rem, 2.6vw, 3rem); }
+.how-to h2 { font-size: var(--game-title); }
 .how-to ol { padding: 0; margin: 18px 0 28px; list-style: none; text-align: left; }
 .how-to li {
   display: flex;
   align-items: center;
   gap: 18px;
-  font-size: clamp(1.04rem, 1.14vw, 1.35rem);
+  font-size: var(--game-copy);
   color: var(--muted);
   line-height: 1.55;
   padding: 17px 0;
@@ -140,14 +140,14 @@ body dialog.how-to {
   border-radius: 100%;
   flex: none;
 }
-.how-to .btn.primary { font-size: clamp(1rem, 1.16vw, 1.36rem); padding: 0.65em 1.15em; }
+.how-to .btn.primary { font-size: var(--game-copy); padding: 0.65em 1.15em; }
 .how-to details { margin: 22px auto -12px; color: var(--muted); }
-.how-to summary { cursor: pointer; font-size: 0.95rem; }
+.how-to summary { cursor: pointer; font-size: var(--sami-text-base); }
 @media (max-width: 950px) {
   body dialog.how-to { width: min(94vw, 620px); }
 }
 @media (max-width: 540px) {
   .guide-inner { padding: 32px 20px 26px; }
-  .how-to li { font-size: 1rem; gap: 12px; padding: 14px 0; }
+  .how-to li { font-size: var(--sami-text-base); gap: 12px; padding: 14px 0; }
   .how-to ol { margin: 10px 0 18px; }
 }

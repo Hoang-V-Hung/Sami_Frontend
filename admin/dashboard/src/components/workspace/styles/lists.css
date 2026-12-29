@@ -74,7 +74,7 @@
 }
 .content-workspace .list-item h3 {
   color: var(--heading);
-  font-size: 0.9375rem;
+  font-size: var(--sami-text-base);
   font-weight: 500;
 }
 .content-workspace .list-item p {
@@ -105,7 +105,7 @@
   gap: 0.25rem;
   border-radius: 999px;
   font-weight: 500;
-  font-size: 0.8125rem;
+  font-size: var(--sami-text-compact);
   line-height: 1.25rem;
   padding: 0.1875rem 0.625rem;
 }

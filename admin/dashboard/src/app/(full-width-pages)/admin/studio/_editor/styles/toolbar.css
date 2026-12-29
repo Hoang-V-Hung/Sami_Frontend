@@ -16,7 +16,7 @@
 .studio-editor .save {
   color: #656a7e;
   gap: 6px;
-  font-size: 0.8125rem;
+  font-size: var(--sami-text-compact);
 }
 .studio-editor .save svg {
   color: #36977e;
@@ -64,7 +64,7 @@
   border-radius: 7px;
   min-width: 24px;
   height: 23px;
-  font-size: 0.8rem;
+  font-size: var(--sami-text-compact);
   letter-spacing: 0;
   background: #f0f1f7;
   color: #60637c;
@@ -117,20 +117,20 @@
 }
 .studio-editor .tiletext strong {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--sami-text-sm);
   line-height: 1.45;
   letter-spacing: -0.022em;
 }
 .studio-editor .number {
   font-weight: 550;
-  font-size: 0.75rem;
+  font-size: var(--sami-text-xs);
   line-height: 1;
   color: #6b6e84;
 }
 .studio-editor .meta {
   gap: 5px;
   color: #686c82;
-  font-size: 0.775rem;
+  font-size: var(--sami-text-xs);
   margin-top: 5px;
 }
 .studio-editor .choice {
@@ -186,7 +186,7 @@
   border-top: 1px solid var(--line);
   padding: 0 19px;
   justify-content: flex-start;
-  font-size: 0.8625rem;
+  font-size: var(--sami-text-sm);
   gap: 10px;
 }
 .studio-editor .parent svg:first-child {

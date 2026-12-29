@@ -12,7 +12,7 @@
 }
 :root {
   font:
-    16px Inter,
+    100% Inter,
     system-ui,
     sans-serif;
   color: #19362f;
@@ -41,31 +41,31 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: clamp(1.75rem, 2.6vw, 2.65rem);
+  font-size: var(--game-title);
   letter-spacing: -0.045em;
   line-height: 1.16;
   font-weight: 750;
 }
 h2 {
-  font-size: 1.24rem;
+  font-size: var(--sami-text-xl);
   line-height: 1.32;
   letter-spacing: -0.025em;
 }
 h3 {
-  font-size: 1.05rem;
+  font-size: var(--sami-text-lg);
   line-height: 1.4;
 }
 p {
   color: var(--muted);
   line-height: 1.62;
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
 }
 b,
 strong {
   font-weight: 650;
 }
 small {
-  font-size: 0.84rem;
+  font-size: var(--sami-text-sm);
   color: var(--muted);
   line-height: 1.5;
 }
@@ -144,7 +144,7 @@ img {
   font-weight: 650;
   min-height: 46px;
   padding: 10px 18px;
-  font-size: 0.92rem;
+  font-size: var(--sami-text-base);
   line-height: 1.3;
   text-align: center;
 }
@@ -237,7 +237,7 @@ img {
   border-radius: 14px;
   min-height: 60px;
   padding: 13px 15px;
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
   line-height: 1.5;
 }
 .answer span:nth-child(2) {

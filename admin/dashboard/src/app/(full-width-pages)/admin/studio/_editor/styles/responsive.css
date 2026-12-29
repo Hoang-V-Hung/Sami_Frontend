@@ -53,7 +53,7 @@
     --right: 312px;
   }
   .studio-editor .number {
-    font-size: 0.72rem;
+    font-size: var(--sami-text-xs);
   }
   .studio-editor #scenes {
     padding-left: 8px;
@@ -65,7 +65,7 @@
     padding-right: 5px;
   }
   .studio-editor .tiletext strong {
-    font-size: 0.82rem;
+    font-size: var(--sami-text-compact);
   }
   .studio-editor .thumb {
     width: 50px;
@@ -75,11 +75,11 @@
     padding: 0 11px;
   }
   .studio-editor .tabs .btn {
-    font-size: 0.815rem;
+    font-size: var(--sami-text-compact);
     gap: 4px;
   }
   .studio-editor .parent {
-    font-size: 0.82rem;
+    font-size: var(--sami-text-compact);
     padding: 0 13px;
   }
   .studio-editor .scene-title {
@@ -91,7 +91,7 @@
     padding-right: 18px;
   }
   .studio-editor .save {
-    font-size: 0.77rem;
+    font-size: var(--sami-text-xs);
   }
   .studio-editor .brand {
     padding-right: 16px;
@@ -104,13 +104,13 @@
     padding: 0;
   }
   .studio-editor .strip h2 {
-    font-size: 1rem;
+    font-size: var(--sami-text-base);
   }
   .studio-editor .compact > .mini {
     width: 24px;
   }
   .studio-editor .entry textarea {
-    font-size: 0.85rem;
+    font-size: var(--sami-text-sm);
   }
 }
 @media (max-width: 1100px) {
@@ -144,7 +144,7 @@
     z-index: 10;
   }
   .studio-editor .tiletext strong {
-    font-size: 0.9rem;
+    font-size: var(--sami-text-sm);
   }
   .studio-editor .tile {
     gap: 11px;
@@ -173,6 +173,6 @@
     padding-right: 8px;
   }
   .studio-editor .project {
-    font-size: 0.88rem;
+    font-size: var(--sami-text-sm);
   }
 }

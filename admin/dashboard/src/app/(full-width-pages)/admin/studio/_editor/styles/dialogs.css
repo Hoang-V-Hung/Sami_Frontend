@@ -14,7 +14,7 @@
   gap: 8px;
 }
 .studio-editor .fileactions .btn {
-  font-size: 0.83rem;
+  font-size: var(--sami-text-compact);
   min-height: 45px;
 }
 .studio-editor .result {
@@ -44,7 +44,7 @@
 }
 .studio-editor .inherit {
   justify-content: flex-start;
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
 }
 .studio-editor .inherit input {
   width: 17px;
@@ -88,7 +88,7 @@
   color: white;
   padding: 12px 20px;
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
   z-index: 13;
   opacity: 0;
   pointer-events: none;
@@ -109,22 +109,22 @@
     gap: 12px;
   }
   .studio-editor .tiletext strong {
-    font-size: 0.938rem;
+    font-size: var(--sami-text-base);
   }
   .studio-editor #props {
     gap: 16px;
   }
   .studio-editor .entry textarea {
-    font-size: 0.95rem;
+    font-size: var(--sami-text-base);
   }
   .studio-editor .entry {
     gap: 12px;
   }
   .studio-editor .tabs .btn {
-    font-size: 0.92rem;
+    font-size: var(--sami-text-sm);
   }
   .studio-editor .destination select {
-    font-size: 0.9rem;
+    font-size: var(--sami-text-sm);
   }
 }
 .studio-editor dialog[aria-busy] {
@@ -133,7 +133,7 @@
 }
 .studio-editor dialog [role="alert"] {
   color: #b12948;
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
 }
 .studio-editor dialog [role="alert"]:empty {
   display: none;
@@ -200,7 +200,7 @@
   align-items: center;
   white-space: nowrap;
   color: var(--v);
-  font-size: 0.84rem;
+  font-size: var(--sami-text-compact);
   font-weight: 600;
 }
 .studio-editor .status-published, .studio-editor .status-approved {

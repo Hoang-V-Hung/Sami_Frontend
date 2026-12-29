@@ -7,7 +7,7 @@
   background: var(--paper, #fff);
   border-radius: 20px;
   overflow: hidden;
-  font-size: 16px;
+  font-size: var(--sami-text-base);
 }
 #voice-library[open] {
   display: flex;
@@ -29,12 +29,12 @@
   justify-content: space-between;
 }
 #voice-library h2 {
-  font-size: 1.38rem;
+  font-size: var(--sami-text-2xl);
   margin: 0 0 4px;
   white-space: normal;
 }
 #voice-library p {
-  font-size: 0.92rem;
+  font-size: var(--sami-text-sm);
   line-height: 1.5;
   color: inherit;
   margin: 0;
@@ -70,7 +70,7 @@
   background: white;
   color: inherit;
   font: inherit;
-  font-size: 15px;
+  font-size: var(--sami-text-base);
   min-height: 42px;
 }
 #voice-library .vl-photo {
@@ -85,7 +85,7 @@
 #voice-library [data-face='-1'] {
   background: #ddeeea;
   color: #0e596c;
-  font-size: 22px;
+  font-size: var(--sami-text-2xl);
 }
 #voice-library [data-face='1'] {
   background-position: 50% 0;
@@ -106,7 +106,7 @@
   background: white;
   color: inherit;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
   cursor: pointer;
   width: 100%;
   text-overflow: ellipsis;
@@ -121,7 +121,7 @@
   background: #e5eaf4;
 }
 #voice-library .vl-top button {
-  font-size: 24px;
+  font-size: var(--sami-text-2xl);
   padding: 0;
   flex: none;
   border: none;
@@ -154,7 +154,7 @@
 }
 #voice-library .vl-note {
   margin: 9px 0 0;
-  font-size: 0.85rem;
+  font-size: var(--sami-text-sm);
 }
 @media (max-width: 690px) {
   #voice-library .vl-row {
@@ -181,6 +181,6 @@
     padding: 12px 15px;
   }
   #voice-library select {
-    font-size: 16px;
+    font-size: var(--sami-text-base);
   }
 }

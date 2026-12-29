@@ -76,7 +76,7 @@
     0 3px 0 var(--marine),
     0 6px 11px #002a4c20;
   gap: 10px;
-  font-size: 1.04rem;
+  font-size: var(--sami-text-base);
   line-height: 1.18;
 }
 .hud-icon,
@@ -130,7 +130,7 @@
   min-height: 56px;
   padding: 12px 15px;
   position: relative;
-  font-size: 1.1rem;
+  font-size: var(--sami-text-lg);
 }
 .main-choices .gold {
   grid-column: 1 / -1;
@@ -144,7 +144,7 @@
     0 4px 0 var(--marine),
     0 9px 16px #04293c33;
   min-height: clamp(65px, 8.7vh, 82px);
-  font-size: clamp(1.35rem, 1.8vw, 1.76rem);
+  font-size: var(--game-action);
   border-radius: 26px;
   letter-spacing: -0.025em;
   -webkit-text-stroke: 0.032em !important;
@@ -160,7 +160,7 @@
 .game-foot {
   padding: 0 clamp(20px, 3.8vw, 76px) max(16px, 2.8vh);
   color: white;
-  font-size: 0.96rem;
+  font-size: var(--sami-text-base);
   font-weight: 700;
   text-shadow: 0 1px 3px #001f39;
 }
@@ -240,8 +240,7 @@
   transform: translateY(3px) scale(0.99);
   box-shadow: 0 1px 0 var(--marine);
 }
-.world-screen:before,
-body.page-login:before {
+.world-screen:before {
   content: '';
   position: fixed;
   inset: -10px;
@@ -269,7 +268,7 @@ body.page-login:before {
   padding: 8px 14px;
   max-width: min(320px, 90vw);
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
 }
 @media (max-width: 360px) {
   .title-screen .game-tools:has([data-a="home-music"]) {

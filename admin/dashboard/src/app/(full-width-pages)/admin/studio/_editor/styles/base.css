@@ -35,7 +35,7 @@ body:has(.studio-editor) #voice-library * {
   --top: 68px;
   --pad: 22px;
   font:
-    16px 'Studio Inter',
+    var(--sami-text-base) 'Studio Inter',
     Arial,
     sans-serif;
   color: var(--ink);
@@ -72,7 +72,7 @@ body:has(.studio-editor) #voice-library * {
   justify-content: center;
   padding: 0;
   color: inherit;
-  font-size: 0.875rem;
+  font-size: var(--sami-text-sm);
   gap: 8px;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -95,11 +95,11 @@ body:has(.studio-editor) #voice-library * {
   flex-shrink: 0;
 }
 .studio-editor h2 {
-  font-size: 1.0625rem;
+  font-size: var(--sami-text-lg);
   letter-spacing: -0.035em;
 }
 .studio-editor h3 {
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
   line-height: 1.45;
   letter-spacing: -0.02em;
 }
@@ -109,12 +109,12 @@ body:has(.studio-editor) #voice-library * {
   font-weight: 650;
 }
 .studio-editor small {
-  font-size: 0.8125rem;
+  font-size: var(--sami-text-compact);
   font-weight: 400;
   color: var(--muted);
 }
 .studio-editor p {
-  font-size: 0.9375rem;
+  font-size: var(--sami-text-base);
   color: #5f6279;
   line-height: 1.58;
 }
@@ -241,7 +241,7 @@ body:has(.studio-editor) #voice-library * {
   color: var(--ink);
   text-decoration: none;
   line-height: 1.25;
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
   white-space: nowrap;
 }
 .studio-editor .brand-back {
@@ -249,7 +249,7 @@ body:has(.studio-editor) #voice-library * {
   align-items: center;
   gap: 4px;
   margin-top: 3px;
-  font-size: 0.8125rem;
+  font-size: var(--sami-text-compact);
   font-weight: 600;
   color: var(--vd);
 }
@@ -261,7 +261,7 @@ body:has(.studio-editor) #voice-library * {
   padding: 6px 5px;
   min-width: 0;
   border-radius: 7px;
-  font-size: 0.975rem;
+  font-size: var(--sami-text-base);
   letter-spacing: -0.02em;
 }
 .studio-editor .project:hover {

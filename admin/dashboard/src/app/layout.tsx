@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import '@shared/typography.css'
 import { OfficeProvider } from '@/context/OfficeProvider'
 
 export const metadata: Metadata = {

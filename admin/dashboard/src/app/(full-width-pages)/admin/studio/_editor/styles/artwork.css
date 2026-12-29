@@ -3,7 +3,7 @@
 }
 .studio-editor .art-heading .btn,
 .studio-editor .pose-tools .btn {
-  font-size: 0.81rem;
+  font-size: var(--sami-text-compact);
   padding-inline: 8px;
   min-height: 34px;
 }
@@ -20,7 +20,7 @@
 .studio-editor .art-budget,
 .studio-editor #art-form small {
   color: var(--muted);
-  font-size: 0.81rem;
+  font-size: var(--sami-text-compact);
   line-height: 1.45;
 }
 .studio-editor .art-dialog .actions {
@@ -44,7 +44,7 @@
   text-align: center;
   gap: 7px;
   border-radius: 12px;
-  font-size: 0.89rem;
+  font-size: var(--sami-text-sm);
   cursor: pointer;
 }
 .studio-editor .image-picker:hover,
@@ -90,7 +90,7 @@
 .studio-editor .playable-label {
   display: block;
   text-align: left;
-  font-size: 0.72rem;
+  font-size: var(--sami-text-xs);
   font-weight: 500;
   color: var(--muted);
 }

@@ -16,22 +16,32 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
 
-  --text-title-2xl: 72px;
-  --text-title-2xl--line-height: 90px;
-  --text-title-xl: 60px;
-  --text-title-xl--line-height: 72px;
-  --text-title-lg: 48px;
-  --text-title-lg--line-height: 60px;
-  --text-title-md: 36px;
-  --text-title-md--line-height: 44px;
-  --text-title-sm: 30px;
-  --text-title-sm--line-height: 38px;
-  --text-theme-xl: 20px;
-  --text-theme-xl--line-height: 30px;
-  --text-theme-sm: 14px;
-  --text-theme-sm--line-height: 20px;
-  --text-theme-xs: 12px;
-  --text-theme-xs--line-height: 18px;
+  --text-xs: var(--sami-text-xs);
+  --text-sm: var(--sami-text-sm);
+  --text-base: var(--sami-text-base);
+  --text-lg: var(--sami-text-lg);
+  --text-xl: var(--sami-text-xl);
+  --text-2xl: var(--sami-text-2xl);
+  --text-3xl: var(--sami-text-3xl);
+  --text-4xl: var(--sami-text-4xl);
+  --text-5xl: var(--sami-text-5xl);
+
+  --text-title-2xl: 4.5rem;
+  --text-title-2xl--line-height: 1.25;
+  --text-title-xl: 3.75rem;
+  --text-title-xl--line-height: 1.2;
+  --text-title-lg: var(--sami-text-5xl);
+  --text-title-lg--line-height: 1.25;
+  --text-title-md: var(--sami-text-4xl);
+  --text-title-md--line-height: 1.25;
+  --text-title-sm: var(--sami-text-3xl);
+  --text-title-sm--line-height: 1.25;
+  --text-theme-xl: var(--sami-text-xl);
+  --text-theme-xl--line-height: 1.5;
+  --text-theme-sm: var(--sami-text-sm);
+  --text-theme-sm--line-height: 1.43;
+  --text-theme-xs: var(--sami-text-xs);
+  --text-theme-xs--line-height: 1.5;
 
   --color-current: currentColor;
   --color-transparent: transparent;

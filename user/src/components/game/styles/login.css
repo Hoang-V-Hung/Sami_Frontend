@@ -1,0 +1,277 @@
+.login-view {
+  --navy: #061d42;
+  --teal: #005b66;
+  --login-width: clamp(25rem, 39.25vw, 38rem);
+  --card-pad: clamp(1.5rem, 2.4vw, 2.5rem);
+  --inset: .48em;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  place-items: center end;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 3svh max(5.9vw, calc(25.6vw - var(--login-width) / 2)) 2svh 0;
+  background: #aae1ff;
+  color: var(--navy);
+  font-size: var(--game-copy);
+}
+.login-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/game/login-school.webp') 0 24% / cover no-repeat;
+}
+.login-title-art {
+  position: absolute;
+  width: min(38.5vw, 68svh);
+  height: auto;
+  left: 11vw;
+  top: 11.3svh;
+  transform: rotate(-4deg);
+}
+.login-brand {
+  position: absolute;
+  top: 1.8svh;
+  left: 2vw;
+  padding: 0;
+}
+.login-brand .sami-mark {
+  color: var(--navy);
+  text-shadow: 0 0 .4em white;
+  filter: drop-shadow(0 0 .14em #fff);
+  font-size: clamp(var(--sami-text-3xl), min(3.3vw, 5.85svh), 4rem);
+  line-height: 1;
+  letter-spacing: -.035em;
+  -webkit-text-stroke: .055em;
+  gap: .12em;
+}
+.login-brand .sami-mark span {
+  width: 1.3em;
+  height: 1.2em;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.login-brand .sami-mark svg { width: 100%; height: 100%; transform: rotate(7deg); stroke-width: 1.4; }
+.login-form {
+  width: min(100%, var(--login-width));
+  min-width: 0;
+  padding: .85em var(--card-pad) 1.8em;
+  background: #fffaeb;
+  border: max(3px, .16em) solid var(--navy);
+  border-radius: 1.8em;
+  box-shadow: 0 .14em .3em #061d4238, 0 .75em 1.4em -.35em #061d4252;
+  line-height: 1.25;
+  animation: login-enter .45s cubic-bezier(.2,.75,.3,1) backwards,
+    login-float 5.6s ease-in-out .45s infinite;
+}
+.login-form:hover, .login-form:focus-within {
+  animation-play-state: running, paused;
+}
+.login-form .btn.text {
+  color: inherit;
+  font-size: inherit;
+  min-height: max(44px, 1.76em);
+  gap: .48em;
+  margin-left: var(--inset);
+  padding: 0 .24em;
+  -webkit-text-stroke: .035em;
+}
+.login-form .btn.text svg { width: 1.45em; height: 1.45em; stroke-width: 2.2; }
+.login-form h1 {
+  margin: .18em .21em 0;
+  font-size: var(--game-title);
+  line-height: 1.1;
+  letter-spacing: .005em;
+  -webkit-text-stroke: .057em;
+  outline: none;
+}
+.login-form > p {
+  margin: .23em var(--inset) .95em;
+  line-height: 1.25;
+  color: inherit;
+  font-size: inherit;
+  text-wrap: pretty;
+  -webkit-text-stroke: .015em;
+}
+.login-form form {
+  display: flex;
+  flex-direction: column;
+  animation: login-fields .28s ease-out;
+}
+.login-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .7em;
+  padding-inline: var(--inset);
+}
+.login-fields label { font-size: inherit; }
+.login-fields label:not(.check-row) {
+  -webkit-text-stroke: .03em;
+}
+.login-field, .login-fields > label:not(.check-row) { display: grid; gap: .26em; }
+.login-input, .login-form select {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: max(48px, 2.9em);
+  color: inherit;
+  background: white;
+  border: max(1.5px, .09em) solid #4f77a5;
+  border-radius: .55em;
+  transition: box-shadow .18s, border-color .18s;
+}
+.login-input:focus-within, .login-form select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 .13em #2aa9ab3b;
+}
+.login-input > svg { width: 1.46em; height: 1.46em; margin-left: .73em; }
+.login-form .login-input input:not([type='checkbox']) {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  padding: 0 .65em;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  background: transparent;
+  outline: none;
+  -webkit-text-stroke: .009em;
+}
+.login-input input::placeholder { color: #606476; opacity: 1; }
+.login-input button {
+  display: grid;
+  place-items: center;
+  min-width: max(44px, 2.65em);
+  height: 100%;
+  padding: 0;
+  border-radius: .44em;
+}
+.login-input button svg { width: 1.5em; height: 1.5em; }
+.login-input button:hover { background: var(--soft); }
+.login-link {
+  min-height: max(44px, 1.65em);
+  padding: 0;
+  color: var(--teal);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+.login-link:hover { color: var(--navy); }
+.login-form .forgot { align-self: end; margin: .17em var(--inset) 0; letter-spacing: -.025em; }
+.login-form .error { margin-top: .55em; font-size: var(--sami-text-base); }
+.login-form .btn.primary {
+  margin-top: .8em;
+  min-height: max(52px, 3.35em);
+  padding: .22em .4em .52em;
+  font-size: inherit;
+  border-radius: .78em;
+  border: max(2px, .115em) solid var(--navy);
+}
+.login-form .btn.primary:not(:disabled) {
+  color: var(--navy);
+  background: linear-gradient(115deg, #ffcf0c, #ffca00);
+  box-shadow: inset 0 .12em .08em #fff5a2, inset 0 -.3em #f26800;
+}
+.login-form .btn.primary:hover:not(:disabled) {
+  background: linear-gradient(115deg, #ffdf44, #ffca00);
+}
+.login-form .btn.primary:focus-visible { outline-color: var(--navy); }
+.login-form .btn.primary span { font-size: var(--game-action); -webkit-text-stroke: .05em; }
+.login-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 .22em;
+  margin-block: .72em;
+  -webkit-text-stroke: .011em;
+}
+.login-links .login-link { letter-spacing: inherit; -webkit-text-stroke: .035em; }
+.login-form .btn.outline {
+  width: 100%;
+  font-size: inherit;
+  gap: .55em;
+  min-height: max(48px, 2.9em);
+  padding: .35em .28em;
+  color: var(--navy);
+  border: max(2px, .115em) solid var(--teal);
+  border-radius: .72em;
+}
+.login-form .btn.outline span { letter-spacing: -.02em; -webkit-text-stroke: .04em; }
+.login-form .btn.outline svg { width: 1.38em; height: 1.38em; fill: var(--teal); color: var(--teal); }
+.login-form .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.04); }
+.login-form .btn:active:not(:disabled) { transform: translateY(1px); }
+.login-form select { font-size: inherit; -webkit-text-stroke: 0; padding-block: 0; }
+.login-form .check-row { line-height: 1.36; }
+.login-form[data-mode='register'] {
+  padding-block: .5em 1em;
+}
+.login-form[data-mode='register'] .login-fields { gap: .55em; }
+.login-form[data-mode='register'] .login-links { margin-block: .35em; }
+@media (min-width: 861px) and (max-height: 820px) and (aspect-ratio > 5/4) {
+  .login-view:has([data-mode='register']) { padding-block: 1.5svh; }
+  .login-form[data-mode='register'] { padding-block: .35em .75em; }
+  .login-form[data-mode='register'] > p { margin-bottom: .5em; }
+  .login-form[data-mode='register'] .login-fields { gap: .4em; }
+  .login-form[data-mode='register'] .check-row { padding: .5em .75em; }
+  .login-form[data-mode='register'] .login-links { margin-block: 0; }
+  .login-form[data-mode='register'] .btn.primary { margin-top: .5em; }
+}
+@keyframes login-enter {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+}
+@keyframes login-float {
+  0%, 5%, 95%, 100% { translate: 0 0; }
+  45%, 55% { translate: 0 max(-10px, -1svh); }
+}
+@keyframes login-fields {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@media (max-aspect-ratio: 8/5) {
+  .login-scene { background-position: 38% center; }
+  .login-view { padding-right: 3.5vw; }
+}
+@media (max-width: 860px), (max-aspect-ratio: 5/4) {
+  .login-view {
+    place-items: start center;
+    padding: min(62vw, 42svh) 4vw max(24px, env(safe-area-inset-bottom));
+    background: #d1edfc;
+  }
+  .login-scene {
+    position: absolute;
+    height: min(95vw, 68svh);
+    background-image: linear-gradient(transparent 68%, #d1edfc), url('/game/login-school.webp');
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 0 0;
+  }
+  .login-title-art { width: min(59vw, 42svh); left: 22%; top: 10%; }
+  .login-brand { top: 1.8vw; left: 3vw; }
+  .login-brand .sami-mark { font-size: clamp(var(--sami-text-xl), 5vw, var(--sami-text-3xl)); }
+  .login-form {
+    --card-pad: clamp(14px, 4.6vw, 28px);
+    --inset: .12em;
+    width: min(100%, 30rem);
+    padding-block: .65em 1.2em;
+  }
+  .login-form h1 { margin-inline: 0; }
+  .login-links { margin-block: .6em; letter-spacing: -.02em; }
+  .login-form > p { margin-bottom: 1em; letter-spacing: -.02em; }
+}
+@media (min-width: 540px) and (max-width: 860px) and (min-aspect-ratio: 5/4) {
+  .login-view { padding: 12px; place-items: center end; }
+  .login-form {
+    --card-pad: clamp(14px, 2.4vw, 20px);
+    width: clamp(300px, 49vw, 25rem);
+    padding-block: .4em .95em;
+  }
+  .login-scene { position: fixed; height: auto; background: url('/game/login-school.webp') 27% 25% / cover; }
+  .login-brand { top: 0; left: 2vw; }
+  .login-brand .sami-mark { font-size: var(--sami-text-2xl); }
+  .login-title-art { width: 35vw; top: 14%; left: 5vw; }
+  .login-form h1 { margin-top: 0; }
+  .login-form > p { margin-bottom: .5em; }
+  .login-form .btn.primary { margin-top: .2em; }
+  .login-links { margin-block: .25em; }
+}

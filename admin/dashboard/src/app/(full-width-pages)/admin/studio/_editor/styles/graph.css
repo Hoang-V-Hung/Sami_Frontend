@@ -16,7 +16,7 @@
   flex-wrap: wrap;
 }
 .studio-editor .graphlabel span {
-  font-size: 0.87rem;
+  font-size: var(--sami-text-sm);
   color: var(--muted);
 }
 .studio-editor .graphscroll {
@@ -61,11 +61,11 @@
 }
 .studio-editor .node strong {
   display: block;
-  font-size: 0.84rem;
+  font-size: var(--sami-text-compact);
   margin: 7px 0 0;
 }
 .studio-editor .node .meta {
-  font-size: 0.8rem;
+  font-size: var(--sami-text-compact);
 }
 .studio-editor dialog {
   margin: auto;

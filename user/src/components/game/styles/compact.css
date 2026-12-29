@@ -1,6 +1,6 @@
 @media (max-width: 400px) {
   .title-screen .game-tools .user-pill {
-    font-size: 0.9rem !important;
+    font-size: var(--sami-text-sm) !important;
   }
   .scene-dialog .answers {
     gap: 7px;
@@ -10,7 +10,7 @@
   }
   .game-foot .edition,
   .game-foot .btn.text {
-    font-size: 0.81rem;
+    font-size: var(--sami-text-compact);
   }
 }
 @media (max-height: 620px) and (orientation: landscape) {
@@ -32,7 +32,7 @@
   }
   .menu-choice.gold {
     min-height: 51px;
-    font-size: 1.16rem;
+    font-size: var(--sami-text-lg);
     padding: 8px 12px;
     border-radius: 18px;
   }
@@ -41,7 +41,7 @@
   }
   .game-foot .btn.text,
   .edition {
-    font-size: 0.85rem;
+    font-size: var(--sami-text-sm);
   }
   .player-cutout {
     height: min(39vh, 28vw);
@@ -52,9 +52,6 @@
   .scene-dialog {
     padding: 16px 21px;
     gap: 8px;
-  }
-  .scene-dialog .spoken {
-    font-size: 1.06rem;
   }
   .play-hud {
     padding-top: 9px;
@@ -81,14 +78,14 @@
     display: none;
   }
   .scene-dialog .answer {
-    font-size: 1rem;
+    font-size: var(--sami-text-base);
     min-height: 44px;
     padding: 5px 8px;
   }
 }
 @media (max-width: 360px) {
   .game-title .menu-choice.gold {
-    font-size: 1.18rem;
+    font-size: var(--sami-text-lg);
   }
 }
 .quiet *,

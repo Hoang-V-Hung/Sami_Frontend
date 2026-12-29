@@ -2,7 +2,7 @@
 
 import { ApiError } from '../../lib/api/game'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import dynamic from 'next/dynamic'
 import type { Script } from '@shared/progress'
 import { usePublished } from './library/usePublished'
@@ -36,10 +36,6 @@ export default function Game({ homeMusic }: { homeMusic?: string }) {
     select({ topic: 'all', query: '' })
     window.scrollTo(0, 0)
   }
-  useEffect(() => {
-    document.body.classList.toggle('page-login', panel === 'login')
-    return () => document.body.classList.remove('page-login')
-  }, [panel])
 
   async function start(card: StoryCard) {
     if (opening) return

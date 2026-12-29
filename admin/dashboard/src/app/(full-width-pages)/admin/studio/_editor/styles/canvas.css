@@ -16,7 +16,7 @@
   color: #696c83;
   border-radius: 8px;
   padding: 0 13px;
-  font-size: 0.875rem;
+  font-size: var(--sami-text-sm);
 }
 .studio-editor .segment .square {
   width: 34px;
@@ -47,7 +47,7 @@
 .studio-editor .scene-title button:first-of-type {
   min-width: 0;
   justify-content: flex-start;
-  font-size: 1.1rem;
+  font-size: var(--sami-text-lg);
   letter-spacing: -0.035em;
   color: #292a42;
   margin-left: 4px;
@@ -61,7 +61,7 @@
   color: var(--v);
 }
 .studio-editor .eyebrow {
-  font-size: 0.79rem;
+  font-size: var(--sami-text-compact);
   font-weight: 650;
   white-space: nowrap;
   letter-spacing: -0.01em;
@@ -105,7 +105,7 @@
   padding: clamp(17px, 3.25cqw, 27px) clamp(18px, 3.65cqw, 32px) clamp(18px, 3.65cqw, 32px);
 }
 .studio-editor .responses h3 {
-  font-size: clamp(1rem, 3.1cqw, 1.38rem);
+  font-size: clamp(var(--sami-text-base), 3.1cqw, var(--sami-text-2xl));
   margin-bottom: 3px;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
@@ -118,14 +118,14 @@
   background: #f8f7ff;
   border-bottom: 1px solid #e9e4ff;
   color: #26233d;
-  font-size: clamp(1rem, 2.6cqw, 1.18rem);
+  font-size: clamp(var(--sami-text-base), 2.6cqw, var(--sami-text-lg));
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .studio-editor .narrate strong {
   display: block;
   color: var(--v);
-  font-size: 0.86em;
+  font-size: clamp(var(--sami-text-sm), 2.25cqw, var(--sami-text-base));
   margin-bottom: 4px;
 }
 .studio-editor .narrate[data-do] {
@@ -142,7 +142,7 @@
   padding: 8px 14px 8px 10px;
   text-align: left;
   gap: 12px;
-  font-size: clamp(0.88rem, 2.5cqw, 1.0625rem);
+  font-size: clamp(var(--sami-text-sm), 2.5cqw, var(--sami-text-lg));
   letter-spacing: -0.015em;
   line-height: 1.42;
 }
@@ -163,7 +163,7 @@
   height: 29px;
   display: inline-grid;
   place-items: center;
-  font-size: 0.875rem;
+  font-size: var(--sami-text-sm);
   flex: none;
   border-radius: 8px;
 }
@@ -180,7 +180,7 @@
   color: #9e5111;
 }
 .studio-editor .hint {
-  font-size: 0.8125rem;
+  font-size: var(--sami-text-compact);
   margin-top: 19px;
   gap: 8px;
   justify-content: center;

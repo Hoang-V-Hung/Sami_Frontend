@@ -33,14 +33,14 @@
   box-shadow: 0 2px 7px #0826403d;
 }
 .scene-status h1 {
-  font-size: 1.12rem;
+  font-size: var(--sami-text-lg);
   display: flex;
   gap: 22px;
   align-items: center;
   justify-content: space-between;
 }
 .scene-status h1 span {
-  font-size: 0.95rem;
+  font-size: var(--sami-text-base);
   color: #ffdb65;
 }
 .chapter-track {
@@ -123,18 +123,18 @@
   gap: 14px;
 }
 .scene-dialog h2 {
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-size: var(--game-heading);
   line-height: 1.24;
 }
 .scene-dialog p {
-  font-size: 1.13rem;
+  font-size: var(--sami-text-lg);
   line-height: 1.47;
 }
 .scene-dialog .speaker {
   position: absolute;
   top: 0;
   left: 5%;
-  font-size: 1.02rem;
+  font-size: var(--sami-text-base);
   background: #ffcf45;
   padding: 9px 25px;
   font-weight: 800;
@@ -163,13 +163,13 @@
 .line-tally {
   font-weight: 700;
   margin-right: auto;
-  font-size: 0.98rem;
+  font-size: var(--sami-text-base);
   color: #275370;
 }
 .scene-caption {
   margin-right: auto;
   color: #48626d;
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
 }
 body .scene-dialog .btn.primary:not(:disabled) {
   border: 2px solid var(--marine);
@@ -192,7 +192,7 @@ body .scene-dialog .btn.primary:not(:disabled):hover {
   line-height: 1.38;
   border: 1.5px solid #afc6c7;
   color: var(--marine);
-  font-size: 1.08rem;
+  font-size: var(--sami-text-lg);
   text-align: left;
   border-radius: 14px;
   transition:
@@ -210,7 +210,7 @@ body .scene-dialog .btn.primary:not(:disabled):hover {
 .scene-dialog .letter {
   background: #e1eff4;
   color: var(--marine);
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
 }
 .scene-dialog .selected .letter {
   background: var(--marine);
@@ -246,19 +246,22 @@ body .scene-dialog .btn.primary:not(:disabled):hover {
   min-width: 0;
 }
 .portraits .person-option p {
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
 }
 .scene-7 .actions {
   justify-content: center;
 }
-.large .scene-dialog :is(.spoken, .answer, p, .btn) {
-  font-size: 1.36rem !important;
+.large .scene-dialog :is(.answer, p, .btn) {
+  font-size: var(--sami-text-xl);
+}
+.large .scene-dialog .spoken {
+  font-size: clamp(var(--sami-text-2xl), 2vw, var(--sami-text-3xl));
 }
 .large .scene-dialog h2 {
-  font-size: 1.85rem;
+  font-size: var(--sami-text-3xl);
 }
 .large .scene-dialog .scene-caption {
-  font-size: 1.1rem;
+  font-size: var(--sami-text-lg);
 }
 .visual-novel .player-cutout.draft-actor {
   animation: none;

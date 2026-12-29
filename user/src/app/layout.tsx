@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import '@shared/typography.css'
 
 export const metadata: Metadata = {
   title: { default: 'Dấu Chân · 12 Giây', template: '%s · 12 Giây' },

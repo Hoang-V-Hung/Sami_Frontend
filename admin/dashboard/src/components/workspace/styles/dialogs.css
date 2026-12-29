@@ -48,7 +48,7 @@
 }
 .content-workspace .dialog-inner h2 {
   margin-bottom: 0.5rem;
-  font-size: 1.25rem;
+  font-size: var(--sami-text-xl);
 }
 .content-workspace .dialog-inner form {
   margin-top: 1.25rem;

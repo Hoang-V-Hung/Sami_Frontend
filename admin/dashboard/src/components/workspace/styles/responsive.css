@@ -31,7 +31,7 @@
     text-align: right;
   }
   .content-workspace .stat .caption {
-    font-size: 0.8125rem;
+    font-size: var(--sami-text-compact);
   }
 }
 @container workspace (max-width: 34rem) {
@@ -44,7 +44,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .content-workspace .form-row :is(input, textarea, select) {
-    font-size: 1rem;
+    font-size: var(--sami-text-base);
   }
   .content-workspace .panel {
     padding: 1rem;

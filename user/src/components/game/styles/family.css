@@ -9,17 +9,17 @@
   overflow-wrap: anywhere;
   grid-template-columns: minmax(0, 1fr);
 }
-.family-title, .family-inline, .login-links, .guide-link {
+.family-title, .family-inline, .guide-link {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.family-title, .login-links { flex-wrap: wrap; justify-content: space-between; }
+.family-title { flex-wrap: wrap; justify-content: space-between; }
 .family-inline { flex-wrap: wrap; align-items: end; }
 .family-inline > :is(input,select,label) { flex: 1 1 190px; min-width: 0; }
 .family-title h1 { margin: 0; }
 .family-page .story-filters { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.family-page h3 { line-height: 1.3; font-size: 1.22rem; }
+.family-page h3 { line-height: 1.3; font-size: var(--sami-text-xl); }
 .family-form, .family-unit, .family-columns {
   display: grid;
   grid-template-columns: minmax(0,1fr);
@@ -51,11 +51,11 @@
 .story-search input[type=search]:not([type=checkbox]):not([type=range]) { padding: 0; min-height: 24px; border: 0; }
 .guide-link {
   text-align: left; background: white; border: 1px solid var(--line); border-radius: 16px;
-  padding: 10px 18px 10px 10px; font-size: 1.14rem; color: var(--marine);
+  padding: 10px 18px 10px 10px; font-size: var(--sami-text-lg); color: var(--marine);
 }
 .guide-link:hover { background: var(--soft); border-color: var(--brand); }
 .guide-link .story-art { flex: 0 0 clamp(67px, 14vw, 140px); height: 80px; border-radius: 10px; }
-.guide-link small { display: block; font-size: 0.96rem; color: var(--muted); margin-top: 4px; }
+.guide-link small { display: block; font-size: var(--sami-text-base); color: var(--muted); margin-top: 4px; }
 .guide-link svg { margin-left: auto; flex-shrink: 0; }
 .guide-copy { text-align: left; }
 .guide-copy .guide-step { display: flex; align-items: start; gap: 14px; }
@@ -70,16 +70,16 @@
   .choose .story-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
   .choose .story-content:has(.story-tile:nth-child(3)) { width: min(100%, 1430px); }
   .choose .story-grid:has(> :nth-child(3)) .story-copy { padding: 20px 16px; }
-  .choose .story-grid:has(> :nth-child(3)) .story-copy h2 { font-size: clamp(1.35rem,1.75vw,1.8rem); }
-  .choose .story-grid:has(> :nth-child(3)) .story-copy p { display: block; font-size: 1.04rem; }
+  .choose .story-grid:has(> :nth-child(3)) .story-copy h2 { font-size: var(--game-heading); }
+  .choose .story-grid:has(> :nth-child(3)) .story-copy p { display: block; }
 }
 @media (max-width: 620px) {
   .family-columns { grid-template-columns: 1fr; }
   .family-title .btn, .family-form > .btn, .family-inline > .btn, .shelf-status { width: 100%; }
   .family-page .story-filters button:last-child:nth-child(odd) { grid-column: 1/-1; }
   .family-page .story-content { gap: 15px; }
-  .guide-link { font-size: 1rem; padding-right: 10px; gap: 10px; }
-  .guide-link small { font-size: 0.85rem; }
+  .guide-link { font-size: var(--sami-text-base); padding-right: 10px; gap: 10px; }
+  .guide-link small { font-size: var(--sami-text-sm); }
   .guide-link .story-art { height: 66px; }
   .family-page label { min-width: 0; }
   .family-page input { max-width: 100%; }

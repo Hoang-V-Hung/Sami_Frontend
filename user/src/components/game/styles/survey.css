@@ -10,9 +10,9 @@ body dialog.story-survey {
 .survey-caption { display: flex; gap: 8px; align-items: center; color: var(--brand); font-weight: 800; }
 .survey-caption span { overflow-wrap: anywhere; }
 .survey-caption .icon-btn { margin-left: auto; flex: none; }
-.story-survey h2 { font-size: clamp(1.38rem, 5vw, 1.8rem); margin: 8px 0 16px; }
+.story-survey h2 { font-size: var(--game-heading); margin: 8px 0 16px; }
 .story-survey h3 { margin-bottom: 10px; }
-.story-survey small { color: var(--muted); font-weight: 500; font-size: .9rem; }
+.story-survey small { color: var(--muted); font-weight: 500; font-size: var(--sami-text-sm); }
 .survey-faces { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-bottom: 22px; }
 .survey-faces button, .survey-pills button {
   border: 1px solid #afc6c9;
@@ -30,7 +30,7 @@ body dialog.story-survey {
 }
 .survey-faces button[aria-pressed="true"] { background: #fff0b9; border-color: var(--marine); box-shadow: inset 0 0 0 1px var(--marine), 0 3px var(--marine); }
 .survey-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-.survey-pills button { border-radius: 24px; min-height: 39px; padding: 6px 12px; font-size: .94rem; }
+.survey-pills button { border-radius: 24px; min-height: 39px; padding: 6px 12px; font-size: var(--sami-text-base); }
 .survey-pills button[aria-pressed="true"] { color: white; background: var(--brand); border-color: var(--brand); }
 .survey-faces button:hover, .survey-pills button:hover { border-color: var(--brand); }
 .survey-feedback {
@@ -45,7 +45,7 @@ body dialog.story-survey {
   color: var(--brand2);
 }
 .survey-contact-head { display: flex; gap: 3px 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.survey-feedback label[for] { display: block; font-size: 1rem; font-weight: 800; }
+.survey-feedback label[for] { display: block; font-size: var(--sami-text-base); font-weight: 800; }
 .survey-anonymous, .survey-private { display: flex; align-items: center; gap: 8px; line-height: 1.4; }
 .survey-anonymous { cursor: pointer; font-weight: 700; min-height: 36px; gap: 12px; }
 .survey-feedback input[type=email], .survey-feedback textarea {
@@ -55,7 +55,7 @@ body dialog.story-survey {
   width: 100%;
   min-width: 0;
   background: white;
-  font-size: 1rem;
+  font-size: var(--sami-text-base);
   padding: 11px;
   border-radius: 10px;
 }
@@ -64,11 +64,11 @@ body dialog.story-survey {
   outline: 2px solid var(--brand);
   outline-offset: 1px;
 }
-#survey-hint { display: flex; justify-content: space-between; gap: 8px; margin-top: -4px; font-size: .82rem; }
+#survey-hint { display: flex; justify-content: space-between; gap: 8px; margin-top: -4px; font-size: var(--sami-text-sm); }
 #survey-hint span:last-child { font-variant-numeric: tabular-nums; }
 .survey-feedback .check-row { background: transparent; border: 0; padding: 0; }
 .survey-private svg { flex: none; color: var(--brand); }
-.survey-body p { margin-top: 16px; font-size: .94rem; }
+.survey-body p { margin-top: 16px; font-size: var(--sami-text-base); }
 .survey-body p[role=alert] { color: #a7311a; font-weight: bold; }
 .story-survey footer { display: flex; justify-content: space-between; gap: 8px; padding: 14px var(--inset) 19px; border-top: 1px solid var(--line); }
 body .story-survey footer .btn.primary:not(:disabled) {
@@ -87,11 +87,11 @@ body .story-survey footer .btn.primary:not(:disabled) {
 }
 @media (max-width: 460px) {
   .survey-faces { gap: 6px; }
-  .survey-faces button { font-size: .86rem; padding: 10px 1px; }
-  .survey-pills button { font-size: .88rem; }
+  .survey-faces button { font-size: var(--sami-text-sm); padding: 10px 1px; }
+  .survey-pills button { font-size: var(--sami-text-sm); }
   .story-survey footer .btn { padding-inline: 10px; }
   .survey-feedback { padding: 12px; }
-  .survey-anonymous { font-size: .9rem; }
+  .survey-anonymous { font-size: var(--sami-text-sm); }
   .survey-contact-head { column-gap: 6px; }
   .survey-faces { margin-bottom: 16px; }
   .survey-body { padding-top: 8px; }

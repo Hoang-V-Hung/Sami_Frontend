@@ -43,7 +43,7 @@
   font-weight: bold;
 }
 .chapter-box h2 {
-  font-size: 2rem;
+  font-size: var(--sami-text-3xl);
   line-height: 1.14;
 }
 .paper-copy {
@@ -54,7 +54,7 @@
 }
 .paper-copy h1,
 .invite-card h1 {
-  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-size: clamp(var(--sami-text-3xl), 3vw, var(--sami-text-4xl));
   line-height: 1.17;
 }
 .paper-copy .check-row {
@@ -69,7 +69,7 @@
   align-items: flex-start;
   gap: 14px;
   line-height: 1.45;
-  font-size: 1.05rem;
+  font-size: var(--sami-text-base);
 }
 .paper-row svg {
   color: #126568;
@@ -78,7 +78,7 @@
   margin: 0;
 }
 .kicker {
-  font-size: 0.86rem;
+  font-size: var(--sami-text-sm);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-weight: 700;
@@ -94,7 +94,7 @@
   margin: auto;
 }
 .invite-card p {
-  font-size: 1.16rem;
+  font-size: var(--sami-text-lg);
   max-width: 45ch;
 }
 .invite-card .actions {
@@ -107,7 +107,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px 15px;
-  font-size: 0.98rem;
+  font-size: var(--sami-text-base);
   font-weight: 750;
 }
 .chapter-list li {

@@ -19,7 +19,7 @@
   --warn-bg: var(--color-warning-50, #fffaeb);
   --outline-shadow: var(--shadow-theme-xs, 0 1px 2px rgb(16 24 40 / 0.05));
   color: var(--ink);
-  font-size: 0.875rem;
+  font-size: var(--sami-text-sm);
   line-height: 1.5;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -90,7 +90,7 @@ main.content-workspace {
 .content-workspace h2,
 .content-workspace.standalone h1 {
   color: var(--heading);
-  font-size: 1.0625rem;
+  font-size: var(--sami-text-lg);
   font-weight: 600;
   line-height: 1.5;
   margin-bottom: 1rem;

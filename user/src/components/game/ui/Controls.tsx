@@ -9,11 +9,27 @@ export function AgeOptions({ unit = false }: { unit?: boolean }) {
   return readerAges.map(age => <option key={age} value={age}>{age}{unit && ' tuổi'}</option>)
 }
 
+export function Petals() {
+  return <div className="summer" aria-hidden="true">
+    {[76, 97, 12, 64, 81, 57, 99, 46].map((x, i) =>
+      <i key={x} style={{
+        '--start': x + '%',
+        '--delay': -i * 3.1 + 's',
+        '--duration': 12 + (i % 4) * 2.7 + 's',
+      } as CSSProperties}/>
+    )}
+  </div>
+}
+
+export function SamiMark({ avatar = 'plane' }: { avatar?: IconName }) {
+  return <span className="sami-mark"><span><Icon name={avatar} size={25}/></span>SAMI</span>
+}
+
 export function StoryToolbar({ home, avatar = 'plane', disabled, children }: {
   home: () => void; avatar?: IconName; disabled?: boolean; children?: ReactNode
 }) {
   return <header className="story-toolbar">
-    <div className="sami-mark"><span><Icon name={avatar} size={25}/></span>SAMI</div>
+    <SamiMark avatar={avatar}/>
     <div className="game-tools">
       {children}
       <button className="menu-choice story-home" data-a="home" onClick={home} disabled={disabled}>

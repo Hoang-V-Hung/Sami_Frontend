@@ -4,9 +4,9 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useTheme } from '@/context/ThemeContext'
 import { loginStaff, resumeStaff } from '@/lib/staff'
 
-const labelClass = 'mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300'
+const labelClass = 'mb-1.5 block text-base font-medium text-gray-700 dark:text-gray-300'
 const fieldClass =
-  'h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-base text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-hidden disabled:opacity-60 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-gray-500 dark:focus:border-brand-500 sm:text-sm'
+  'h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-base text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-hidden disabled:opacity-60 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-gray-500 dark:focus:border-brand-500'
 
 function returnPath() {
   const next = new URLSearchParams(window.location.search).get('next')
@@ -90,7 +90,7 @@ export default function SignInForm() {
           <h1 className="mb-2 text-title-sm font-semibold text-gray-800 dark:text-white/90 sm:text-title-md">
             Đăng nhập
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-base text-gray-500 dark:text-gray-400">
             Nhập tài khoản và mật khẩu để vào trang quản trị 12 Giây.
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function SignInForm() {
               </button>
             </div>
           </div>
-          <label className="flex cursor-pointer items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
+          <label className="flex cursor-pointer items-start gap-3 text-base text-gray-700 dark:text-gray-300">
             <input
               type="checkbox"
               name="remember"
@@ -176,7 +176,7 @@ export default function SignInForm() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600 disabled:cursor-wait disabled:opacity-70"
+            className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-base font-medium text-white shadow-theme-xs transition hover:bg-brand-600 disabled:cursor-wait disabled:opacity-70"
           >
             {loading ? 'Đang đăng nhập…' : 'Đăng nhập'}
           </button>

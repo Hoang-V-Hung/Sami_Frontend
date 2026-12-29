@@ -27,14 +27,14 @@
   justify-self: start;
   min-height: 32px;
   padding: 0 10px;
-  font-size: 0.82rem;
+  font-size: var(--sami-text-compact);
 }
 .studio-editor .listen svg {
   width: 16px;
 }
 .studio-editor .audio-status {
   text-align: center;
-  font-size: 0.83rem;
+  font-size: var(--sami-text-compact);
 }
 .studio-editor .audio-status:empty {
   display: none;
@@ -123,7 +123,7 @@
   padding: clamp(20px, 5vw, 34px);
 }
 .studio-editor .project-unavailable h1 {
-  font-size: 1.3rem;
+  font-size: var(--sami-text-xl);
 }
 .studio-editor .project-unavailable .btn {
   text-decoration: none;
@@ -132,14 +132,14 @@
   justify-content: center;
   flex: none;
   gap: 6px;
-  font-size: 0.875rem;
+  font-size: var(--sami-text-sm);
 }
 .studio-editor .admin-help {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   color: var(--vd);
-  font-size: 0.9rem;
+  font-size: var(--sami-text-sm);
 }
 .studio-editor #bar .save.error {
   display: flex;

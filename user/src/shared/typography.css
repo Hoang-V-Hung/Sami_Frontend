@@ -1,0 +1,12 @@
+:root {
+  --sami-text-xs: .75rem;
+  --sami-text-compact: .8125rem;
+  --sami-text-sm: .875rem;
+  --sami-text-base: 1rem;
+  --sami-text-lg: 1.125rem;
+  --sami-text-xl: 1.25rem;
+  --sami-text-2xl: 1.5rem;
+  --sami-text-3xl: 1.875rem;
+  --sami-text-4xl: 2.25rem;
+  --sami-text-5xl: 3rem;
+}
