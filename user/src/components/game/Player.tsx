@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { advance, chapter, current, switchRole, type Script } from '@shared/progress'
 import { useSpeech } from './story/useSpeech'
 import { Roles } from './story/Choices'
@@ -12,9 +13,12 @@ import type { Update } from './account/useFamily'
 import { useJourney } from './story/useJourney'
 import { Intermission } from './story/Intermission'
 import { Avatar, Button, Modal, Tools } from './ui/Controls'
+import { SpeechNotice } from './ui/SpeechNotice'
 import { SettingsDialog } from './ui/Settings'
 import type { Preferences } from './ui/useSettings'
 import { Icon } from './ui/Icon'
+
+const StorySurvey = dynamic(() => import('./story/StorySurvey'), { loading: () => null })
 
 interface Props {
   source: Script
@@ -35,7 +39,10 @@ const dialogs = {
 
 export function Player({ source, prefs, quit, card, child, send }: Props) {
   const [script, setScript] = useState(source)
-  const { screen, go, p, update, begin, resume, quiz, saving, unsaved, sync } = useJourney(script, card, send, child)
+  const { screen, go, p, update, begin, resume, quiz, saving, unsaved, sync, completion } = useJourney(script, card, send, child)
+  const [dismissed, dismiss] = useState<string>()
+  const [submitted, submit] = useState<string>()
+  const surveySent = !!completion && submitted === completion.id
   const [modal, open] = useState<keyof typeof dialogs>()
   const { book, doc } = script
   const speech = useSpeech(script, p, screen === 'story', prefs.values.voice, !!modal || prefs.open)
@@ -52,7 +59,8 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
   }, [screen, p.stage, p.id])
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (screen !== 'story' || modal || prefs.open || e.defaultPrevented) return
+      if (screen !== 'story' || modal || prefs.open || speech.notice || e.defaultPrevented ||
+        (e.target instanceof Element && e.target.closest('dialog'))) return
       if (e.key === 'Escape') {
         e.preventDefault()
         open('pause')
@@ -118,6 +126,8 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
           settings={prefs.values}
           handover={() => go('guide')}
           practice={() => go('practice')}
+          survey={completion && !surveySent ? () => dismiss(undefined) : undefined}
+          surveySent={surveySent}
           invite={child ? () => void send({ action: 'invite', story: card.id }) : undefined}
           invited={child?.invited === card.id}
           replay={() => pending ? open('replay') : go('start')}
@@ -125,6 +135,16 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
       ) : (
         <Intermission {...{ screen, script, card, prefs, go, begin, resume, quiz, saving, saveStatus }} quit={requestExit}
           child={!!child} help={() => open('help')} />
+      )}
+      {completion && completion.id !== dismissed && !surveySent && screen === 'story' && !modal && !prefs.open && (
+        <StorySurvey run={completion} title={card.title} child={!!child}
+          close={() => dismiss(completion.id)} sent={() => submit(completion.id)} />
+      )}
+      {speech.notice && !completion && (
+        <SpeechNotice message={speech.notice} retry={speech.echo} close={() => {
+          speech.dismissNotice()
+          if (prefs.values.voice) prefs.toggle('voice')
+        }}/>
       )}
       {modal && (
         <Modal title={dialogs[modal]} close={close}>

@@ -18,6 +18,9 @@
   border-bottom: 1px solid var(--line);
 }
 .switch {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
   width: 56px;
   min-width: 56px;
   height: 30px;
@@ -43,7 +46,10 @@
 }
 .switch[aria-checked='true'] {
   background: var(--brand);
-  justify-content: flex-end;
+}
+.switch[aria-checked='true'] span { transform: translateX(26px); }
+@media (prefers-reduced-motion: no-preference) {
+  .switch, .switch span { transition: background-color .16s ease, transform .16s ease; }
 }
 .check-row {
   cursor: pointer;

@@ -1,16 +1,17 @@
-import { speechStatus } from './transport'
+import { speechNotice, speechStatus } from './transport'
 import { appearance } from '@shared/artwork'
 import type { Artwork, Casting } from '@shared/model'
 interface VoiceLibraryOptions {
   casting?: Casting
   art?: Artwork
   allowRename?: boolean
+  onUnavailable?: (notice: string) => void
   onApply?: (selection: Casting) => void
 }
 import { profiles, roles as defaultsForRoles, voiceRoles, speeds, voicePreview } from '@shared/catalog'
 import { preferences, savePreferences, playSample, stopLine } from './player'
 
-export function openVoiceLibrary({ casting, art, allowRename = false, onApply }: VoiceLibraryOptions = {}) {
+export function openVoiceLibrary({ casting, art, allowRename = false, onApply, onUnavailable }: VoiceLibraryOptions = {}) {
   if (document.getElementById('voice-library')) return
   const dialog = document.createElement('dialog')
   dialog.id = 'voice-library'
@@ -151,11 +152,14 @@ export function openVoiceLibrary({ casting, art, allowRename = false, onApply }:
     playing = button
     let problem = 'Không thể phát giọng thử. Kiểm tra thiết bị và kết nối.'
     let device = false
-    const ok = await playSample(profile, rate, (message) => {
-      problem = message
+    let notice: string | undefined
+    const ok = await playSample(profile, rate, (message, reason) => {
+      notice = speechNotice(reason)
+      problem = notice ?? message
     }, source => { device = source === 'device' })
     if (playing === button) {
       stop()
+      if (!ok && notice) onUnavailable?.(notice)
       status.textContent = !ok ? problem : device ? 'Đã phát giọng trên thiết bị.' : `Đã phát giọng ${name}.`
     }
   })

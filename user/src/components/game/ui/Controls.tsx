@@ -30,6 +30,44 @@ export function ToolButton({ icon, label, action, onClick, pressed }: {
     aria-pressed={pressed} onClick={onClick}><Icon name={icon}/></button>
 }
 
+export function Switch({ label, checked, onChange, action }: {
+  label: string; checked: boolean; onChange: (next: boolean) => void; action?: string
+}) {
+  const start = useRef<number | null>(null)
+  const dragged = useRef(false)
+  function select(next: boolean) {
+    if (next !== checked) onChange(next)
+  }
+
+  return <button type="button" role="switch" className="switch" data-a={action}
+    aria-label={label} aria-checked={checked}
+    onPointerDown={e => {
+      if (!e.isPrimary || e.button !== 0) return
+      e.currentTarget.setPointerCapture(e.pointerId)
+      start.current = e.clientX
+      dragged.current = false
+    }}
+    onPointerUp={e => {
+      if (!e.isPrimary || start.current === null) return
+      const distance = e.clientX - start.current
+      start.current = null
+      dragged.current = Math.abs(distance) >= 7
+      if (dragged.current) select(distance > 0)
+    }}
+    onPointerCancel={() => { start.current = null }}
+    onClick={e => {
+      if (!dragged.current || e.detail === 0) onChange(!checked)
+      dragged.current = false
+    }}
+    onKeyDown={e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      e.preventDefault()
+      select(e.key === 'ArrowRight')
+    }}>
+    <span/>
+  </button>
+}
+
 export function SettingsButton({ prefs }: { prefs: Preferences }) {
   return <ToolButton icon="settings" action="game-prefs" label="Cài đặt trải nghiệm" onClick={() => prefs.show(true)}/>
 }

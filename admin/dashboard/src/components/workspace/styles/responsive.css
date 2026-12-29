@@ -61,6 +61,12 @@
     grid-column: 2;
     justify-self: start;
   }
+  .content-workspace .list-item.survey-row:has(.body) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-wrap: anywhere;
+  }
   .content-workspace .actions .btn {
     flex-grow: 1;
   }

@@ -1,5 +1,9 @@
 import type { Trial } from '@shared/family'
 import type { Role } from '../model'
+
+export const formatCount = new Intl.NumberFormat('vi-VN').format
+export const shortCount = new Intl.NumberFormat('vi-VN', { notation: 'compact', maximumFractionDigits: 1 }).format
+
 export type Employee = { identity: string; disabled: boolean; role: Role }
 export interface Data {
   users: { id: string; role: 'parent' | 'child'; disabled?: boolean; created: string; deletion?: string }[]
@@ -12,6 +16,7 @@ export interface Data {
 export type Change = (action: string, id: string, extra?: Record<string,string>) => Promise<boolean>
 
 export const labels: Record<string,string> = {
+  'survey-contact': 'Xem liên hệ khảo sát', 'survey-done': 'Đã liên hệ phụ huynh', 'survey-delete': 'Xóa khảo sát',
   export: 'Xuất báo cáo', settings:'Cấu hình', 'role-permissions':'Điều chỉnh quyền', 'report-resolve':'Đóng báo cáo',
   'topic-hide':'Ẩn chủ đề','topic-save':'Lưu chủ đề','class-leave':'Rời lớp','class-consent':'Tham gia lớp',
   simulate:'Mô phỏng giao dịch', 'cancel-renewal':'Tắt gia hạn', archive:'Xóa bản nháp', plan:'Lưu gói',

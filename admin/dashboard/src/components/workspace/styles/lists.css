@@ -16,6 +16,9 @@
   margin-bottom: 1.5rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.content-workspace .stat-grid.admin-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+}
 .content-workspace .project-filters {
   grid-template-columns: 1.5fr 1fr;
   margin-bottom: 1rem;
@@ -77,6 +80,17 @@
 .content-workspace .list-item p {
   margin-top: 0.25rem;
   color: var(--muted);
+}
+.content-workspace .survey-comment {
+  margin: .625rem 0;
+  padding: .625rem .875rem;
+  border-left: 3px solid var(--accent);
+  background: var(--subtle);
+  color: var(--heading);
+  border-radius: 0 .5rem .5rem 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .content-workspace .chips {
   display: flex;

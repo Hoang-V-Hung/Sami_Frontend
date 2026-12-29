@@ -96,11 +96,36 @@ it('reports unavailable speech without falling back to a stored clip', async () 
   expect(sources).toEqual([])
 })
 
+it('reports a failed connection and allows the same line to be replayed', async () => {
+  const onError = vi.fn()
+  fetchSpeech.mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce(wav())
+  const options = { source: 'story', onError } as const
+  expect(await player.playLine(-1, opening, options)).toBe(false)
+  expect(onError).toHaveBeenCalledWith(expect.any(String), 'connection')
+  expect(await player.playLine(-1, opening, options)).toBe(true)
+  expect(onError).toHaveBeenCalledTimes(1)
+})
+
+it.each([true, false])('reports a stalled connection once (caption %s)', async withCaption => {
+  vi.useFakeTimers()
+  const onError = vi.fn()
+  const caption = withCaption ? {} as HTMLElement : null
+  fetchSpeech.mockImplementation((_url, { signal }) => new Promise((_, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+  }))
+  const result = player.playLine(-1, opening, { source: 'story', caption, onError })
+  await vi.advanceTimersByTimeAsync(withCaption ? 8000 : 15000)
+  expect(await result).toBe(false)
+  expect(onError).toHaveBeenCalledExactlyOnceWith(expect.any(String), 'connection')
+})
+
 it('discards late audio after a scene change', async () => {
   fetchSpeech.mockResolvedValueOnce(wav())
-  const result = player.playLine(-1, opening, { source: 'story' })
+  const onError = vi.fn()
+  const result = player.playLine(-1, opening, { source: 'story', onError })
   player.stopLine()
   expect(await result).toBe(false)
+  expect(onError).not.toHaveBeenCalled()
   expect(sources).toEqual([])
 })
 

@@ -1,6 +1,7 @@
 @import '../../../../../user/src/components/game/styles/section-nav.css';
 @import './styles/layout.css';
 @import './styles/lists.css';
+@import './styles/statistics.css';
 @import './styles/controls.css';
 @import './styles/review.css';
 @import './styles/dialogs.css';

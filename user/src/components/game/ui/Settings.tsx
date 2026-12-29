@@ -4,7 +4,8 @@ import { openVoiceLibrary } from '@/voice/library'
 import { preferences } from '@/voice/player'
 import { profiles } from '@shared/catalog'
 import type { Artwork, Casting } from '@shared/model'
-import { Button, Modal } from './Controls'
+import { Button, Modal, Switch } from './Controls'
+import { SpeechNotice } from './SpeechNotice'
 import { Icon } from './Icon'
 
 import { labels, type Settings, type Preferences } from './useSettings'
@@ -21,27 +22,21 @@ export function SettingsDialog({
 }) {
   const [choice, setChoice] = useState(() => casting ?? preferences())
   const status = useSpeechInfo()
+  const [notice, setNotice] = useState<string>()
   const close = () => prefs.show(false)
   const narrator = profiles.find((p) => p.id === choice[-1]?.profile)
   function option(key: keyof Settings) {
     return (
       <div className="setting" key={key}>
         <b>{labels[key]}</b>
-        <button
-          className="switch"
-          data-a={'game-' + key}
-          role="switch"
-          aria-label={labels[key]}
-          aria-checked={prefs.values[key]}
-          onClick={() => prefs.toggle(key)}
-        >
-          <span />
-        </button>
+        <Switch label={labels[key]} checked={prefs.values[key]} action={'game-' + key}
+          onChange={() => prefs.toggle(key)}/>
       </div>
     )
   }
   return (
     <Modal title="Cài đặt trải nghiệm" close={close}>
+      {notice && <SpeechNotice message={notice} close={() => setNotice(undefined)}/>}
       {option('voice')}
       <button
         className="pick-cast"
@@ -49,6 +44,7 @@ export function SettingsDialog({
         onClick={() =>
           openVoiceLibrary({
             casting: choice,
+            onUnavailable: setNotice,
             art,
             onApply: (selection) => {
               setChoice(selection)

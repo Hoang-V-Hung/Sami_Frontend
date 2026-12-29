@@ -21,7 +21,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   async rewrites() {
     if (standalone) return []
-    return ['family/:path*', 'login', 'topics', 'settings', 'published', 'published/:id', 'reports', 'speech'].map((route) => ({
+    return ['family/:path*', 'login', 'topics', 'settings', 'published', 'published/:id', 'completions/:id', 'reports', 'speech'].map((route) => ({
       source: `/api/${route}`,
       destination: `${origin.origin}/api/${route}`,
     }))

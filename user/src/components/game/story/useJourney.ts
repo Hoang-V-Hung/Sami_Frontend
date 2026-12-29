@@ -4,6 +4,7 @@ import { initial, restore, turn, type Script, type Progress } from '@shared/prog
 import type { Update } from '../account/useFamily'
 import type { StoryCard } from '../library/stories'
 import type { Screen } from './Intermission'
+import { countCompletion, type Completion } from '../../../lib/api/completions'
 
 export function useJourney(script: Script, card: StoryCard, send: Update, child?: ChildView) {
   const [screen, go] = useState<Screen>(child ? 'start' : 'consent')
@@ -13,6 +14,8 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
   const story = card.id
   const record = child?.journeys.find(j => j.story === story && j.revision === card.revision)
   const attempt = useRef('')
+  const completed = useRef(false)
+  const [completion, setCompletion] = useState<Completion>()
   const path = useRef('')
   const sequence = useRef(0)
   const pendingQuiz = useRef<{ score: number; total: number } | null>(null)
@@ -21,6 +24,8 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
     pendingQuiz.current = null
     path.current = route
     attempt.current = id
+    completed.current = false
+    setCompletion(undefined)
     retry(false)
     move(position)
     go('story')
@@ -63,8 +68,16 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
     retry(!ok)
   }
   function update(next: Progress) {
+    // A second click can arrive before the end screen replaces the last line.
+    if (completed.current) return
     const symbol = turn(p, next)
     move(next)
+    if (script.published && next.stage === 'end') {
+      completed.current = true
+      const run = { id: crypto.randomUUID(), story, revision: card.revision }
+      setCompletion(run)
+      void countCompletion(run)
+    }
     if (child && symbol) {
       path.current += symbol
       void sync()
@@ -75,5 +88,5 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
     pendingQuiz.current = { score, total }
     void sync()
   }
-  return { p, screen, go, update, begin, resume, quiz, saving, unsaved, sync }
+  return { p, screen, go, update, begin, resume, quiz, saving, unsaved, sync, completion }
 }

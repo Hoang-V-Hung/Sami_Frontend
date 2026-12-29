@@ -1,9 +1,9 @@
 import { speakOnDevice } from './device'
 import { prepare, readBuffer } from './buffer'
-import { fetchSpeech, isSpeech } from './transport'
+import { fetchSpeech, isSpeech, type SpeechFailure } from './transport'
 import type { Casting } from '@shared/model'
 type Preferences = Record<string, Omit<Casting[string], 'label'>>
-type SpeechError = (message: string, status?: number) => void
+type SpeechError = (message: string, reason?: SpeechFailure) => void
 export type PlaybackOptions = {
   source?: 'story' | 'dialogue' | 'preview'
   casting?: Preferences
@@ -110,14 +110,12 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
   const controller = new AbortController()
   current = controller
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(150000)])
-  // Keep the caption readable even while synthesis or playback is pending.
-  const fallback = caption
-    ? setTimeout(() => {
-        if (controller.signal.aborted) return
-        controller.abort()
-        onError?.('Giọng đọc chưa sẵn sàng. Bấm Nghe lại để thử lại.')
-      }, 8000)
-    : undefined
+  // Bound the wait for the first sound, including replays and voice samples.
+  const fallback = setTimeout(() => {
+    if (controller.signal.aborted) return
+    controller.abort()
+    onError?.('Giọng đọc chưa sẵn sàng. Bấm Nghe lại để thử lại.', 'connection')
+  }, caption ? 8000 : 15000)
   let url
   try {
     const saved = await readBuffer(request, signal)
@@ -140,7 +138,7 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
           clearTimeout(fallback)
           onReady?.('device')
         })
-        if (!ok && !signal.aborted) onError?.('Thiết bị chưa phát được giọng tiếng Việt. Kiểm tra gói giọng đọc và thử lại.')
+        if (!ok && !signal.aborted) onError?.('Thiết bị chưa phát được giọng tiếng Việt. Kiểm tra gói giọng đọc và thử lại.', 'device')
         return ok
       }
       if (!isSpeech(response)) throw new Error()
@@ -163,7 +161,7 @@ export async function playLine(who: number, text: string, options: PlaybackOptio
     if (!ok && !controller.signal.aborted) onError?.('Không phát được âm thanh. Bấm Nghe lại để thử lại.')
     return ok
   } catch {
-    if (!controller.signal.aborted) onError?.('Chưa kết nối được giọng đọc VieNeu. Vui lòng thử lại.')
+    if (!controller.signal.aborted) onError?.('Chưa kết nối được giọng đọc VieNeu. Vui lòng thử lại.', 'connection')
     return false
   } finally {
     clearTimeout(fallback)

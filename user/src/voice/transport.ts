@@ -25,6 +25,15 @@ export async function fetchSpeech(request: SpeechRequest, signal: AbortSignal, v
   })
 }
 
+export const configuringVoice = 'SAMI đang hoàn tất cấu hình giọng đọc. Mong bạn thông cảm!'
+export type SpeechFailure = number | 'connection' | 'device'
+
+export function speechNotice(reason?: SpeechFailure) {
+  if (reason === 'device') return 'Thiết bị chưa phát được giọng tiếng Việt. Bạn có thể kiểm tra lại cài đặt giọng đọc trên máy.'
+  if (reason === 'connection' || reason === 404 || reason === 408 || reason === 429 ||
+    (typeof reason === 'number' && reason >= 500)) return configuringVoice
+}
+
 const deviceInfo = {
   device: true,
   message: 'Dùng giọng tiếng Việt đã cài trên thiết bị. Số giọng và âm sắc phụ thuộc vào thiết bị.',
@@ -42,7 +51,7 @@ export async function speechStatus(): Promise<SpeechInfo> {
     const response = await fetch('/api/speech', { signal: AbortSignal.timeout(4000) })
     if (!response.ok) throw Error()
     const { enabled, mode, voices } = await response.json()
-    if (!enabled) return { message: 'Máy chủ chưa bật giọng đọc VieNeu.' }
+    if (!enabled) return { message: configuringVoice }
     if (mode === 'device') return deviceInfo
     if (mode === 'cloud' || mode === 'trial') {
       const message = 'Từng câu thoại được gửi tới VieNeu Cloud để đọc theo vai.'
@@ -52,6 +61,6 @@ export async function speechStatus(): Promise<SpeechInfo> {
     }
     return { message: 'VieNeu đọc từng câu theo giọng đã chọn.' }
   } catch {
-    return { message: 'Chưa kết nối được máy chủ giọng nói.' }
+    return { message: configuringVoice }
   }
 }

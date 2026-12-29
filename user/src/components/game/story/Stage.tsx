@@ -19,6 +19,8 @@ interface Props {
   quit: () => void
   handover: () => void
   practice: () => void
+  survey?: () => void
+  surveySent: boolean
   invite?: () => void
   invited: boolean
   replay: () => void
@@ -91,6 +93,7 @@ export function Stage(props: Props) {
           </>
         )}
         {doc && p.steps.map((step,i) => <p key={i}>Bạn đã chọn “{step.title}”</p>)}
+        {props.surveySent && <p role="status" className="survey-thanks">Cảm ơn bạn! SAMI đã nhận phản hồi.</p>}
         <div className="actions">
           <Button action="practice" icon="book" onClick={props.practice}>Suy ngẫm và luyện tập</Button>
           <Button action="handover" kind="outline" icon="people" onClick={handover}>Gợi ý cho gia đình</Button>
@@ -100,6 +103,7 @@ export function Stage(props: Props) {
           <Button action={book ? 'book-again' : 'draft-replay'} kind="outline" onClick={replay}>
             Chơi lại từ đầu
           </Button>
+          {props.survey && <Button action="survey" kind="text" icon="chat" onClick={props.survey}>Khảo sát nhanh</Button>}
           <Button action="quit" kind="text" onClick={quit}>
             Kết thúc
           </Button>

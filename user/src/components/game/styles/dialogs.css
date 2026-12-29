@@ -37,6 +37,30 @@ body dialog .modal-body {
 body dialog .setting {
   padding: 12px 0;
 }
+body dialog.speech-notice {
+  width: min(92vw, 450px);
+  color: var(--marine);
+}
+.speech-notice-body {
+  overflow: auto;
+  padding: clamp(20px, 5vw, 32px);
+  text-align: center;
+}
+.speech-notice-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background: #ffe598;
+  border: 2px solid var(--marine);
+  border-radius: 50%;
+  box-shadow: 0 3px var(--marine);
+}
+.speech-notice h2 { font-size: clamp(1.25rem, 5vw, 1.55rem); }
+.speech-notice p { margin-top: 10px; line-height: 1.5; text-wrap: pretty; color: var(--muted); }
+.speech-notice-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.speech-notice-actions .btn { flex: 1 1 124px; padding-inline: 10px; }
 /* Vietnamese speech settings */
 dialog .pick-cast {
   display: flex;

@@ -9,9 +9,12 @@ import { Heading, Button } from '../Controls'
 import { formatDate } from '../model'
 import { failure } from '../loadWorkspace'
 import { Staff } from './Staff'
+import { CompletionStats } from './CompletionStats'
+import { Surveys } from './Surveys'
+import { FamilyCharts } from './charts/FamilyCharts'
 import { labels, exportSummary, type Change, type Data } from './data'
 
-const sections = { stats: 'Thống kê', users: 'Hồ sơ và xóa dữ liệu', trials: 'Lịch thử nghiệm', tickets: 'Yêu cầu', employees: 'Nhân sự', log: 'Nhật ký', billing:'Gói và giao dịch', permissions:'Phân quyền', settings:'Cấu hình', schools:'Trường và lớp' }
+const sections = { stats: 'Thống kê', surveys: 'Khảo sát và liên hệ', users: 'Hồ sơ và xóa dữ liệu', trials: 'Lịch thử nghiệm', tickets: 'Yêu cầu', employees: 'Nhân sự', log: 'Nhật ký', billing:'Gói và giao dịch', permissions:'Phân quyền', settings:'Cấu hình', schools:'Trường và lớp' }
 const states = { pending: 'Chờ xác nhận', confirmed: 'Đã xác nhận', done: 'Đã hoàn tất', cancelled: 'Đã hủy' }
 const short = (id: string) => id.length === 36 ? id.slice(0,8) : id
 function issue(error: unknown) {
@@ -52,12 +55,9 @@ export default function Operations() {
         onSelect={key => { show(key); ask('') }}/>
       {error && <p className="error" role="alert">{error} <button className="text-btn" onClick={() => { warn(''); setRetry(n => n + 1) }}>Tải lại</button></p>}
       {!data && !error && <p role="status">Đang tải…</p>}
-      {data && view === 'stats' && <>
-        <p className="meta">Tính theo hồ sơ còn lưu. Lượt chưa hoàn thành gồm cả lượt đang chơi. Trước và sau dùng bài gần nhất mỗi truyện của mỗi học sinh, ẩn tỷ lệ dưới 5 mẫu. Kết quả mô phỏng không phản ánh hành vi thực tế.</p>
-        <div className="stat-grid">{Object.entries(data.stats).map(([k,v]) => <div className="stat" key={k}>
-          <p className="meta">{k}</p><strong className="text-2xl">{v}</strong>
-        </div>)}</div>
-      </>}
+      {view === 'surveys' && <Surveys/>}
+      {view === 'stats' && <CompletionStats/>}
+      {data && view === 'stats' && <FamilyCharts stats={data.stats}/>}
       {data && view === 'employees' && <Staff employees={data.employees} change={change}/>}
       {view === 'schools' && <Schools/>}
       {view === 'permissions' && <Permissions/>}

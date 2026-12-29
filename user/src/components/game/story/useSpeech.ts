@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useEffect, useRef, useState } from 'react'
 import { playLine, prepareLine, stopLine, type PlaybackOptions } from '@/voice/player'
+import { speechNotice } from '@/voice/transport'
 import { advance, cue, type Line, type Script, type Progress } from '@shared/progress'
 
 function options(script: Script, who: number): PlaybackOptions {
@@ -17,13 +18,14 @@ export function useSpeech(script: Script, p: Progress, playing: boolean, voice: 
   const bindCaption = useCallback((node: HTMLDivElement | null) => {
     caption.current = node
   }, [])
-  const [failure, setFailure] = useState<{ key: string; message: string }>()
+  const [failure, setFailure] = useState<{ key: string; message: string; notice?: string }>()
   const [replay, repeat] = useState(0)
   const line = cue(script, p)
   const key = [p.stage, p.id, p.index, line?.who, line?.text].join('|')
   const { who, text } = line ?? {}
   const active = playing && !blocked
   const lastReplay = useRef(0)
+  const problem = active && failure?.key === key ? failure : undefined
 
   useLayoutEffect(() => {
     const manual = lastReplay.current !== replay
@@ -33,7 +35,7 @@ export function useSpeech(script: Script, p: Progress, playing: boolean, voice: 
       ...options(script, who),
       caption: manual ? null : caption.current,
       onReady: () => setFailure(undefined),
-      onError: (message) => setFailure({ key, message }),
+      onError: (message, reason) => setFailure({ key, message, notice: speechNotice(reason) }),
     })
     return stopLine
   }, [key, who, text, script, active, voice, replay])
@@ -47,8 +49,13 @@ export function useSpeech(script: Script, p: Progress, playing: boolean, voice: 
     line,
     key,
     bindCaption,
-    message: failure?.key === key ? failure.message : '',
-    echo: () => repeat((n) => n + 1),
+    notice: problem?.notice,
+    message: problem?.notice ? '' : problem?.message,
+    dismissNotice: () => setFailure(undefined),
+    echo: () => {
+      setFailure(undefined)
+      repeat((n) => n + 1)
+    },
   }
 }
 export type Speech = ReturnType<typeof useSpeech>

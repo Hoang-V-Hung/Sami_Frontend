@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { fetchSpeech, speechStatus } from './transport'
+import { configuringVoice, fetchSpeech, speechNotice, speechStatus } from './transport'
 
 const signal = new AbortController().signal
 const request = { body: '{}', headers: { 'Content-Type': 'application/json' }, document: false }
@@ -7,6 +7,17 @@ const request = { body: '{}', headers: { 'Content-Type': 'application/json' }, d
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.unstubAllEnvs()
+})
+
+it('explains disabled and unreachable speech without exposing API errors', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json({ enabled: false })).mockRejectedValueOnce(new Error())
+  vi.stubGlobal('fetch', fetch)
+  expect((await speechStatus()).message).toBe(configuringVoice)
+  expect((await speechStatus()).message).toBe(configuringVoice)
+  for (const status of [404, 408, 429, 500, 502, 503, 504]) expect(speechNotice(status)).toBe(configuringVoice)
+  expect(speechNotice('connection')).toBe(configuringVoice)
+  expect(speechNotice('device')).toContain('Thiết bị')
+  for (const status of [401, 403, 422, undefined]) expect(speechNotice(status)).toBeUndefined()
 })
 
 it('uses device speech for the standalone story without a network request', async () => {

@@ -3,6 +3,7 @@ import { Heading } from '../Controls'
 import { Icon, type IconName } from '@game/ui/Icon'
 import { roleIcon, type Status } from '../model'
 import { Row, CreateButton, type ViewProps } from './ProjectRow'
+import { CompletionStats } from '../operations/CompletionStats'
 
 function Stat({
   icon,
@@ -71,7 +72,8 @@ export function Dashboard({
       <Heading title={titles[role]} subtitle={subtitles[role]}>
         <CreateButton role={role} onCreate={onCreate} />
       </Heading>
-      <div className="stat-grid">
+      <div className={role === 'admin' ? 'stat-grid admin-stats' : 'stat-grid'}>
+        {role === 'admin' && <CompletionStats compact/>}
         <Stat
           icon="file"
           name="Kịch bản"
