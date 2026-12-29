@@ -62,9 +62,9 @@ export function Badge({ status }: { status: Status }) {
   return <span className={'chip state-' + status}>{states[status]}</span>
 }
 
-export function Fields({ value, disabled }: { value?: Project; disabled: boolean }) {
+export function Fields({ value, disabled }: { value: Project; disabled: boolean }) {
   const { data } = useResource<TopicRow[]>(staffRequest,'/topics')
-  const [topic, choose] = useState(value?.topic ?? defaultTopic)
+  const [topic, choose] = useState(value.topic ?? defaultTopic)
   return (
     <>
       <div className="form-row">
@@ -75,7 +75,7 @@ export function Fields({ value, disabled }: { value?: Project; disabled: boolean
           required
           maxLength={88}
           disabled={disabled}
-          defaultValue={value?.title}
+          defaultValue={value.title}
           placeholder="Tên kịch bản"
           onChange={(event) => event.target.setCustomValidity('')}
         />
@@ -96,12 +96,12 @@ export function Fields({ value, disabled }: { value?: Project; disabled: boolean
           required
           maxLength={1000}
           disabled={disabled}
-          defaultValue={value?.summary}
+          defaultValue={value.summary}
           placeholder="Tình huống, nhân vật và mục tiêu của câu chuyện"
           onChange={(event) => event.target.setCustomValidity('')}
         />
       </div>
-      {value && <LessonFields value={value} topic={topic} locked={disabled}/>}
+      <LessonFields value={value} topic={topic} locked={disabled} />
     </>
   )
 }

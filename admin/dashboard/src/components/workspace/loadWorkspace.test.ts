@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { listingPath, workspaceRoute } from './loadWorkspace'
-import { states, type Office, type Role } from './model'
+import { canAuthor, states, type Office, type Role } from './model'
 
 function route(role: Role, href: string) {
   const office: Office = { user: { role, name: 'SAMI' }, projects: [], reports: [] }
@@ -10,6 +10,14 @@ function route(role: Role, href: string) {
 describe('Điều hướng quản trị', () => {
   it.each(['', ...Object.keys(states)])('đồng bộ danh sách theo bộ lọc "%s"', status => {
     expect(route('editor', listingPath(status))).toMatchObject({ page: 'cms', selected: status })
+  })
+
+  it.each([
+    ['admin', true],
+    ['editor', true],
+    ['reviewer', false],
+  ] as const)('quyền mở Studio để tạo kịch bản của %s', (role, allowed) => {
+    expect(canAuthor(role)).toBe(allowed)
   })
 
   it('chỉ áp dụng trạng thái hợp lệ cho trang kịch bản', () => {

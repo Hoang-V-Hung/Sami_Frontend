@@ -71,14 +71,6 @@ export default function AdminWorkspace() {
       toast(decision ? 'Đã cập nhật đánh giá.' : 'Đã xử lý báo cáo.')
     })
   }
-  function createProject(input: Metadata) {
-    void run(async () => {
-      const created = await staffRequest<Project>('/projects', 'POST', input)
-      show(null)
-      navigate('/admin?project=' + encodeURIComponent(created.id))
-      void refresh()
-    })
-  }
   async function transition(current: Project, action: Transition, review?: Review) {
     const next = await staffRequest<Project>(projectPath(current.id) + '/' + action, 'POST', {
       revision: current.revision,
@@ -120,10 +112,7 @@ export default function AdminWorkspace() {
     })
   }
   function content({ office, page, selected, projectId }: Workspace) {
-    const create = () => {
-      if (office.user.role === 'editor') navigate('/admin/studio?new=1')
-      else show({ type: 'create' })
-    }
+    const create = () => navigate('/admin/studio?new=1')
     switch (page) {
       case 'home':
         return <Dashboard office={office} onCreate={create} />
@@ -203,7 +192,6 @@ export default function AdminWorkspace() {
           dialog={dialog}
           error={dialogError}
           busy={busy}
-          onCreate={createProject}
           onClose={() => show(null)}
           onConfirm={(action) => {
             if (project) void run(() => transition(project, action))

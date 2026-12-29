@@ -1,8 +1,25 @@
 const key = '12giay.staff'
+const rememberedKey = key + '.remembered'
+
+// Only the public ID persists here. The server also requires the matching HttpOnly cookie.
+function rememberedId() {
+  try {
+    return localStorage.getItem(rememberedKey)
+  } catch {
+    return null
+  }
+}
+
+function clearSession() {
+  if (sessionStorage.getItem(key)) sessionStorage.removeItem(key)
+  else if (rememberedId()) localStorage.removeItem(rememberedKey)
+}
 
 export function staffHeaders(): Record<string, string> {
   const token = sessionStorage.getItem(key)
-  return token ? { Authorization: 'Bearer ' + token } : {}
+  if (token) return { Authorization: 'Bearer ' + token }
+  const id = rememberedId()
+  return id ? { Authorization: 'Session ' + id } : {}
 }
 
 export async function staffRequest<T = unknown>(path: string, method = 'GET', body?: unknown): Promise<T> {
@@ -23,9 +40,33 @@ export async function staffRequest<T = unknown>(path: string, method = 'GET', bo
   return data
 }
 
-export async function loginStaff(identity: string, password: string) {
-  const { token } = await staffRequest<{ token: string }>('/login', 'POST', { identity, password })
-  sessionStorage.setItem(key, token)
+export async function resumeStaff() {
+  const id = rememberedId()
+  if (!id || sessionStorage.getItem(key)) return false
+  try {
+    await staffRequest('/me')
+    return rememberedId() === id
+  } catch (error) {
+    if (error instanceof Error && 'status' in error && error.status === 401 && rememberedId() === id) {
+      localStorage.removeItem(rememberedKey)
+    }
+    return false
+  }
+}
+
+export async function loginStaff(identity: string, password: string, remember = false) {
+  const result = await staffRequest<{ token?: string; sessionId?: string }>('/login', 'POST', {
+    identity, password, ...(remember && { remember: true }),
+  })
+  if (remember && result.sessionId) {
+    localStorage.setItem(rememberedKey, result.sessionId)
+    sessionStorage.removeItem(key)
+    if (await resumeStaff()) return
+    throw new Error('Không xác nhận được phiên. Hãy kiểm tra cookie hoặc bỏ chọn Duy trì đăng nhập.')
+  }
+  if (!result.token) throw new Error('Không nhận được phiên đăng nhập. Vui lòng thử lại.')
+  if (rememberedId()) localStorage.removeItem(rememberedKey)
+  sessionStorage.setItem(key, result.token)
 }
 
 export async function logoutStaff() {
@@ -35,11 +76,11 @@ export async function logoutStaff() {
     // An expired session is already signed out. Keep the token for retries on network errors.
     if (!(error instanceof Error && 'status' in error && error.status === 401)) throw error
   }
-  sessionStorage.removeItem(key)
+  clearSession()
 }
 
 export function signInAgain() {
-  sessionStorage.removeItem(key)
+  clearSession()
   const next = location.pathname + location.search
   location.replace('/signin?next=' + encodeURIComponent(next))
 }

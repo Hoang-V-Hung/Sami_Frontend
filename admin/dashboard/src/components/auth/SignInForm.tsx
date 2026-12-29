@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useTheme } from '@/context/ThemeContext'
-import { loginStaff } from '@/lib/staff'
+import { loginStaff, resumeStaff } from '@/lib/staff'
 
 const labelClass = 'mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300'
 const fieldClass =
@@ -26,6 +26,14 @@ export default function SignInForm() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  useEffect(() => {
+    let active = true
+    void resumeStaff().then(valid => {
+      if (active && valid) window.location.replace(returnPath())
+    })
+    return () => { active = false }
+  }, [])
+
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (loading) return
@@ -33,7 +41,7 @@ export default function SignInForm() {
     setError('')
     setLoading(true)
     try {
-      await loginStaff(String(fields.get('identity') ?? '').trim(), String(fields.get('pass') ?? ''))
+      await loginStaff(String(fields.get('identity') ?? '').trim(), String(fields.get('pass') ?? ''), fields.has('remember'))
       window.location.replace(returnPath())
     } catch (cause) {
       setError(
@@ -154,6 +162,17 @@ export default function SignInForm() {
               </button>
             </div>
           </div>
+          <label className="flex cursor-pointer items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
+            <input
+              type="checkbox"
+              name="remember"
+              disabled={loading}
+              className="mt-0.5 size-4 shrink-0 cursor-pointer rounded accent-brand-500 focus-visible:outline-brand-500"
+            />
+            <span>
+              <span className="block font-medium">Duy trì đăng nhập</span>
+            </span>
+          </label>
           <button
             type="submit"
             disabled={loading}

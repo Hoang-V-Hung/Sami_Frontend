@@ -9,6 +9,7 @@ import { validate } from '@shared/branches'
 import { Icon } from '@game/ui/Icon'
 import { Badge, Heading, Button, Fields } from './Controls'
 import {
+  canAuthor,
   checks,
   menu,
   readMetadata,
@@ -52,7 +53,7 @@ export default function ProjectDetail({
   const checklist = useRef<HTMLElement>(null)
   const note = useRef<HTMLTextAreaElement>(null)
   const issues = useMemo(() => validate(p.doc), [p.doc])
-  const edit = role !== 'reviewer' && ['draft', 'changes'].includes(p.status)
+  const edit = canAuthor(role) && ['draft', 'changes'].includes(p.status)
   const review = role === 'reviewer' && p.status === 'review'
   const publish = role === 'admin' && p.status === 'approved'
   const recall = role === 'admin' && p.status === 'published'
@@ -237,7 +238,7 @@ export default function ProjectDetail({
               </>
             )}
           </section>
-          {role !== 'reviewer' && <VersionTools project={p} busy={busy}/>}
+          {canAuthor(role) && <VersionTools project={p} busy={busy}/>}
           <Timeline history={p.history} />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { setVoiceSession } from '@/voice/player'
 import { staffRequest, staffHeaders, signInAgain } from '@/lib/staff'
-import type { Office } from '@/components/workspace/model'
+import { canAuthor, type Office } from '@/components/workspace/model'
 import { newDocument } from '@shared/document'
 import { loadDraft, type Initial } from './data/storage'
 import { loadProject, projectError } from './data/project'
@@ -15,7 +15,7 @@ export async function initStudio(root: HTMLElement, signal: AbortSignal, router:
   try {
     const office = await staffRequest<Office>('')
     if (signal.aborted) return
-    if (office.user.role === 'reviewer')
+    if (!canAuthor(office.user.role))
       throw new Error('Chỉ biên tập viên và quản trị viên được chỉnh sửa kịch bản.')
     if (projectId) initial = await loadProject(projectId, staffRequest, office)
     else if (params.get('new') === '1') initial = { doc: newDocument('Kịch bản mới'), status: 'new' }

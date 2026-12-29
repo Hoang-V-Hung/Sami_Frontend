@@ -1,4 +1,4 @@
-import type { Office, Project } from '@/components/workspace/model'
+import { canAuthor, type Office, type Project } from '@/components/workspace/model'
 import type { StudioDoc } from '@shared/model'
 import type { staffRequest } from '@/lib/staff'
 import { valid } from '@shared/schema'
@@ -32,7 +32,7 @@ export async function loadProject(id: string, request: typeof staffRequest, offi
   if (!/^[\w-]+$/.test(id)) throw Error('Đường dẫn kịch bản không hợp lệ.')
   const path = '/projects/' + encodeURIComponent(id)
   const { user } = office ?? await request<Office>('')
-  if (!['editor', 'admin'].includes(user?.role)) {
+  if (!canAuthor(user?.role)) {
     throw Error('Chỉ biên tập viên và quản trị viên được chỉnh sửa kịch bản.')
   }
   const record = await request<Project>(path)

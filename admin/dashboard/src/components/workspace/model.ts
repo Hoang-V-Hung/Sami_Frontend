@@ -37,7 +37,7 @@ export const confirmations = {
 export type Role = keyof typeof menu
 export type Status = Stage
 export type Page = 'home' | 'cms' | 'backlog' | 'support' | 'operations'
-export type Metadata = StoryInfo & { template?: string }
+export type Metadata = StoryInfo
 export type Review = { note: string; checks: boolean[] }
 export type EditAction = 'studio' | 'preview' | 'submit' | 'save'
 export type Office = { user: { role: Role; identity?: string; name: string }; projects: ProjectRow[]; reports: Report[] }
@@ -45,8 +45,12 @@ export type Confirmation = keyof typeof confirmations
 export type Transition = keyof typeof messages
 export type Modal =
   | { type: 'error'; message: string; reload: boolean }
-  | { type: 'create' }
   | { type: 'confirmation'; action: Confirmation }
+
+export function canAuthor(role: Role) {
+  return role === 'editor' || role === 'admin'
+}
+
 export function readMetadata(form: HTMLFormElement): Metadata | null {
   const title = form.elements.namedItem('title') as HTMLInputElement
   const summary = form.elements.namedItem('summary') as HTMLTextAreaElement

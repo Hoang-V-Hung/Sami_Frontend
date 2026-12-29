@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { loginStaff, logoutStaff, staffHeaders, staffRequest } from './staff'
+import { loginStaff, logoutStaff, resumeStaff, staffHeaders, staffRequest } from './staff'
 
 const request = vi.fn<typeof fetch>()
 
@@ -9,6 +9,12 @@ beforeEach(() => {
     getItem: (key: string) => store.get(key) ?? null,
     setItem: (key: string, value: string) => store.set(key, value),
     removeItem: (key: string) => store.delete(key),
+  })
+  const persistent = new Map<string, string>()
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => persistent.get(key) ?? null,
+    setItem: (key: string, value: string) => persistent.set(key, value),
+    removeItem: (key: string) => persistent.delete(key),
   })
   vi.stubGlobal('fetch', request)
 })
@@ -41,6 +47,32 @@ describe('Cổng nhân sự', () => {
         cache: 'no-store',
       }),
     )
+  })
+
+  it('chỉ nhớ mã công khai khi người dùng chọn duy trì đăng nhập', async () => {
+    request.mockResolvedValueOnce(Response.json({ sessionId: 'public-id' }))
+      .mockResolvedValueOnce(Response.json({ role: 'admin' }))
+    await loginStaff('quantri', 'demo', true)
+    expect(JSON.parse(String(request.mock.calls[0][1]?.body))).toEqual({
+      identity: 'quantri', password: 'demo', remember: true,
+    })
+    expect(sessionStorage.getItem('12giay.staff')).toBeNull()
+    expect(localStorage.getItem('12giay.staff.remembered')).toBe('public-id')
+    expect(staffHeaders()).toEqual({ Authorization: 'Session public-id' })
+    request.mockResolvedValueOnce(Response.json({ ok: true }))
+    await logoutStaff()
+    expect(staffHeaders()).toEqual({})
+    expect(await resumeStaff()).toBe(false)
+  })
+
+  it('xóa mã đã hết hạn và giữ mã khi mất mạng', async () => {
+    localStorage.setItem('12giay.staff.remembered', 'old')
+    request.mockRejectedValueOnce(new TypeError('offline'))
+    expect(await resumeStaff()).toBe(false)
+    expect(staffHeaders()).toEqual({ Authorization: 'Session old' })
+    request.mockResolvedValueOnce(Response.json({ error: 'expired' }, { status: 401 }))
+    expect(await resumeStaff()).toBe(false)
+    expect(staffHeaders()).toEqual({})
   })
 
   it('không cấp quyền nếu sai mật khẩu', async () => {

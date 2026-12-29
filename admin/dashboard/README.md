@@ -22,13 +22,13 @@ Xem [hướng dẫn kiểm tra năm vai trò](../../../be/docs/local.md) để t
 
 ## Ba tài khoản trên một cổng
 
-Khi chạy cục bộ, mật khẩu mặc định là `12giay-demo` nếu BE chưa cấu hình mật khẩu riêng cho vai trò. Để đổi tài khoản, mở menu góc phải và chọn **Đăng xuất**. Token nằm trong `sessionStorage` của từng thẻ trình duyệt. Phiên nhân sự lưu tại PostgreSQL và hết hiệu lực sau tối đa 8 giờ hoặc khi bị thu hồi.
+Khi chạy cục bộ, mật khẩu mặc định là `12giay-demo` nếu BE chưa cấu hình mật khẩu riêng cho vai trò. Để đổi tài khoản, mở menu góc phải và chọn **Đăng xuất**. Mặc định phiên chỉ dùng trong thẻ đang mở. Chọn **Duy trì đăng nhập** trên máy cá nhân để dùng lại phiên sau khi đóng tab hoặc trình duyệt. Trình duyệt giữ mã phiên bí mật trong cookie HttpOnly, chỉ lưu mã đối chiếu công khai vào `localStorage`. Ứng dụng không lưu mật khẩu. Phiên nhân sự lưu tại PostgreSQL và hết hiệu lực sau tối đa 8 giờ hoặc khi bị thu hồi.
 
 | Tài khoản | Phạm vi công việc |
 | --- | --- |
 | `bientap` | Tạo kịch bản, sửa lời thoại và các nhánh trong Studio, gửi duyệt và tiếp nhận nhận xét |
 | `kiemduyet` | Đọc, xem thử bản gửi duyệt, đề nghị chỉnh sửa hoặc duyệt sau khi hoàn thành sáu tiêu chí |
-| `quantri` | Quản lý bản nháp, xuất bản phiên bản đã thẩm định, thu hồi, quản lý nhân sự, hỗ trợ và vận hành |
+| `quantri` | Tạo, chỉnh sửa và gửi duyệt kịch bản trong Studio, xuất bản phiên bản đã thẩm định, thu hồi, quản lý nhân sự, hỗ trợ và vận hành |
 
 Truyện xuất bản hiện ở cả **Chơi ngay** và **Thư viện**. Biên tập viên chọn chủ đề ở **Thông tin kịch bản**. Thư viện lấy ảnh bìa theo bối cảnh đầu tiên. Truyện cũ chưa chọn chủ đề được xếp vào **Tình bạn**.
 
@@ -38,13 +38,13 @@ Sau khi chạy migration, danh sách kịch bản trên DB mới sẽ trống. C
 
 ### Thử một vòng xuất bản
 
-1. Đăng nhập bằng `bientap`. Từ **Tổng quan** hoặc **Kịch bản**, chọn **Tạo kịch bản mới** để mở Studio. Soạn cảnh, chọn **Lưu bản nháp** rồi nhập tên, chủ đề và tóm tắt. Kiểm tra các nhánh và chọn **Gửi duyệt**.
+1. Đăng nhập bằng `bientap` hoặc `quantri`. Từ **Tổng quan** hoặc danh sách kịch bản, chọn **Tạo kịch bản mới** để mở Studio. Soạn cảnh, chọn **Lưu bản nháp** rồi nhập tên, chủ đề và tóm tắt. Kiểm tra các nhánh và chọn **Gửi duyệt**.
 2. Dùng `kiemduyet`, mở kịch bản đang chờ, chọn **Xem trước**. Gửi nhận xét nếu cần sửa. Khi nhận lại bản sửa, kiểm tra đủ sáu tiêu chí rồi duyệt.
 3. Dùng `quantri` để xuất bản. Kiểm tra trạng thái **Đã xuất bản** trên trang kịch bản. Sau thu hồi, chọn **Mở lại để sửa**, gửi kiểm duyệt và duyệt lại trước khi xuất bản.
 
 ## Vận hành gia đình
 
-- Trong **Tạo kịch bản**, chọn mẫu để tạo ngay một bản nháp. Trong **Mục tiêu, lưu ý và bài luyện tập**, kiểm tra độ tuổi, thời lượng, mục tiêu, cảnh báo, câu hỏi và giải thích. Mẫu theo chủ đề là gợi ý ban đầu. Mỗi truyện cần được chuyên gia kiểm tra trước khi đưa vào sử dụng.
+- Chọn **Tạo kịch bản mới → Dùng mẫu** để tạo ngay một bản nháp. Trong **Mục tiêu, lưu ý và bài luyện tập**, kiểm tra độ tuổi, thời lượng, mục tiêu, cảnh báo, câu hỏi và giải thích. Mẫu theo chủ đề là gợi ý ban đầu. Mỗi truyện cần được chuyên gia kiểm tra trước khi đưa vào sử dụng.
 - **Báo cáo hỗ trợ** hiện lý do và mã truyện khi có. Kiểm duyệt viên xem báo cáo an toàn. Quản trị viên có thể mở dự án liên quan, thu hồi và xác nhận đã xử lý.
 - **Gia đình và vận hành** chỉ dành cho quản trị viên. Tra cứu bằng mã hồ sơ. Chỉ xử lý xóa khi đã có yêu cầu. Xóa phụ huynh sẽ xóa cả các hồ sơ con. Nhật ký giữ mã và thời điểm xử lý.
 - **Nhân sự** quản lý các tài khoản bổ sung với ba nhóm quyền định sẵn. Thay đổi quyền hoặc khóa tài khoản sẽ thu hồi phiên hiện hành. Ba tài khoản gốc cấu hình ở máy chủ.

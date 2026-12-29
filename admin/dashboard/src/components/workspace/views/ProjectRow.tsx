@@ -2,7 +2,7 @@ import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { defaultTopic, topicName } from '@shared/topics'
 import { Badge, Button } from '../Controls'
 import { Icon } from '@game/ui/Icon'
-import { formatDate, type Office, type Role, type ProjectRow } from '../model'
+import { canAuthor, formatDate, type Office, type Role, type ProjectRow } from '../model'
 
 export function Row({ item }: { item: ProjectRow }) {
   const color = item.status === 'changes' ? 'pink' : item.status === 'published' ? 'green' : 'blue'
@@ -24,9 +24,10 @@ export function Row({ item }: { item: ProjectRow }) {
 
 export type ViewProps = { office: Office; onCreate: () => void }
 export function CreateButton({ role, onCreate }: { role: Role; onCreate: () => void }) {
-  return role === 'reviewer' ? null : (
+  if (!canAuthor(role)) return null
+  return (
     <Button action="new" icon="edit" onClick={onCreate}>
-      {role === 'editor' ? 'Tạo kịch bản mới' : 'Tạo kịch bản'}
+      Tạo kịch bản mới
     </Button>
   )
 }
