@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import dynamic from 'next/dynamic'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { advance, chapter, current, switchRole, type Script } from '@shared/progress'
 import { useSpeech } from './story/useSpeech'
 import { Roles } from './story/Choices'
@@ -18,7 +17,7 @@ import { SettingsDialog } from './ui/Settings'
 import type { Preferences } from './ui/useSettings'
 import { Icon } from './ui/Icon'
 
-const StorySurvey = dynamic(() => import('./story/StorySurvey'), { loading: () => null })
+const StorySurvey = lazy(() => import('./story/StorySurvey'))
 
 interface Props {
   source: Script
@@ -137,8 +136,10 @@ export function Player({ source, prefs, quit, card, child, send }: Props) {
           child={!!child} help={() => open('help')} />
       )}
       {completion && completion.id !== dismissed && !surveySent && screen === 'story' && !modal && !prefs.open && (
-        <StorySurvey run={completion} title={card.title} child={!!child}
-          close={() => dismiss(completion.id)} sent={() => submit(completion.id)} />
+        <Suspense fallback={null}>
+          <StorySurvey run={completion} title={card.title} child={!!child}
+            close={() => dismiss(completion.id)} sent={() => submit(completion.id)} />
+        </Suspense>
       )}
       {speech.notice && !completion && (
         <SpeechNotice message={speech.notice} retry={speech.echo} close={() => {
