@@ -3,6 +3,8 @@
 @import './styles/lists.css';
 @import './styles/statistics.css';
 @import './styles/controls.css';
+@import './styles/overview.css';
+@import './styles/records.css';
 @import './styles/review.css';
 @import './styles/dialogs.css';
 @import './styles/responsive.css';

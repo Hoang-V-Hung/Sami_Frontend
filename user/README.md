@@ -45,14 +45,15 @@ Trong `src/components/game`, thư mục `library` phụ trách tìm và mở tru
 
 ## Chơi thử
 
-- Cả khi phát triển và triển khai, **Chơi ngay** và **Thư viện** chỉ hiển thị dự án từ `/api/published`. Trình chơi và hướng dẫn phụ huynh lấy nội dung từ `/api/published/:id`.
+- Cả khi phát triển và triển khai, **Chọn câu chuyện** và **Thư viện** chỉ hiển thị dự án từ `/api/published`. Trình chơi và hướng dẫn phụ huynh lấy nội dung từ `/api/published/:id`.
 - Xem [hướng dẫn local](../../be/docs/local.md) để chạy với bộ ba truyện thử. Để phát hành truyện mẫu thủ công, biên tập viên chọn **Tạo kịch bản → Dùng mẫu** trong quản trị rồi gửi kiểm duyệt. Sau khi kiểm duyệt viên phê duyệt, quản trị viên chọn **Xuất bản**.
 - Với truyện nhiều chương như **Gọi tên cảm xúc** hoặc **Lắng nghe để hiểu**, chọn Minh hoặc An sau phần mở đầu. Dùng **Xem phía** để nghe suy nghĩ của bạn kia rồi sang chương tiếp theo.
 - **Thư viện** cho phép tìm không dấu, lọc chủ đề, tuổi, yêu thích và trạng thái. Hồ sơ học sinh chỉ hiển thị truyện đúng tuổi. Khi đổi phiên bản truyện, lượt cũ không được dùng để nối cảnh mới.
 - Chọn **Đăng nhập → Đăng ký phụ huynh**, lưu mã khôi phục, vào **Hồ sơ con → Thêm hồ sơ con**, tạo biệt danh và mật khẩu khác phụ huynh. Đăng xuất rồi đăng nhập bằng tài khoản con. Có thể dùng hai cửa sổ trình duyệt độc lập để thử hai vai.
 - Trong **Hành trình**, con xem tiến độ và luyện tập. Khi đăng nhập học sinh, API lưu đường đi qua các cảnh để khôi phục, cùng kết quả bài tập. Suy ngẫm tự nguyện chỉ ở trong màn hình hiện tại. Khi mất mạng, dùng **Chưa lưu → Thử lại** trước khi thoát.
 - **Hồ sơ và riêng tư** cho phép bật chia sẻ tiến độ, dừng tham gia và yêu cầu xóa. Phụ huynh không nhận đáp án, đường đi hoặc điểm cá nhân. Tài khoản phụ huynh chơi chung và khách không lưu tiến độ.
-- **Thông tin cho phụ huynh** có câu hỏi dùng ngay cả khi chưa có tài khoản. Phụ huynh đăng nhập có thể ghi nhận hoạt động, chọn lịch thử, đề xuất truyện, xem phản hồi và bật nhắc trong ứng dụng. Hãy dùng dữ liệu giả khi thử.
+- Trang `/` mở giới thiệu khi chưa có phiên. **Chơi ngay** mở đăng nhập. Sau đăng nhập, nút **Chọn câu chuyện** mở danh sách đã phát hành. Khách có thể chọn **Chơi không cần tài khoản** sau đó mời phụ huynh xác nhận. Lượt khách chỉ gửi mã lượt ngẫu nhiên, mã truyện và phiên bản khi kết thúc, không gửi lựa chọn hoặc khảo sát.
+- **Góc bố mẹ** có câu hỏi dùng ngay cả khi chưa có tài khoản. Phụ huynh đăng nhập có thể ghi nhận hoạt động, chọn lịch thử, đề xuất truyện, xem phản hồi và bật nhắc trong ứng dụng. Hãy dùng dữ liệu giả khi thử.
 
 ## Mã nguồn
 

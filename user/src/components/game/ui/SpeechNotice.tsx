@@ -12,12 +12,12 @@ export function SpeechNotice({ message, close, retry }: Props) {
     <Dialog className="speech-notice" labelledBy="speech-notice-title" close={close}>
       <div className="speech-notice-body">
         <span className="speech-notice-icon"><Icon name="muted" size={32}/></span>
-        <h2 id="speech-notice-title">Giọng đọc chưa sẵn sàng</h2>
+        <h2 id="speech-notice-title">Chưa phát được giọng đọc</h2>
         <p>{message}</p>
-        {retry && <p>Chọn <strong>Đọc tiếp</strong> để tạm tắt giọng đọc. Bạn có thể bật lại bằng nút loa trên màn hình.</p>}
+        {retry && <p>Bạn vẫn có thể đọc từ cảnh hiện tại. Khi muốn nghe lại, hãy bật nút loa.</p>}
         <div className="speech-notice-actions">
-          <Button action="voice-continue" icon={retry ? 'book' : 'check'} onClick={close}>
-            {retry ? 'Đọc tiếp' : 'Đã hiểu'}
+          <Button action="voice-continue" kind="gold" icon={retry ? 'book' : 'check'} onClick={close}>
+            {retry ? 'Đọc bằng chữ' : 'Đã hiểu'}
           </Button>
           {retry && <Button action="voice-retry" icon="sound" kind="outline" onClick={retry}>Thử lại</Button>}
         </div>

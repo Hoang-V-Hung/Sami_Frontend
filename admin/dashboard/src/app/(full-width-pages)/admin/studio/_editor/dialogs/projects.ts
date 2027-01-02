@@ -138,12 +138,16 @@ export function submitDraft(ctx: Editor) {
   const project = ctx.staff
   if (!project) return
   if (validate(ctx.doc).length) return verify(ctx)
-  modal(ctx, 'Gửi kiểm duyệt', `<p><strong>${esc(ctx.doc.title)}</strong> · ${ctx.doc.scenes.length} cảnh</p>
-    <p>Bạn sẽ tạm dừng chỉnh sửa trong khi kiểm duyệt viên xem kịch bản. Truyện chỉ hiển thị cho người chơi sau khi quản trị viên xuất bản.</p>
+  modal(ctx, 'Kiểm tra và gửi duyệt', `<p><strong>${esc(ctx.doc.title)}</strong> · ${ctx.doc.scenes.length} cảnh</p>
+    <p>Đã kiểm tra liên kết cảnh. Có ${ctx.doc.scenes.filter(s => s.caution).length} cảnh kèm lưu ý và ${ctx.doc.guide.filter(t => t.trim()).length} gợi ý cho gia đình.</p>
+    <p>Bản lưu mới nhất sẽ được khóa để thẩm định tâm lý và pháp lý. Chỉ quản trị viên có thể xuất bản sau khi đủ hai phiếu.</p>
+    <label class="field">Ghi chú gửi duyệt<textarea id="submit-note" rows="3" maxlength="2000" placeholder="Cảnh hoặc lựa chọn cần xem kỹ"></textarea></label>
     <p role="alert"></p>`, cancel() + btn('admin', 'book', 'Xem học liệu', 'border') +
     btn('confirm-submit', 'next', 'Xác nhận gửi', 'purple'), 'send-script')
   ctx.$('[data-do="confirm-submit"]').onclick = () => run(ctx, async () => {
-    await staffRequest('/projects/' + encodeURIComponent(project.id) + '/submit', 'POST', { revision: project.revision })
+    await staffRequest('/projects/' + encodeURIComponent(project.id) + '/submit', 'POST', {
+      revision: project.revision, note: ctx.$<HTMLTextAreaElement>('#submit-note').value.trim(),
+    })
     return ctx.adminUrl
   })
 }

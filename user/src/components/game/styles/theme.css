@@ -16,6 +16,8 @@
   --game-heading: clamp(var(--sami-text-2xl), 1.75vw, var(--sami-text-3xl));
   --game-title: clamp(var(--sami-text-3xl), 2.65vw, var(--sami-text-5xl));
   --marine: #092e49;
+  --gold: linear-gradient(#ffef9b, #ffc62b);
+  --lift: 0 3px 0 var(--marine);
   --sky: #d9f3fe;
   --paper: #fffdf3;
 }
@@ -33,6 +35,10 @@ body {
   --bg: #eff6f5;
   --focus: #b34209;
 }
+.sami-mark, .sami-mark span { display: flex; align-items: center; }
+.sami-mark { font-size: clamp(var(--sami-text-xl),2.2vw,var(--sami-text-4xl)); font-weight: 900; color: var(--marine); gap: .24em; }
+.sami-mark span { width: 1.35em; aspect-ratio: 1; justify-content: center; border-radius: 50%; background: var(--marine); color: white; }
+.sami-mark svg { width: 60%; height: 60%; }
 body h1,
 body h2 {
   font-weight: 800;
@@ -59,6 +65,15 @@ body .btn.outline {
   border-color: #91aeae;
   color: var(--marine);
 }
+body .btn.gold {
+  color: var(--marine);
+  background: var(--gold);
+  border: 2px solid var(--marine);
+  box-shadow: inset 0 -4px #f39c12, inset 0 2px #fff9c8, var(--lift);
+  font-weight: 800;
+}
+body .btn.gold:hover:enabled { filter: brightness(1.04); }
+body .btn.gold:active:enabled { transform: translateY(2px); box-shadow: inset 0 -2px #f39c12; }
 body .btn:disabled {
   opacity: 1;
   background: #e3e8e9;

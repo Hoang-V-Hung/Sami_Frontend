@@ -9,9 +9,8 @@ export function FamilyGuide({ card, prompts, send }: { card: StoryCard; prompts:
   const [done, finish] = useState(false)
   const [busy, wait] = useState(false)
   return <div className="family-form guide-copy">
-    <p>{card.description}</p>
     <h3>5 phút cùng con</h3>
-    {['Mở lời · 1 phút', 'Lắng nghe · 2 phút', 'Cùng thử · 2 phút'].map((t, i) =>
+    {['Mở lời · 1 phút', 'Lắng nghe · 2 phút', 'Kết nối · 2 phút'].map((t, i) =>
       <div className="guide-step" key={t}><span className="step-num">{i + 1}</span>
         <div><strong>{t}</strong><p>{prompts[i]}</p>{i === 2 && <p>{(card.education ?? lessons[card.topic] ?? lessons.friendship).exercise}</p>}</div>
       </div>)}

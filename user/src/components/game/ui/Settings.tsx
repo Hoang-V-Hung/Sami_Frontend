@@ -21,6 +21,7 @@ export function SettingsDialog({
   onApply?: (cast: Casting) => void
 }) {
   const [choice, setChoice] = useState(() => casting ?? preferences())
+  const [draft, change] = useState(prefs.values)
   const status = useSpeechInfo()
   const [notice, setNotice] = useState<string>()
   const close = () => prefs.show(false)
@@ -28,9 +29,9 @@ export function SettingsDialog({
   function option(key: keyof Settings) {
     return (
       <div className="setting" key={key}>
-        <b>{labels[key]}</b>
-        <Switch label={labels[key]} checked={prefs.values[key]} action={'game-' + key}
-          onChange={() => prefs.toggle(key)}/>
+        <b><Icon name={({voice:'sound', sound:'play', print:'chat',type:'book',calm:'eye'} as const)[key]}/>{labels[key]}</b>
+        <Switch label={labels[key]} checked={draft[key]} action={'game-' + key}
+          onChange={value => change(prev => ({ ...prev, [key]: value }))}/>
       </div>
     )
   }
@@ -64,9 +65,11 @@ export function SettingsDialog({
       {option('sound')}
       {option('type')}
       {option('calm')}
-      <Button action="dismiss" icon="check" onClick={close}>
-        Xong
-      </Button>
+      <div className="actions"><Button kind="outline" onClick={close}>Hủy</Button>
+        <Button action="dismiss" kind="gold" onClick={() => {
+          for (const k of Object.keys(draft) as (keyof Settings)[]) if (draft[k] !== prefs.values[k]) prefs.toggle(k)
+          close()
+        }}>Áp dụng</Button></div>
     </Modal>
   )
 }

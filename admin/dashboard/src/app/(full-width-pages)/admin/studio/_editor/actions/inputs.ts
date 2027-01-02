@@ -29,6 +29,10 @@ export function bindInputs(ctx: Editor) {
     }
     if (kind === 'word') s.lines[+index].text = el.value
     if (kind === 'question') s.question = el.value
+    if (kind === 'caution') {
+      if (el.value.trim()) s.caution = el.value.trim()
+      else delete s.caution
+    }
     if (kind === 'answer') s.options[+index].text = el.value
     if (kind === 'range') {
       ctx.doc.art ??= editableArt(ctx.doc)

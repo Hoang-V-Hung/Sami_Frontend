@@ -1,4 +1,7 @@
-import { DecisionHistory } from './DecisionHistory'
+import { Learning } from './Learning'
+import { Companion } from './Companion'
+import { StoryArt } from '../library/StoryTile'
+import type { usePublished } from '../library/usePublished'
 import { SectionNav } from '../ui/SectionNav'
 import dynamic from 'next/dynamic'
 import { defaults, type Features } from '@shared/services'
@@ -6,115 +9,39 @@ import { request } from '../../../lib/api/game'
 import { Notices } from './Notices'
 import { Achievements } from './Achievements'
 import { useState, useEffect } from 'react'
-import { topicName, type Topic } from '@shared/topics'
-import type { Household, ChildView, ParentView } from '@shared/family'
-import { coverStyle, filterStories, topicOptions, type StoryCard } from '../library/stories'
-import { lessons } from '@shared/lessons'
-import { Button, Modal, StoryToolbar } from '../ui/Controls'
-import { Icon } from '../ui/Icon'
+import type { Household } from '@shared/family'
+import type { StoryCard } from '../library/stories'
+import { Button } from '../ui/Controls'
+import { SamiMark } from '../ui/SamiMark'
+import { Icon, type IconName } from '../ui/Icon'
 import { pictures, type Update } from './useFamily'
-import { FAQ, Support } from './Support'
+import { Support } from './Support'
 import { Children } from './Children'
 import { Pilot, Profile } from './Preferences'
 import { FamilyGuide } from './Guide'
 
 interface Props {
   account?: Household
+  shelf: ReturnType<typeof usePublished>
+  library: () => void
   cards: StoryCard[]
   send: Update
   close: () => void
   logout: () => void
-  login: () => void
+  profile: () => void
   start: (card: StoryCard) => void
   prompts: (card: StoryCard) => Promise<string[]>
+}
+
+const familyIcons: Record<string, IconName> = {
+  overview: 'home', children: 'user', achievements: 'star', trial: 'clock',
+  plans: 'heart', classes: 'book', settings: 'lock', help: 'help',
 }
 
 const Classes = dynamic(() => import('./Classes'))
 const Plans = dynamic(() => import('./Plans'))
 
-function Learning({ child, cards, start, send }: { send: Update; child: ChildView; cards: StoryCard[]; start: Props['start'] }) {
-  const ordered = [...child.journeys].sort((a,b) => b.at.localeCompare(a.at))
-  const started = new Set(ordered.map(j => j.story))
-  const route = cards.filter(c => !started.has(c.id) && (!c.education?.unlockAfter || ordered.filter(j => j.completed).length >= c.education.unlockAfter))
-  const next = cards.find(c => c.id === child.suggestion) ?? route[0]
-  return <>
-    <div className="family-note">
-      <strong>{ordered.filter(j => j.completed).length} truyện đã hoàn thành · {ordered.filter(j => j.active).length} đang chơi · {ordered.filter(j => j.total).length} bài đã luyện</strong>
-      {!child.demo && <p>Chỉ bạn xem được các lựa chọn và kết quả luyện tập. {child.shared ? 'Bạn đang chia sẻ tiến độ.' : 'Tiến độ đang được giữ riêng.'}</p>}
-    </div>
-    {child.notifications && <Notices account={child} cards={cards} send={send}/>}
-    {next && <section className="family-unit"><div className="kicker">{next.id === child.suggestion ? 'Bố mẹ gợi ý' : 'Thử tiếp theo'}</div>
-      <h3>{next.title}</h3><p>{(next.education ?? lessons[next.topic] ?? lessons.friendship).goal}</p><Button onClick={() => start(next)}>Khám phá</Button></section>}
-    {route.length > 1 && <details className="family-unit"><summary>Lộ trình gợi ý</summary>
-      {route.map((card,i) => <button key={card.id} className="guide-link" onClick={() => start(card)}>
-        <span className="step-num">{i+1}</span><span><strong>{card.title}</strong><small>{(card.education ?? lessons[card.topic] ?? lessons.friendship).goal}</small></span>
-        <Icon name="play"/>
-      </button>)}</details>}
-    {ordered.map(j => {
-      const card = cards.find(c => c.id === j.story)
-      return <section key={j.story} className="family-unit">
-        <div className="kicker">{card?.topicTitle ?? topicName(j.topic)} · {new Date(j.at).toLocaleDateString('vi-VN')}</div>
-        <h3>{j.title}</h3><p>{j.active ? 'Đang chơi' : 'Đã hoàn thành'}{j.score !== undefined && ' · Luyện tập ' + j.score + '/' + j.total}</p>
-        <p>{j.total && j.score !== j.total ? 'Cùng ôn lại' : 'Mục tiêu'} · {(card?.education ?? lessons[j.topic] ?? lessons.friendship).goal}</p>
-        {card && <DecisionHistory key={j.attempt} card={card} journey={j}/>}
-        {card ? <Button onClick={() => start(card)}>{j.active && j.revision === card.revision ? 'Chơi tiếp' : 'Chơi lại'}</Button> : <p>Truyện hiện chưa sẵn sàng.</p>}
-      </section>
-    })}
-  </>
-}
-
-function Companion({ parent, cards, send, open }: { parent?: ParentView; cards: StoryCard[]; send: Update; open: (story: StoryCard) => void }) {
-  const [query, search] = useState('')
-  const [topic, filter] = useState<Topic | 'all'>(parent?.interest ?? 'all')
-  const [clock, tick] = useState(() => new Date().toTimeString().slice(0,5))
-  useEffect(() => {
-    const id = window.setInterval(() => tick(new Date().toTimeString().slice(0,5)), 60000)
-    return () => clearInterval(id)
-  }, [])
-  const [onlySaved, toggle] = useState(false)
-  const matches = filterStories(cards, topic, query).filter(c => !onlySaved || parent?.saved.includes(c.id))
-  const reminders = parent?.notifications && parent.reminder && clock >= parent.reminder
-  return <>
-    {parent ? <>
-      {parent.notifications && <Notices account={parent} cards={cards} send={send}/>}
-      {reminders && <p className="family-note">Nếu cả nhà sẵn sàng, hãy dành 5 phút bên nhau hôm nay.</p>}
-      <p>{parent.children.length} hồ sơ con · {parent.activities.filter(a => a.discussed).length} lần trò chuyện</p>
-      {parent.children.map(child => {
-        const invite = cards.find(c => c.id === child.invited)
-        return <div key={child.id} className="family-note">
-          <strong>{child.name}</strong>
-          <p>{!child.consent ? 'Đã dừng tham gia' : child.history ? child.history.filter(j => j.completed).length + ' truyện đã hoàn thành' : 'Con đang giữ riêng tiến độ.'}</p>
-          {invite && <Button kind="outline" onClick={() => open(invite)}>Con mời trò chuyện · {invite.title}</Button>}
-        </div>
-      })}
-    </> : <p>Dấu Chân giúp trẻ 10–15 tuổi thử nhiều cách ứng xử ở trường. Chọn một câu chuyện để cùng con trò chuyện ngay, kể cả khi con chưa chơi.</p>}
-    <h3>Hôm nay, bạn muốn cùng con nói về điều gì?</h3>
-    <div className="family-inline">
-      <select aria-label="Chủ đề quan tâm" value={topic} onChange={e => {
-        const t = e.target.value as typeof topic
-        filter(t)
-        if (parent && t !== 'all') void send({ action: 'interest', topic: t })
-      }}><option value="all">Tất cả chủ đề</option>
-        {Object.entries(topicOptions(cards)).map(([key, text]) => <option value={key} key={key}>{text}</option>)}
-      </select>
-      {parent && <button type="button" className="btn outline" aria-pressed={onlySaved} onClick={() => toggle(!onlySaved)}>{onlySaved ? 'Xem tất cả' : 'Đã lưu · ' + parent.saved.length}</button>}
-      <input type="search" aria-label="Tìm hướng dẫn" placeholder="Tìm hướng dẫn" value={query} onChange={e => search(e.target.value)}/>
-    </div>
-    {matches.map(c => <button key={c.id} className="guide-link" onClick={() => open(c)}>
-      <span className={'story-art art-' + c.cover} style={coverStyle(c)}/><span><strong>{c.title}</strong><small>{c.topicTitle ?? topicName(c.topic)} · Gợi ý 5 phút</small></span>
-      <Icon name="play"/>
-    </button>)}
-    {!matches.length && <p>Chưa có hướng dẫn phù hợp. Hãy thử chủ đề khác.</p>}
-    {parent && !!parent.activities.length && <details><summary>Nhật ký đồng hành</summary>
-      {parent.activities.map(a => <p key={a.at}>{new Date(a.at).toLocaleDateString('vi-VN')} · {cards.find(c => c.id === a.story)?.title ?? 'Truyện cũ'} · {a.discussed ? 'Đã trò chuyện' : a.obstacle ?? 'Chưa trò chuyện'}</p>)}</details>}
-    <details className="family-unit"><summary>Khi nào nên tìm thêm sự hỗ trợ?</summary>
-      <p>Nếu con thấy không an toàn, hãy dừng trò chơi, lắng nghe và cùng con tìm một người lớn đáng tin cậy. Có thể nhờ giáo viên hoặc chuyên viên tham vấn của trường hỗ trợ.</p>
-    </details>
-    <FAQ/>
-  </>
-}
-
-export function FamilyPanel({ account, send, logout, login, close, cards, start, prompts }: Props) {
+export function FamilyPanel({ account, shelf, library, send, logout, profile, close, cards, start, prompts }: Props) {
   const [tab, set] = useState('overview')
   const [guide, show] = useState<{ card: StoryCard; prompts: string[] }>()
   const [loading, wait] = useState('')
@@ -123,9 +50,10 @@ export function FamilyPanel({ account, send, logout, login, close, cards, start,
     void request<Features>('settings').then(config).catch(() => {})
   }, [])
   const child = account?.role === 'child'
-  const title = child ? 'Hành trình của mình' : account ? 'Đồng hành cùng con' : 'Thông tin cho phụ huynh'
-  useEffect(() => { window.scrollTo(0,0) }, [tab])
-  const sections = {
+  const overview = tab === 'overview' && !guide
+  const navigate = (name: string) => { show(undefined); set(name); wait('') }
+  useEffect(() => { window.scrollTo(0,0) }, [tab, guide])
+  const sections: Record<string,string> = {
     overview: child ? 'Hành trình' : 'Tổng quan',
     ...(!child && { children: 'Hồ sơ con' }),
     ...(child && features.rewards && { achievements:'Thành tích' }),
@@ -142,34 +70,54 @@ export function FamilyPanel({ account, send, logout, login, close, cards, start,
       wait('')
     } catch { wait('Chưa mở được hướng dẫn. Hãy thử lại.') }
   }
-  return <main id="main" className="world-screen story-browser library family-page">
-    <StoryToolbar home={close} avatar={account && pictures[account.avatar]}/>
+  return <main id="main" className="world-screen story-browser family-page" data-role={account?.role}>
+    <header className="story-toolbar family-nav">
+      <button aria-label="SAMI · Trang chủ" onClick={close}><SamiMark/></button>
+      {account ? <>
+        <SectionNav icons={familyIcons} options={sections} label="Khu vực cá nhân" selected={tab} onSelect={navigate}/>
+        <div className="family-tools">
+          <button aria-label="Trang chủ" onClick={close}><Icon name="home"/></button>
+          {account.notifications && <Notices account={account} cards={cards} send={send}/>}
+          <button className="avatar-link" aria-label="Hồ sơ và riêng tư" onClick={() => navigate('settings')}>
+            <Icon name={pictures[account.avatar] ?? 'user'}/><span>{account.name}</span></button>
+        </div>
+      </> : <div className="family-tools"><Button kind="text" icon="home" onClick={close}>Trang chủ</Button>
+        <Button onClick={profile}>Hành trình</Button></div>}
+    </header>
     <section className="story-content">
-      <div className="family-title"><div>{account && <p className="kicker">{account.name}</p>}<h1>{title}</h1></div>
-        {account ? <Button kind="outline" icon="exit" onClick={logout}>Đăng xuất</Button> : <Button onClick={login}>Đăng nhập</Button>}</div>
-      {account?.demo && <p className="family-note" role="note">
-        Đây là hồ sơ mẫu dùng chung. Người khác có thể thấy hoạt động của bạn. Hãy dùng tài khoản riêng để lưu tiến độ cá nhân.
-      </p>}
-      {account && <SectionNav<string> options={sections} label="Khu vực cá nhân" selected={tab} onSelect={set}/>}
+      {account?.demo && <div className="demo-strip" role="note"><Icon name="info" size={17}/>
+        Hồ sơ mẫu dùng chung · Không nhập thông tin riêng tư.</div>}
+      {!overview && <Button kind="text" icon="back" onClick={() => navigate('overview')}>{child ? 'Về hành trình' : 'Về tổng quan'}</Button>}
+      {!overview && !guide && <h1>{sections[tab]}</h1>}
       {features.banner && <p className="family-note">{features.banner}</p>}
       {tab === 'achievements' && account?.role === 'child' && <Achievements journeys={account.journeys}/>}
-      {tab === 'classes' && account && <Classes account={account} cards={cards} open={open} start={start} enabled={features.schools}/>}
+      {!guide && tab === 'classes' && account && <Classes account={account} cards={cards} open={open} start={start} enabled={features.schools}/>}
       {tab === 'plans' && account?.role === 'parent' && <Plans/>}
-      {tab === 'overview' && (child ? <Learning child={account} send={send} cards={cards} start={start}/> :
-        <Companion parent={account} cards={cards} send={send} open={open}/>)}
+      {overview && (child ? <Learning child={account} cards={cards} start={start} library={library}
+        achievements={features.rewards ? () => navigate('achievements') : undefined}/> :
+        <Companion parent={account} cards={cards} send={send} open={open} ready={shelf.status === 'ready'} childrenPage={() => navigate('children')}/>)}
+      {!guide && !cards.length && shelf.status === 'loading' && <p role="status">Đang tải truyện và hướng dẫn…</p>}
+      {!guide && ['error','unavailable'].includes(shelf.status) && <div className="story-message" role="alert">
+        Chưa tải được truyện và hướng dẫn.<Button onClick={shelf.refresh}>Thử lại</Button></div>}
       {account?.role === 'parent' && tab === 'children' && <Children parent={account} cards={cards} send={send}/>}
       {account?.role === 'parent' && tab === 'trial' && <Pilot parent={account} send={send}/>}
-      {account && tab === 'settings' && <Profile account={account} send={send}/>}
+      {account && tab === 'settings' && <div className="profile-columns">
+        <aside className="family-unit"><Icon name="user" size={42}/><h2>{account.name}</h2>
+          <p>{child ? 'Học sinh · ' + account.age + ' tuổi' : 'Phụ huynh'}</p>
+          <Button kind="outline" icon="exit" onClick={logout}>Đăng xuất</Button></aside>
+        <Profile account={account} send={send}/></div>}
       {account && tab === 'help' && <Support account={account} send={send}/>}
       {loading && <p role="status">{loading}</p>}
-    </section>
-    {guide && <Modal title={guide.card.title} close={() => show(undefined)}>
-      {account?.role === 'parent' && <div className="family-inline">
-        <Button kind="outline" icon="heart" onClick={() => void send({ action:'save',story:guide.card.id })}>
-          {account.saved.includes(guide.card.id) ? 'Bỏ lưu học liệu' : 'Lưu học liệu'}</Button>
-        <Button icon="people" onClick={() => start(guide.card)}>Cùng chơi</Button>
+      {guide && <div className="guide-layout">
+        <div><StoryArt card={guide.card}/><h1>{guide.card.title}</h1><p>{guide.card.description}</p>
+          <div className="actions">
+            {account?.role === 'parent' && <Button kind="outline" icon="bookmark" onClick={() => void send({ action:'save',story:guide.card.id })}>
+              {account.saved.includes(guide.card.id) ? 'Bỏ lưu học liệu' : 'Lưu học liệu'}</Button>}
+            <Button kind="gold" icon="play" onClick={() => start(guide.card)}>Cùng chơi</Button>
+          </div>
+        </div>
+        <FamilyGuide {...guide} send={account?.role === 'parent' ? send : undefined}/>
       </div>}
-      <FamilyGuide {...guide} send={account ? send : undefined}/>
-    </Modal>}
+    </section>
   </main>
 }

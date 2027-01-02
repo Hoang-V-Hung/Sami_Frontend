@@ -56,6 +56,6 @@ export function CompletionStats({ compact = false }: { compact?: boolean }) {
       <button type="button" className="text-btn ml-auto" onClick={() => refresh(n => n + 1)}>Cập nhật</button>
     </div>
     {data && <WebCharts data={data}/>}
-    <p className="meta">Mỗi lần chơi đến hết truyện tính một lượt, kể cả khách và lượt chơi lại. Cập nhật mỗi 30 giây theo giờ Việt Nam.</p>
+    <p className="meta">Mỗi lần chơi đến hết truyện tính một lượt, kể cả khách và lượt chơi lại. Một người có thể hoàn thành nhiều lượt. Cần số lượt bắt đầu của cùng nhóm để tính tỷ lệ hoàn thành. Cập nhật mỗi 30 giây theo giờ Việt Nam.</p>
   </section>
 }

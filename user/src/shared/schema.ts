@@ -33,7 +33,8 @@ function validArt(art: unknown): art is Artwork {
 function validScene(s: unknown, actors: number, places: number): s is Scene {
   const actor = (id: unknown) => number(id) && id < actors
   return (
-    object(s, 9) &&
+    (object(s, 9) || (object(s, 10) && (s.type === 'talk' || s.type === 'effect') &&
+      string(s.caution) && !!s.caution.trim() && s.caution.length <= 180)) &&
     number(s.id) &&
     s.id > 0 &&
     string(s.title) &&

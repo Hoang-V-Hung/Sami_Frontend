@@ -3,7 +3,7 @@ import { ratings, highlights, type Contact } from '@shared/survey'
 import { signInAgain, staffRequest } from '@/lib/staff'
 import { Button } from '../Controls'
 import { failure } from '../loadWorkspace'
-import { formatDate } from '../model'
+import { formatDate, normalize } from '../model'
 
 interface ResponseItem {
   id: string
@@ -78,6 +78,8 @@ function SurveyRow({ item, reload }: { item: ResponseItem; reload: () => void })
 
 export function Surveys() {
   const [page, go] = useState(1)
+  const [search, setSearch] = useState('')
+  const [rating, setRating] = useState('')
   const [pending, filter] = useState(false)
   const [data, set] = useState<Page>()
   const [error, warn] = useState('')
@@ -94,6 +96,8 @@ export function Surveys() {
       }).catch(e => { if (active) warn(issue(e)) })
     return () => { active = false }
   }, [page, pending, retry])
+  const items = data?.items.filter(item =>
+    (!rating || String(item.rating) === rating) && normalize(item.title + ' ' + (item.comment ?? '')).includes(normalize(search)))
   return <section className="panel">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2>Khảo sát sau truyện</h2>
@@ -109,7 +113,18 @@ export function Surveys() {
     {error && <p className="error" role="alert">{error}</p>}
     {!data && !error && <p role="status">Đang tải khảo sát…</p>}
     {data && !data.items.length && <p className="mt-4">{pending ? 'Không có yêu cầu chờ liên hệ.' : 'Chưa có phản hồi sau truyện.'}</p>}
-    {data?.items.map(item => <SurveyRow key={item.id} item={item} reload={reload}/>)}
+    {!!data?.items.length && <>
+      <div className="project-filters mt-4">
+        <div className="form-row"><input type="search" value={search} onChange={e => setSearch(e.target.value)}
+          placeholder="Tìm truyện hoặc nhận xét trên trang này" aria-label="Tìm phản hồi trên trang này" /></div>
+        <div className="form-row"><select value={rating} onChange={e => setRating(e.target.value)} aria-label="Mức đánh giá trên trang này">
+          <option value="">Tất cả mức đánh giá</option>
+          {ratings.map((label, i) => <option value={i + 1} key={label}>{label}</option>)}
+        </select></div>
+      </div>
+      <p className="meta" role="status">Trang {page} · {items?.length} phản hồi phù hợp · {items?.filter(i => i.pending).length} chờ liên hệ</p>
+    </>}
+    {items?.map(item => <SurveyRow key={item.id} item={item} reload={reload}/>)}
     {(page > 1 || data?.more) && <div className="flex items-center justify-end gap-3">
       <Button action="previous" kind="secondary" disabled={page === 1} onClick={() => navigate(page - 1)}>Trước</Button>
       Trang {page}

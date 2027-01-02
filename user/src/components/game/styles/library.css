@@ -1,150 +1,107 @@
-.story-browser {
-  min-height: 100dvh;
-  padding: clamp(16px, 3.5vh, 32px) clamp(18px, 4vw, 80px) 48px;
-  background-color: #265877;
+.story-browser { min-height: 100dvh; background: var(--bg); }
+.shelf > h1 {
+  text-align: center;
+  font-size: var(--game-title);
+  color: white;
+  text-shadow: 0 2px 5px #072b48;
+  padding: 0 14px;
 }
-.story-browser:before {
-  background-image: linear-gradient(#12335273, #0c2e4a93), url('/game/campus.webp');
-  filter: blur(5px);
+.shelf .story-toolbar { background: transparent; border: 0; }
+.shelf .sami-mark { color: white; text-shadow: 0 2px 4px #072b48; }
+.shelf .sami-mark span { color: var(--marine); background: #ffdb64; }
+.shelf .story-toolbar .story-home { background: var(--paper); }
+@media (min-width: 701px) {
+  .story-browser .story-content {
+    background: var(--paper);
+    padding: clamp(20px, 2vw, 36px);
+    border-radius: 30px;
+    border: 2px solid var(--marine);
+    box-shadow: 0 6px var(--marine);
+    margin-top: clamp(18px, 3vh, 34px);
+  }
+  .shelf .story-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 30%);
+    align-items: center;
+    gap: 24px;
+  }
+  .shelf-title { grid-area: 1 / 2; }
+  .story-options { grid-area: 1 / 1; }
+  .story-grid, .story-message { grid-column: 1 / -1; }
 }
-.story-toolbar,
-.sami-mark,
-.story-filters,
-.story-options,
-.story-search,
-.sami-mark span {
+.story-toolbar, .story-filters, .story-options, .story-search {
   display: flex;
   align-items: center;
-}
-.story-toolbar,
-.story-options {
-  justify-content: space-between;
-  gap: 16px;
-}
-.sami-mark {
-  font-size: clamp(var(--sami-text-3xl), 2.3vw, var(--sami-text-5xl));
-  font-weight: 900;
-  color: white;
-  text-shadow: 0 3px 3px #06254373;
-  -webkit-text-stroke: 0.03em;
   gap: 10px;
-  letter-spacing: -0.055em;
 }
-.sami-mark span {
-  width: 1.3em;
-  aspect-ratio: 1;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--marine);
-  background: white;
-  box-shadow: 0 2px 0 #ffffff75;
-}
-.sami-mark svg { width: 65%; height: 65%; }
-.story-home {
-  border-radius: 28px;
-  padding: 0 20px;
-  min-height: 46px;
-}
-.story-content {
-  width: min(100%, 72vw + 120px, 1380px);
-  margin: clamp(24px, 5vh, 50px) auto 0;
-}
-.library .story-content {
+.story-toolbar {
+  justify-content: space-between;
+  padding: 14px 3.1vw;
+  min-height: clamp(72px,6.15vw,92px);
   background: var(--paper);
-  border: 2px solid var(--marine);
-  border-radius: clamp(20px, 2vw, 36px);
-  padding: clamp(24px, 2.4vw, 48px);
-  box-shadow: 0 6px var(--marine), 0 14px 44px #03274533;
+  border-bottom: 1px solid var(--line);
 }
-.library h1 {
-  font-size: var(--game-title);
-  margin-bottom: 8px;
-}
-.library .story-content > p,
-.story-options {
-  font-size: var(--game-copy);
-}
-.story-options {
-  flex-wrap: wrap;
-  margin: 24px 0;
-}
-.story-filters { gap: 9px; flex-wrap: wrap; }
-.story-filters button,
-.story-search {
-  border-radius: 30px;
+.story-toolbar > button { padding: 0; }
+.story-toolbar .story-home { min-width: min(14vw,200px); min-height: 46px; box-shadow: none; background: transparent; }
+.story-content { width: min(90.5%, 1400px); margin: clamp(24px,4.6vh,52px) auto 48px; }
+.shelf-title { display: grid; gap: 12px; align-items: center; min-width: 0; }
+.story-options { flex-wrap: wrap; gap: 10px; }
+.story-search input { width: 100%; min-width: 0; }
+.story-options .shelf-status { min-width: 150px; border: 2px solid var(--marine); font-weight: bold; background: var(--paper); }
+.story-filters { flex-wrap: wrap; }
+.story-filters button, .story-search {
+  border-radius: 24px;
   background: white;
-  color: #34554e;
+  color: var(--marine);
   font-weight: 700;
   min-height: 44px;
-  padding: 0.58em 1.08em;
-  border: 1px solid #afc4cb;
+  padding: .55em .9em;
+  border: 1px solid var(--line);
 }
-.story-filters button[aria-pressed='true'] {
-  background: var(--marine);
-  color: white;
-  border-color: var(--marine);
-}
+.story-filters button[aria-pressed='true'] { background: var(--brand2); color: white; }
 .story-filters button[aria-pressed='false']:hover { background: var(--soft); }
-.story-search {
-  min-width: 0;
-  width: min(100%, 305px);
-  gap: 10px;
-}
-.story-search input {
-  width: 100%;
-  min-width: 0;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  outline: none;
-  color: var(--marine);
-  font-weight: 400;
-}
+.story-search { width:100%; min-width: 0; border: 1px solid #81a3b6; border-radius: 17px; min-height: 56px; }
+.story-search input { outline: none; color: var(--marine); }
 .story-search:focus-within { outline: 3px solid var(--focus); }
+.shelf-toggle { display: none; }
 .story-message {
-  padding: 16px;
-  border-radius: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: clamp(32px,7vh,75px) 20px;
+  border-radius: 20px;
   color: var(--marine);
-  background: var(--paper);
+  background: white;
   text-align: center;
-  margin: 0 auto 18px;
+  overflow-wrap: anywhere;
 }
-.story-message button { font-weight: bold; text-decoration: underline; margin-left: 8px; }
-.choose .story-content {
-  width: min(100%, 67vw + 110px, 1280px);
-  margin-block: auto;
-  padding: clamp(12px, 2vh, 28px) 0;
+.story-message strong { font-size: var(--game-heading); }
+.story-message button { font-weight: bold; }
+@media (min-width: 991px) and (max-height: 900px) {
+  .shelf .story-toolbar { min-height: 68px; padding-block: 8px; }
+  .shelf .story-content { padding: 18px; margin-block: 14px 24px; gap: 16px; }
+  .shelf .story-search { min-height: 46px; }
+  .shelf .story-art { max-height: max(160px, 28svh); }
+  .shelf .story-copy { padding: 12px; gap: 8px; }
+  .shelf .story-start { min-height: 50px; }
 }
-.choose h1 {
-  text-align: center;
-  color: #fff7cf;
-  font-size: clamp(var(--sami-text-4xl), min(4.25vw, 7.2vh), 4.5rem);
-  text-shadow: 0 0.075em 0 var(--marine), 0 0.13em 0 #074758, 0 0.17em 12px #022d5060;
-  margin-bottom: clamp(27px, 5vh, 50px);
+@media (max-width: 700px) {
+  .story-toolbar { min-height: 64px; padding: 10px 14px; gap: 6px; }
+  .story-toolbar .game-tools { flex-wrap: nowrap; gap: 7px; }
+  .story-toolbar .story-home { padding: 0 9px; font-size: var(--sami-text-base); gap: 6px; }
+  .story-content { width: calc(100% - 30px); margin-top: 22px; }
+  .shelf-title { grid-template-columns: 1fr auto; margin-bottom: 20px; }
+  .story-browser:before { content: none; }
+  .story-browser { background: var(--paper); }
+  .shelf > h1, .shelf .sami-mark { color: var(--marine); text-shadow: none; }
+  .shelf > h1 { text-align: left; margin-top: 10px; }
+  .story-options { margin-bottom: 18px; }
+  .shelf .story-toolbar { border-bottom: 1px solid var(--line); }
+  .story-search { min-height: 46px; }
+  .shelf-toggle { display: inline-grid; }
+  .shelf-toggle[aria-pressed=true] { background: var(--gold); }
+  .story-options[data-open=false] { display: none; }
+  .story-filters { gap: 6px; }
+  .story-filters button { padding-inline: 12px; }
 }
-.choose .story-search { margin: 0 auto; }
-@media (max-width: 1000px) {
-  .story-content, .choose .story-content { width: 100%; }
-}
-@media (max-width: 680px) {
-  .story-browser { padding: 16px 14px 36px; }
-  .story-toolbar { gap: 6px; }
-  .story-home { min-height: 44px; padding: 0 13px; font-size: var(--sami-text-base); gap: 6px; }
-  .story-toolbar .game-tools { flex-wrap: nowrap; }
-  .sami-mark { gap: 6px; font-size: var(--sami-text-xl); }
-  .library .story-content { padding: 22px 15px; }
-  .library h1 { font-size: clamp(var(--sami-text-2xl), 6.3vw, var(--sami-text-3xl)); }
-  .choose h1 { font-size: clamp(var(--sami-text-3xl), 8vw, var(--sami-text-4xl)); }
-  .choose .story-content { padding-top: 28px; }
-  .story-filters { gap: 6px; width: 100%; }
-  .story-filters button { padding: 7px 12px; font-size: var(--sami-text-base); }
-  .story-options { margin: 16px 0 20px; }
-  .story-search { width: 100%; }
-}
-@media (max-width: 460px) {
-  .story-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-}
-@media (max-width: 345px) {
-  .story-home svg { display: none; }
-  .sami-mark { font-size: var(--sami-text-lg); }
-}
+@media (max-width: 345px) { .story-home svg { display:none; } }

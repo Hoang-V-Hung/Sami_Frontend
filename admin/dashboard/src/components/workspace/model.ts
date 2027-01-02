@@ -1,10 +1,11 @@
+import type { Scope } from '@shared/review'
 import { validEducation, type Education } from '@shared/lessons'
-import { defaultTopic, isTopic } from '@shared/topics'
+import { defaultTopic, isTopic, topicName } from '@shared/topics'
 import type { ProjectRow, Report, Stage, StoryInfo } from '@shared/project'
 export type { Project, ProjectRow, Report } from '@shared/project'
 
 export const menu = { editor: 'Kịch bản', reviewer: 'Thẩm định', admin: 'Nội dung' }
-export const roleIcon = { editor: 'edit', reviewer: 'shield', admin: 'file' } as const
+export const projectTopic = (item: ProjectRow) => item.topicTitle ?? topicName(item.topic ?? defaultTopic)
 export const states = {
   draft: 'Bản nháp',
   review: 'Chờ kiểm duyệt',
@@ -12,14 +13,6 @@ export const states = {
   approved: 'Đã duyệt',
   published: 'Đã xuất bản',
 } satisfies Record<Stage, string>
-export const checks = [
-  'Độ tuổi phù hợp',
-  'Mục tiêu giáo dục cảm xúc và xã hội rõ ràng',
-  'Các lựa chọn và hệ quả đều dẫn đến kết thúc hợp lệ',
-  'Có cảnh báo, cách tạm dừng và bỏ qua',
-  'Câu hỏi suy ngẫm không gán nhãn trẻ',
-  'Hướng dẫn phụ huynh giữ kín suy nghĩ riêng của trẻ',
-]
 export const messages = {
   submit: 'Đã gửi kịch bản cho kiểm duyệt viên.',
   approve: 'Đã duyệt. Quản trị viên có thể xuất bản.',
@@ -38,7 +31,7 @@ export type Role = keyof typeof menu
 export type Status = Stage
 export type Page = 'home' | 'cms' | 'backlog' | 'support' | 'operations'
 export type Metadata = StoryInfo
-export type Review = { note: string; checks: boolean[] }
+export type Review = { scope: Scope; note: string; checks: boolean[] }
 export type EditAction = 'studio' | 'preview' | 'submit' | 'save'
 export type Office = { user: { role: Role; identity?: string; name: string }; projects: ProjectRow[]; reports: Report[] }
 export type Confirmation = keyof typeof confirmations

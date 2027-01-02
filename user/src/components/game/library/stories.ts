@@ -50,10 +50,6 @@ export function storyCard(item: Published): StoryCard {
   }
 }
 
-export function coverStyle(card: StoryCard) {
-  return card.coverImage ? { background: 'url("' + card.coverImage + '") center / cover no-repeat' } : undefined
-}
-
 export function storyCards(published: Published[], age = 15): StoryCard[] {
   return published.map(storyCard).filter(card => card.minimumAge <= age)
 }

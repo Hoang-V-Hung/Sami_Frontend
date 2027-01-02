@@ -37,6 +37,8 @@ body dialog .modal-body {
 body dialog .setting {
   padding: 12px 0;
 }
+body dialog .setting b { display: flex; align-items: center; gap: 10px; }
+body dialog .setting b svg { color: var(--brand); flex: none; }
 body dialog.speech-notice {
   width: min(92vw, 450px);
   color: var(--marine);

@@ -103,6 +103,21 @@ export function advance(script: Script, p: Progress): Progress | undefined {
   return { ...next, locked: role, steps: [...p.steps, { role, option: p.selected, result: target, title }] }
 }
 
+// Skipping a flagged passage follows its normal route, never a choice on the reader's behalf.
+export function skipPassage(script: Script, start: Progress) {
+  const scene = current(script, start)
+  if (!scene.caution || (scene.type !== 'talk' && scene.type !== 'effect') || start.stage !== 'scene') return
+  let position = start
+  let route = ''
+  for (let i = start.index; i <= scene.lines.length; i++) {
+    const next = advance(script, position)
+    if (!next) return
+    route += 'n'
+    if (next.id !== start.id || next.stage === 'roles') return { position: next, route }
+    position = next
+  }
+}
+
 // A bookmark is a replayable route, never arbitrary dialogue, notes or UI state.
 // Uncommitted selections are intentionally omitted.
 export function turn(before: Progress, after: Progress) {

@@ -1,59 +1,16 @@
 @media (min-aspect-ratio: 2/1) {
-  .game-title {
-    margin-top: 7vh;
-    margin-bottom: 10vh;
-    gap: 4vh;
-    width: min(41vw, 75vh);
-  }
-  .main-choices {
-    gap: 13px;
-  }
   .game-head {
     padding-top: 18px;
   }
-  .game-foot {
-    padding-bottom: 12px;
-  }
 }
 @media (max-aspect-ratio: 1/1) {
-  .title-screen {
-    background-image: url('/game/school.webp');
-    background-position: 50% 45%;
-    background-size: 100% 115%;
-    min-height: 100svh;
-  }
-  .title-screen:before {
-    background: linear-gradient(to top, #061f3bda, #06254385 13%, transparent 36%);
-  }
-  .game-title {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: clamp(130px, 27svh, 400px);
-    margin: 0 auto;
-    padding: clamp(45px, 11svh, 130px) 0 clamp(20px, 4svh, 48px);
-    width: 100%;
-  }
-  .title-art {
-    width: min(83vw, 55svh, 580px);
-  }
-  .main-choices {
-    width: min(82vw, 395px);
-    min-width: 0;
-  }
   .game-head {
     padding: 22px 22px 0;
-  }
-  .game-foot {
-    padding-bottom: max(13px, env(safe-area-inset-bottom));
   }
   .family-paper {
     grid-template-columns: 1fr;
   }
   .paper-art {
-    background-image: linear-gradient(0deg, #092841fa, #06243c55 65%, transparent), url('/game/campus.webp');
     background-position: 60% 49%;
     min-height: 205px;
   }
@@ -70,24 +27,7 @@
     right: 4%;
   }
 }
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 1.38/1) {
-  .title-screen {
-    background-position: 34% 50%;
-  }
-  .game-title {
-    width: 46vw;
-    margin-left: 3.5vw;
-  }
-}
 @media (max-width: 850px) {
-  .main-choices {
-    gap: 13px;
-  }
-  .title-screen .menu-choice:not(.gold) {
-    font-size: var(--sami-text-base);
-    padding: 11px 13px;
-    gap: 7px;
-  }
   .play-hud {
     padding: 17px 15px 0;
   }

@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { lessons } from '@shared/lessons'
 import { bookDocument } from '@shared/story'
 import { samples } from '@shared/stories'
+import { coverStyle } from './cover'
 import { filterStories, storyCards, openStory, storyGuide } from './stories'
 
 const chair = { id: 'chiec-ghe-xanh', title: 'Chiếc ghế xanh', summary: 'Bản một vai.', sceneCount: 20 }
@@ -68,4 +69,13 @@ it('không mở bản cài sẵn khi API mất kết nối hoặc truyện đã 
   await expect(openStory(card)).rejects.toThrow('offline')
   await expect(storyGuide(card)).rejects.toThrow('Đã thu hồi')
   expect(request).toHaveBeenCalledTimes(2)
+})
+
+it('uses the published artwork before choosing a default illustration', () => {
+  const image = 'data:image/webp;base64,AAAA'
+  expect(coverStyle({ coverImage: image, customArt: true, cover: 1 })).toEqual({ backgroundImage: 'url("' + image + '")' })
+  expect(coverStyle({ customArt: true, cover: 1 })).toMatchObject({ backgroundPosition: 'center 50%' })
+  expect(coverStyle({ cover: 2 }).backgroundImage).toContain('cover-library.webp')
+  expect(coverStyle({ topic: 'friendship' }).backgroundImage).toContain('cover-yard.webp')
+  expect(coverStyle({ cover: 0, topic: 'friendship' }).backgroundImage).toContain('cover-class.webp')
 })

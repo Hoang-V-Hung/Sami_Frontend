@@ -4,6 +4,7 @@ import { appearance } from '@shared/artwork'
 import type { Artwork } from '@shared/model'
 import { readerAges } from '@shared/lessons'
 import { Icon, type IconName } from './Icon'
+import { SamiMark } from './SamiMark'
 
 export function AgeOptions({ unit = false }: { unit?: boolean }) {
   return readerAges.map(age => <option key={age} value={age}>{age}{unit && ' tuổi'}</option>)
@@ -21,19 +22,15 @@ export function Petals() {
   </div>
 }
 
-export function SamiMark({ avatar = 'plane' }: { avatar?: IconName }) {
-  return <span className="sami-mark"><span><Icon name={avatar} size={25}/></span>SAMI</span>
-}
-
 export function StoryToolbar({ home, avatar = 'plane', disabled, children }: {
   home: () => void; avatar?: IconName; disabled?: boolean; children?: ReactNode
 }) {
   return <header className="story-toolbar">
-    <SamiMark avatar={avatar}/>
+    <button type="button" aria-label="SAMI · Trang chủ" onClick={home} disabled={disabled}><SamiMark avatar={avatar}/></button>
     <div className="game-tools">
       {children}
       <button className="menu-choice story-home" data-a="home" onClick={home} disabled={disabled}>
-        <Icon name="home"/>Về trang chủ
+        <Icon name="home"/>Trang chủ
       </button>
     </div>
   </header>

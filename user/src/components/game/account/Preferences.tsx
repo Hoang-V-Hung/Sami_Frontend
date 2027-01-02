@@ -50,9 +50,14 @@ export function Profile({ account, send }: { account: Household; send: Update })
 export function Pilot({ parent, send }: { parent: ParentView; send: Update }) {
   const trial = parent.trial
   const [saved, notify] = useState(false)
-  return <section className="family-unit">
-    <h3>Gia đình đồng hành cùng SAMI</h3>
-    <p>Đăng ký một buổi thử nghiệm tự nguyện. Kiểm tra lại lịch hẹn tại đây sau khi nhóm phụ trách xác nhận.</p>
+  return <>
+    <section className="family-unit guided-form">
+      <aside>
+        <Icon name="clock" size={32}/>
+        <h3>Gia đình đồng hành cùng SAMI</h3>
+        <p>Đăng ký một buổi thử nghiệm tự nguyện. Kiểm tra lại lịch hẹn tại đây sau khi nhóm phụ trách xác nhận.</p>
+      </aside>
+      <div className="family-form">
     {trial && <p className="family-note">{new Date(trial.date).toLocaleString('vi-VN')} · {{
       pending: 'Đang chờ xác nhận', confirmed: 'Đã xác nhận', done: 'Đã hoàn thành', cancelled: 'Đã hủy'
     }[trial.status]}{trial.repeat && ' · Đồng ý nhiều buổi'}</p>}
@@ -68,11 +73,15 @@ export function Pilot({ parent, send }: { parent: ParentView; send: Update }) {
         <label className="check-row"><input type="checkbox" name="repeat"/>Tôi muốn đồng hành nhiều buổi cùng SAMI.</label>
         <button className="btn primary">Đăng ký thử nghiệm</button>
       </form>}
+      </div>
+    </section>
+    <section className="family-unit">
     <h3>Khảo sát tự nguyện</h3>
     <p>Nếu SAMI có gói gia đình trả phí, bạn có cân nhắc sử dụng không? Câu trả lời này không tạo giao dịch.</p>
     <div className="actions">{(['yes','no','later'] as const).map((value,i) =>
       <Button key={value} kind={parent.intention === value ? 'primary' : 'outline'}
         onClick={async () => notify(!!await send({ action: 'intention', value }))}>{['Có', 'Không', 'Chưa rõ'][i]}</Button>)}</div>
     {saved && <p role="status">Đã ghi nhận ý kiến.</p>}
-  </section>
+    </section>
+  </>
 }

@@ -11,6 +11,7 @@ export function useFamily() {
   const [account, set] = useState<Household>()
   const [recovery, code] = useState<string>()
   const [error, warn] = useState('')
+  const [expired, expire] = useState<'permission' | 'session'>()
   const [ready, mark] = useState(standalone)
   const token = useRef('')
   const pending = useRef<Promise<unknown>>(Promise.resolve())
@@ -41,7 +42,11 @@ export function useFamily() {
         return view
       } catch (e) {
         if (current !== token.current) return
-        if (e instanceof ApiError && e.status === 401) leave()
+        if (e instanceof ApiError && (e.status === 401 || (!action && e.status === 403))) {
+          leave()
+          expire(e.status === 403 ? 'permission' : 'session')
+          return
+        }
         if (!action && token.current && ready && !(e instanceof ApiError)) return
         if ((action?.action === 'progress' || action?.action === 'quiz') && !(e instanceof ApiError)) return
         warn(e instanceof ApiError ? e.message : 'Chưa kết nối được máy chủ. Dữ liệu mới chưa được lưu.')
@@ -69,5 +74,5 @@ export function useFamily() {
     leave()
     try { await logout(current) } catch { warn('Đã thoát trên máy này. Chưa thể đóng phiên trên máy chủ.') }
   }
-  return { account, ready, send, enter, error, warn, recovery, hideCode: () => code(undefined), signOut }
+  return { account, ready, send, enter, expired, clearExpiry: () => expire(undefined), error, warn, recovery, hideCode: () => code(undefined), signOut }
 }

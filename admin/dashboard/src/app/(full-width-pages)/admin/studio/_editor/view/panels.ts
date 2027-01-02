@@ -38,7 +38,13 @@ function voicePanel(ctx: Editor, s: Scene) {
     ? '<p>Giữ ba dòng cuối theo thứ tự suy nghĩ của ' + esc(ctx.names[0]) + ', suy nghĩ của ' +
       esc(ctx.names[1]) + ' và lời kể chuyển cảnh. Chèn lời thoại trước ba dòng này.</p>'
     : ctx.doc.chapters && s.type === 'choice' ? '<p>Nhập một dòng suy nghĩ của vai này trước khi người chơi chọn.</p>' : ''
-  return `<div class="voice-options">${btn('voices', 'speaker', 'Thư viện giọng nói', 'border')}${btn('character', 'add', '', 'soft', 'Thêm nhân vật')}</div>
+  const caution = s.type === 'talk' || s.type === 'effect'
+    ? `<label class="field">Lưu ý trước đoạn nhạy cảm (tùy chọn)
+        ${field('caution', s.caution ?? '', 'Nêu ngắn gọn điều người chơi có thể gặp', 2, 180)}
+        <small>Khi có lưu ý, người chơi có thể bỏ qua đoạn này trước khi thấy lời thoại hoặc nghe giọng đọc.</small>
+      </label>`
+    : ''
+  return `${caution}<div class="voice-options">${btn('voices', 'speaker', 'Thư viện giọng nói', 'border')}${btn('character', 'add', '', 'soft', 'Thêm nhân vật')}</div>
    ${hint}
    <div class="row"><strong>Lượt thoại</strong><small>${s.lines.length}</small></div>
  ${s.lines

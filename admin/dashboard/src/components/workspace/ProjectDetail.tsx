@@ -1,8 +1,11 @@
+import { SubmitPanel } from './views/SubmitPanel'
+import { readyToPublish } from '@shared/review'
+import { Assessment } from './views/Assessment'
 import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { VersionTools } from './views/VersionTools'
 import { LessonFields } from './views/LessonFields'
 import { defaultTopic, topicName } from '@shared/topics'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { ScriptPanel } from './views/ScriptPanel'
 import { Timeline } from './views/Timeline'
 import { validate } from '@shared/branches'
@@ -10,7 +13,6 @@ import { Icon } from '@game/ui/Icon'
 import { Badge, Heading, Button, Fields } from './Controls'
 import {
   canAuthor,
-  checks,
   menu,
   readMetadata,
   type Confirmation,
@@ -25,14 +27,14 @@ const description = {
   draft: 'Bản thảo đang được biên tập.',
   changes: 'Hãy cập nhật bản thảo theo nhận xét trước khi gửi lại.',
   review: 'Đang chờ kiểm duyệt viên đọc và phản hồi.',
-  approved: 'Quản trị viên có thể xuất bản kịch bản này.',
+  approved: 'Kiểm tra hồ sơ tâm lý và pháp lý của bản gửi trước khi xuất bản.',
   published: 'Người chơi đã có thể mở kịch bản này.',
 }
 type Props = {
   role: Role
   project: Project
   busy: boolean
-  onEdit: (action: EditAction, metadata?: Metadata) => void
+  onEdit: (action: EditAction, metadata?: Metadata, note?: string) => void
   onReview: (action: 'approve' | 'changes' | 'reject', review: Review) => void
   onConfirm: (action: Confirmation) => void
   onDirty: (value: boolean) => void
@@ -50,17 +52,28 @@ export default function ProjectDetail({
   toast,
 }: Props) {
   const form = useRef<HTMLFormElement>(null)
-  const checklist = useRef<HTMLElement>(null)
-  const note = useRef<HTMLTextAreaElement>(null)
   const issues = useMemo(() => validate(p.doc), [p.doc])
   const edit = canAuthor(role) && ['draft', 'changes'].includes(p.status)
   const review = role === 'reviewer' && p.status === 'review'
   const publish = role === 'admin' && p.status === 'approved'
   const recall = role === 'admin' && p.status === 'published'
 
-  function boxes() {
-    return Array.from(checklist.current?.querySelectorAll<HTMLInputElement>('input[name=check]') ?? [])
+  function jumpTo(id: string) {
+    const section = document.getElementById(id)
+    if (!section) return
+    if (section instanceof HTMLDetailsElement) {
+      section.open = true
+      section.querySelector('summary')?.focus({ preventScroll: true })
+    } else section.focus({ preventScroll: true })
+    section.scrollIntoView({ block: 'start' })
   }
+
+  useEffect(() => {
+    if (window.location.hash !== '#lessons') return
+    const frame = requestAnimationFrame(() => jumpTo('lessons'))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   function trackChanges() {
     if (form.current) {
       const data = new FormData(form.current)
@@ -71,11 +84,9 @@ export default function ProjectDetail({
             field instanceof HTMLInputElement ? field.type === 'checkbox' ? field.checked !== field.defaultChecked : field.value !== field.defaultValue :
               field instanceof HTMLSelectElement && !field.selectedOptions[0]?.defaultSelected),
       )
-    } else {
-      onDirty(Boolean(note.current?.value.trim()) || boxes().some((box) => box.checked))
     }
   }
-  function handleEdit(action: EditAction) {
+  function handleEdit(action: EditAction, note?: string) {
     if (review && action === 'preview') {
       // Keep the checklist and unsaved feedback in this tab.
       const opened = window.open('/preview?preview=' + encodeURIComponent(p.id), '_blank')
@@ -83,33 +94,22 @@ export default function ProjectDetail({
       return
     }
     const input = form.current ? readMetadata(form.current) : undefined
-    if (input !== null) onEdit(action, input)
+    if (input !== null) onEdit(action, input, note)
   }
-  function handleReview(action: 'changes' | 'approve' | 'reject') {
-    const text = note.current?.value.trim() || ''
-    const items = boxes()
-    if (action !== 'approve' && !text) {
-      note.current?.focus()
-      toast('Hãy ghi rõ nội dung cần chỉnh sửa.')
-      return
-    }
-    const unchecked = items.find((box) => !box.checked)
-    if (action === 'approve' && unchecked) {
-      unchecked.focus()
-      toast('Hãy kiểm tra đủ 6 tiêu chí trước khi duyệt.')
-      return
-    }
-    onReview(action, { note: text, checks: items.map((box) => box.checked) })
-  }
-
   return (
     <>
       <WorkspaceLink className="back" href="?page=cms">
         <Icon name="back" /> {menu[role]}
       </WorkspaceLink>
-      <Heading title={p.title} subtitle={description[p.status]}>
+      <Heading title={review ? 'Bàn thẩm định' : p.title}
+        subtitle={review ? p.title + ' · ' + description[p.status] : description[p.status]}>
         <Badge status={p.status} />
       </Heading>
+      <nav className="project-sections" aria-label="Các mục của kịch bản">
+        {Object.entries({ script: 'Phân cảnh', resources: 'Nhân vật và tài nguyên', lessons: 'Học liệu',
+          guide: 'Phụ huynh', checklist: 'Kiểm tra', versions: 'Phiên bản' }).map(([id, label]) =>
+          <button key={id} type="button" onClick={() => jumpTo(id)}>{label}</button>)}
+      </nav>
       <div className="two-col detail">
         <div className="stack">
           <section className="panel">
@@ -123,6 +123,14 @@ export default function ProjectDetail({
             {edit ? (
               <form
                 id="metadata"
+                onInvalidCapture={event => {
+                  if (!(event.target instanceof HTMLElement)) return
+                  let panel = event.target.closest('details')
+                  while (panel) {
+                    panel.open = true
+                    panel = panel.parentElement?.closest('details') ?? null
+                  }
+                }}
                 ref={form}
                 onChange={trackChanges}
                 onSubmit={(e) => {
@@ -163,6 +171,7 @@ export default function ProjectDetail({
                 </div>
               </div>
             )}
+            {publish && !readyToPublish(p) && <p className="notice">Chưa có đủ hồ sơ cho phiên bản này. Mở lại để sửa rồi gửi thẩm định.</p>}
             {(edit || publish || recall) && (
               <div className="actions decisions">
                 {edit && (
@@ -170,14 +179,14 @@ export default function ProjectDetail({
                     <Button action="save" kind="secondary" form="metadata">
                       Lưu bản nháp
                     </Button>
-                    <Button action="submit" icon="shield" onClick={() => handleEdit('submit')}>
-                      Gửi kiểm duyệt
+                    <Button action="check" icon="shield" onClick={() => jumpTo('checklist')}>
+                      Kiểm tra trước khi gửi
                     </Button>
                   </>
                 )}
                 {publish && (
                   <>
-                    <Button disabled={p.history[0]?.action !== 'Phê duyệt'} action="publish" icon="book" onClick={() => onConfirm('publish')}>
+                    <Button disabled={!readyToPublish(p)} action="publish" icon="book" onClick={() => onConfirm('publish')}>
                       Xuất bản
                     </Button>
                     <Button action="revise" kind="secondary" onClick={() => onConfirm('revise')}>
@@ -196,48 +205,10 @@ export default function ProjectDetail({
           <ScriptPanel doc={p.doc} />
         </div>
         <div className="stack">
-          <section className="panel checklist" ref={checklist} onChange={trackChanges}>
-            <h2>Kiểm tra trước khi duyệt</h2>
-            {review && <p>Đọc các cảnh và xác nhận đủ sáu mục để phê duyệt.</p>}
-            <div className="list-group">
-              {checks.map((label, i) =>
-                review ? (
-                  <label className="list-item" key={i}>
-                    <input disabled={busy} type="checkbox" name="check" value={i} />
-                    <span>{label}</span>
-                  </label>
-                ) : (
-                  <div className="list-item" key={i}>
-                    <Icon name="shield" />
-                    <span>{label}</span>
-                  </div>
-                ),
-              )}
-            </div>
-            {review && (
-              <>
-                <div className="form-row">
-                  <label htmlFor="reviewNote">Nhận xét kiểm duyệt</label>
-                  <textarea
-                    id="reviewNote"
-                    ref={note}
-                    disabled={busy}
-                    maxLength={2000}
-                    placeholder="Nêu rõ cảnh và nội dung cần sửa nếu trả lại bản thảo."
-                  />
-                </div>
-                <div className="actions">
-                  <Button action="reject" kind="danger" onClick={() => handleReview('reject')}>Từ chối</Button>
-                  <Button action="changes" kind="secondary" onClick={() => handleReview('changes')}>
-                    Yêu cầu chỉnh sửa
-                  </Button>
-                  <Button action="approve" icon="check" onClick={() => handleReview('approve')}>
-                    Phê duyệt
-                  </Button>
-                </div>
-              </>
-            )}
-          </section>
+          {edit
+            ? <SubmitPanel project={p} issueCount={issues.length} busy={busy} submit={note => handleEdit('submit', note)}/>
+            : <Assessment project={p} active={review} busy={busy} onDirty={onDirty} onReview={onReview}/>}
+
           {canAuthor(role) && <VersionTools project={p} busy={busy}/>}
           <Timeline history={p.history} />
         </div>

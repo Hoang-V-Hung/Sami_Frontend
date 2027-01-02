@@ -1,23 +1,26 @@
+import { scopes, scopeName } from '@shared/review'
 import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
-import { defaultTopic, topicName } from '@shared/topics'
+import { coverStyle } from '@game/library/cover'
 import { Badge, Button } from '../Controls'
-import { Icon } from '@game/ui/Icon'
-import { canAuthor, formatDate, type Office, type Role, type ProjectRow } from '../model'
+import { canAuthor, projectTopic, formatDate, type Office, type Role, type ProjectRow } from '../model'
+
+export function Cover({ item }: { item: ProjectRow }) {
+  return <div aria-hidden="true" className="project-cover" style={coverStyle(item)} />
+}
 
 export function Row({ item }: { item: ProjectRow }) {
-  const color = item.status === 'changes' ? 'pink' : item.status === 'published' ? 'green' : 'blue'
   return (
-    <WorkspaceLink href={'/admin?project=' + encodeURIComponent(item.id)} className="list-item project-row">
-      <span className={'topic-icon ' + color}>
-        <Icon name="file" />
-      </span>
-      <div className="body">
-        <h3>{item.title}</h3>
-        <p>
-          {item.topicTitle ?? topicName(item.topic ?? defaultTopic)} · {item.sceneCount} cảnh · {formatDate(item.updatedAt)}
-        </p>
-      </div>
+    <WorkspaceLink href={'/admin?project=' + encodeURIComponent(item.id)} className="project-row">
+      <strong>{item.title}
+        {['review', 'approved', 'published'].includes(item.status) &&
+          <small className="meta mt-1 block">{scopes.map(s =>
+            scopeName[s] + (item.reviewed?.includes(s) ? ' ✓' : ' · chưa xác minh')).join('  /  ')}</small>}
+      </strong>
+      <span>{projectTopic(item)}</span>
+      <span>{item.sceneCount} cảnh</span>
+      <span>v{item.revision}</span>
       <Badge status={item.status} />
+      <span>{formatDate(item.updatedAt)}</span>
     </WorkspaceLink>
   )
 }

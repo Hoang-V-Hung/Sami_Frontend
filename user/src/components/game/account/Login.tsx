@@ -1,8 +1,9 @@
 import { channels } from '@shared/services'
-import { useState, type ComponentProps, type FormEvent } from 'react'
+import { useEffect, useState, type ComponentProps, type FormEvent } from 'react'
 import type { Access } from '@shared/family'
 import { signIn } from '../../../lib/api/family'
-import { Button, Petals, SamiMark } from '../ui/Controls'
+import { Button, Petals } from '../ui/Controls'
+import { SamiMark } from '../ui/SamiMark'
 import { Icon, type IconName } from '../ui/Icon'
 
 const labels = { login: 'Đăng nhập', register: 'Đăng ký phụ huynh', recover: 'Đặt lại mật khẩu' }
@@ -37,9 +38,26 @@ export function Login({ back, enter, play }: { back: () => void; enter: (access:
   const [error, show] = useState('')
   const [busy, pending] = useState(false)
   const login = mode === 'login'
+  const [ready, setReady] = useState(false)
+  const [mismatch, setMismatch] = useState(false)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    document.getElementById('login-title')?.focus({ preventScroll: true })
+  }, [])
+
+  function checkRegistration(e: FormEvent<HTMLFormElement>) {
+    if (mode !== 'register') return
+    const data = new FormData(e.currentTarget)
+    const match = data.get('repeat') === data.get('password')
+    setMismatch(!!data.get('repeat') && !match)
+    setReady(match && e.currentTarget.matches(':valid'))
+  }
 
   function switchMode(next: Mode) {
     show('')
+    setReady(false)
+    setMismatch(false)
     change(next)
     document.getElementById('login-title')?.focus()
   }
@@ -50,6 +68,10 @@ export function Login({ back, enter, play }: { back: () => void; enter: (access:
     const form = e.currentTarget
     const data = new FormData(form)
     const value = (k: string) => String(data.get(k) ?? '')
+    if (mode === 'register' && value('password') !== value('repeat')) {
+      setMismatch(true)
+      return
+    }
     show('')
     pending(true)
     try {
@@ -77,7 +99,7 @@ export function Login({ back, enter, play }: { back: () => void; enter: (access:
         <Button kind="text" onClick={back} icon="home">Về màn hình chính</Button>
         <h1 id="login-title" tabIndex={-1}>{labels[mode]}</h1>
         <p>{instructions[mode]}</p>
-        <form key={mode} id="login-form" onSubmit={submit} aria-busy={busy}>
+        <form key={mode} id="login-form" onSubmit={submit} onChange={checkRegistration} aria-busy={busy}>
           <div className="login-fields">
             {mode === 'register' && <LoginField label="Biệt danh" icon="user" name="name" id="nickname"
               autoComplete="nickname" maxLength={24} placeholder="Nhập biệt danh"/>}
@@ -89,6 +111,10 @@ export function Login({ back, enter, play }: { back: () => void; enter: (access:
               id="pass" name="password" type="password" minLength={8} maxLength={128}
               autoComplete={login ? 'current-password' : 'new-password'} placeholder={login ? 'Nhập mật khẩu' : 'Ít nhất 8 ký tự'}/>
             {mode === 'register' && <>
+              <LoginField label="Nhập lại mật khẩu" icon="lock" id="repeat" name="repeat" type="password"
+                minLength={8} maxLength={128} autoComplete="new-password" placeholder="Nhập lại mật khẩu"
+                aria-invalid={mismatch} aria-describedby={mismatch ? 'password-mismatch' : undefined}/>
+              {mismatch && <div className="error" id="password-mismatch" role="status">Hai mật khẩu chưa khớp.</div>}
               <label>Bạn biết Dấu Chân từ đâu?
                 <select name="channel"><option value="">Có thể bỏ qua</option>{channels.map(c => <option key={c}>{c}</option>)}</select>
               </label>
@@ -99,7 +125,7 @@ export function Login({ back, enter, play }: { back: () => void; enter: (access:
           {login && <button className="login-link forgot" type="button" disabled={busy}
             onClick={() => switchMode('recover')}>Quên mật khẩu?</button>}
           {error && <div className="error" role="alert">{error}</div>}
-          <button type="submit" className="btn primary full" disabled={busy}>
+          <button type="submit" className="btn primary full" disabled={busy || (mode === 'register' && !ready)}>
             <span>{busy ? 'Đang xử lý…' : labels[mode]}</span>
           </button>
         </form>

@@ -1,8 +1,9 @@
 import { WorkspaceLink } from '@/components/workspace/WorkspaceLink'
 import { Heading } from '../Controls'
 import { Icon, type IconName } from '@game/ui/Icon'
-import { roleIcon, type Status } from '../model'
-import { Row, CreateButton, type ViewProps } from './ProjectRow'
+import { states, type Status } from '../model'
+import { operationsPath, sections } from '../operations/sections'
+import { Cover, Row, CreateButton, type ViewProps } from './ProjectRow'
 import { CompletionStats } from '../operations/CompletionStats'
 
 function Stat({
@@ -42,105 +43,93 @@ export function Dashboard({
   },
   onCreate,
 }: ViewProps) {
-  const titles = {
-    editor: 'Không gian biên tập',
-    reviewer: 'Kiểm duyệt chuyên môn',
-    admin: 'Quản trị 12 Giây',
-  }
+  const titles = { editor: 'Tổng quan biên tập', reviewer: 'Hàng đợi thẩm định', admin: 'Tổng quan quản trị' }
   const subtitles = {
-    editor: 'Soạn kịch bản, nối các cảnh và gửi bản hoàn chỉnh để kiểm duyệt.',
+    editor: 'Theo dõi bản thảo và phản hồi cần xử lý.',
     reviewer: 'Đọc từng nhánh, ghi nhận xét và quyết định duyệt hoặc trả lại bản thảo.',
-    admin: 'Quản lý kịch bản từ khi soạn thảo đến khi xuất bản.',
+    admin: 'Theo dõi phát hành, an toàn, tài khoản và vận hành.',
   }
-  const priorities = {
-    editor: ['changes', 'draft', 'review', 'approved', 'published'],
-    reviewer: ['review', 'changes', 'approved', 'published', 'draft'],
-    admin: ['approved', 'review', 'published', 'changes', 'draft'],
-  }
-  const sorted = [...projects].sort(
-    (a, b) => priorities[role].indexOf(a.status) - priorities[role].indexOf(b.status),
-  )
-  const count = (status: Status) => projects.filter((p) => p.status === status).length
-  const candidate = sorted[0]
-  const focus = {
-    editor: 'Kịch bản gần đây',
-    reviewer: 'Kịch bản cần rà soát',
-    admin: 'Nội dung và xuất bản',
-  }
+  const recent = [...projects].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+  const queue = recent.filter(p => p.status === 'review').reverse()
+  const unverified = projects.filter(p => p.status === 'published' && p.reviewed?.length !== 2).length
+  const count = (status: Status) => projects.filter(p => p.status === status).length
   return (
     <>
       <Heading title={titles[role]} subtitle={subtitles[role]}>
         <CreateButton role={role} onCreate={onCreate} />
       </Heading>
-      <div className={role === 'admin' ? 'stat-grid admin-stats' : 'stat-grid'}>
-        {role === 'admin' && <CompletionStats compact/>}
-        <Stat
-          icon="file"
-          name="Kịch bản"
-          count={projects.length}
-          caption={count('draft') + ' bản nháp'}
-          href="?page=cms"
-        />
-        <Stat
-          icon="clock"
-          name="Chờ kiểm duyệt"
-          count={count('review')}
-          caption={count('changes') + ' bản cần sửa'}
-          href="?page=cms&status=review"
-        />
+      <div className="stat-grid overview-stats">
+        {role === 'editor' &&
+          <Stat icon="book" name="Kịch bản" count={projects.length} caption="Truyện hiện có" href="?page=cms" />}
+        {role === 'admin' && <>
+          <Stat icon="book" name="Đã xuất bản" count={count('published')} caption="Hiện có trên web" href="?page=cms&status=published" />
+          <CompletionStats compact />
+        </>}
+        <Stat icon="clock" name="Chờ kiểm duyệt" count={queue.length} caption="Cần thẩm định" href="?page=cms&status=review" />
         {role === 'admin' ? (
-          <Stat
-            icon="alert"
-            name="Báo cáo an toàn"
-            count={reports.filter((r) => !r.resolved).length}
-            caption="Chưa xử lý"
-            href="?page=support"
-          />
-        ) : (
-          <Stat
-            icon="shield"
-            name="Đã duyệt"
-            count={count('approved')}
-            caption={count('published') + ' bản đã xuất bản'}
-            href="?page=cms&status=approved"
-          />
-        )}
+          <Stat icon="chat" name="Báo cáo an toàn" count={reports.filter(r => !r.resolved).length}
+            caption="Chưa xử lý" href="?page=support" />
+        ) : <>
+          <Stat icon="edit" name="Cần chỉnh sửa" count={count('changes')} caption="Nhận xét đang mở" href="?page=cms&status=changes" />
+          <Stat icon="check" name="Đã xuất bản" count={count('published')} caption="Đang hiển thị" href="?page=cms&status=published" />
+        </>}
       </div>
-      <div className="two-col">
-        <section className="panel">
-          <h2>{focus[role]}</h2>
-          <div className="list-group">
-            {sorted.slice(0, 3).map((item) => (
-              <Row item={item} key={item.id} />
-            ))}
-            {!candidate && <p>Chưa có kịch bản.</p>}
-          </div>
-          <div className="actions">
-            {candidate && (
-              <WorkspaceLink className="btn primary" href={'/admin?project=' + encodeURIComponent(candidate.id)}>
-                <Icon name={roleIcon[role]} />
-                Mở kịch bản
-              </WorkspaceLink>
-            )}
-            <WorkspaceLink className="text-btn" href="?page=cms">
-              Xem tất cả
-            </WorkspaceLink>
+      {role === 'admin' && <>
+        <section className="panel release-check">
+          <span className="topic-icon"><Icon name="shield" /></span>
+          <div>
+            <h2>Kiểm tra trước khi phát hành</h2>
+            {unverified ? <>
+              <p>{unverified} kịch bản đang hiển thị chưa đủ hồ sơ tâm lý và pháp lý. Hãy kiểm tra cả các bản minh họa.</p>
+              <WorkspaceLink className="btn primary" href="?page=cms&status=published">Kiểm tra bản đang hiển thị</WorkspaceLink>
+            </> : <>
+              <p>Kiểm tra đủ hai phiếu của cùng bản gửi trước khi đưa truyện lên web.</p>
+              <WorkspaceLink className="btn primary" href="?page=cms&status=approved">Xem kịch bản đã duyệt</WorkspaceLink>
+            </>}
           </div>
         </section>
-        <section className="panel resource">
-          <span className="topic-icon">
-            <Icon name="book" />
-          </span>
-          <h2>Phạm vi chức năng</h2>
-          <p>Tra cứu 161 yêu cầu nghiệp vụ theo phân hệ, mức ưu tiên và giai đoạn triển khai.</p>
-          <div className="actions">
-            <WorkspaceLink className="btn secondary" href="?page=backlog">
-              <Icon name="file" />
-              Tra cứu chức năng
-            </WorkspaceLink>
+        <div className="recent-grid">
+          {([['employees', 'user', 'Quản lý tài khoản và phạm vi'], ['tickets', 'help', 'Xử lý yêu cầu về dữ liệu'],
+            ['stats', 'controller', 'Theo dõi hoạt động trên web']] as const).map(([section, icon, caption]) =>
+            <WorkspaceLink key={section} className="panel recent-item" href={operationsPath(section)}>
+              <h2><span className="topic-icon"><Icon name={icon} /></span> {sections[section]}</h2>
+              <p>{caption}</p><strong>› &nbsp; Mở</strong>
+            </WorkspaceLink>)}
+        </div>
+      </>}
+      {role === 'editor' && <>
+        <section className="panel release-check">
+          <span className="topic-icon"><Icon name="edit" /></span>
+          <div>
+            <h2>{count('changes') ? 'Có bản thảo cần chỉnh sửa' : 'Trước khi gửi kiểm duyệt'}</h2>
+            <p>{count('changes') ? 'Xem nhận xét của kiểm duyệt viên và cập nhật các cảnh cần sửa.' :
+              'Đọc lại lời thoại, chơi thử từng nhánh và kiểm tra hướng dẫn dành cho gia đình.'}</p>
           </div>
+          <WorkspaceLink className="btn primary" href={count('changes') ? '?page=cms&status=changes' : '?page=cms'}>
+            {count('changes') ? 'Xem bản cần sửa' : 'Mở kho kịch bản'}
+          </WorkspaceLink>
         </section>
-      </div>
+        <h2>Kịch bản gần đây</h2>
+        <div className="recent-grid">
+          {recent.slice(0, 3).map(item =>
+            <WorkspaceLink key={item.id} className="panel recent-item" href={'?project=' + encodeURIComponent(item.id)}>
+              <Cover item={item} />
+              <h2>{item.title}</h2>
+              <p>{states[item.status]} · {item.sceneCount} cảnh</p>
+              <strong>› &nbsp; Mở chi tiết</strong>
+            </WorkspaceLink>)}
+        </div>
+        {!recent.length && <p className="empty panel">Chưa có bản thảo. Chọn “Tạo kịch bản mới” để bắt đầu.</p>}
+      </>}
+      {role === 'reviewer' && <section className="panel">
+        <h2>Kịch bản chờ thẩm định</h2>
+        {queue.map(item => <Row key={item.id} item={item} />)}
+        {!queue.length && <div className="empty">
+          <span className="topic-icon"><Icon name="check" /></span>
+          <h2>Chưa có hồ sơ chờ thẩm định</h2>
+          <WorkspaceLink className="btn secondary" href="?page=cms">Xem mọi kịch bản</WorkspaceLink>
+        </div>}
+      </section>}
     </>
   )
 }

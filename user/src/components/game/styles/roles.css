@@ -152,36 +152,12 @@
   color: #2d5664;
 }
 @media (min-aspect-ratio: 1/1) and (min-height: 621px) {
-  .title-screen .game-title {
-    margin-block: clamp(10px, 6vh, 68px) clamp(25px, 9vh, 110px);
-    gap: clamp(13px, 3.5vh, 43px);
-  }
-  .long-play.scene-3 .stage-floor {
-    display: grid;
-    grid-template-columns: minmax(200px, 27%) 1fr;
-    align-items: center;
-    gap: 0;
-    width: min(1420px, 100%);
-    margin: 0 auto;
-  }
-  .long-play.scene-3 .performers {
-    height: 100%;
-  }
   .long-play.scene-3 .player-cutout {
     height: min(94%, 36vw, 70vh);
-  }
-  .long-play.scene-3 .scene-dialog {
-    margin-top: 20px;
   }
   .long-play.scene-3 .player-cutout.solo {
     transform: translateX(-50%);
     left: 48%;
-  }
-}
-@media (max-aspect-ratio: 1/1) {
-  .title-screen .game-title {
-    padding: 6svh 0 3svh;
-    gap: clamp(90px, 21svh, 320px);
   }
 }
 @media (max-width: 850px) and (orientation: portrait) {
@@ -197,8 +173,7 @@
     overflow: hidden;
   }
   .long-play.scene-3 .player-cutout.solo {
-    height: 130%;
-    bottom: -35%;
+    height: 96%;
   }
   .long-play .stage-floor {
     padding-bottom: 18px;

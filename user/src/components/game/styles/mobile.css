@@ -7,9 +7,7 @@
     gap: 8px;
   }
   .game-tools .hud-icon,
-  .game-tools .btn,
-  .game-tools .user-pill,
-  .title-screen .game-tools .menu-choice.user-pill {
+  .game-tools .btn {
     height: 44px;
     min-height: 44px;
     font-size: var(--sami-text-base);
@@ -23,40 +21,11 @@
   .game-tools .hud-icon svg {
     width: 21px;
   }
-  .title-screen .game-tools .user-pill svg {
-    display: none;
-  }
-  .game-foot {
-    padding: 0 16px max(8px, env(safe-area-inset-bottom));
-    gap: 10px;
-    font-size: var(--sami-text-sm);
-    line-height: 1.3;
-  }
-  .game-foot .btn.text {
-    font-size: var(--sami-text-sm);
-    gap: 5px;
-    text-align: right;
-    justify-content: flex-end;
-  }
-  .edition {
-    gap: 6px;
-  }
-  .edition svg,
-  .game-foot .btn.text svg {
-    width: 17px;
-  }
-  .title-screen .menu-choice:not(.user-pill, .gold) {
-    min-height: 52px;
-    border-radius: 18px;
-  }
-  .game-title .menu-choice.gold {
-    min-height: 61px;
-    border-radius: 23px;
-    gap: 8px;
-  }
+  .world-content:has(.family-paper) { padding: 10px 12px 22px; }
+  .family-paper .paper-copy > p { display:none; }
   .paper-copy {
-    gap: 14px;
-    padding: 22px 20px;
+    gap: 10px;
+    padding: 16px;
   }
   .paper-copy h1 {
     font-size: var(--sami-text-3xl);
@@ -65,12 +34,12 @@
     width: 100%;
   }
   .paper-art {
-    min-height: 157px;
+    min-height: 130px;
     background-position: 65% 42%;
   }
   .chapter-box {
     gap: 6px;
-    padding: 18px 20px;
+    padding: 14px 18px;
   }
   .chapter-box h2 {
     font-size: var(--sami-text-2xl);
@@ -116,7 +85,7 @@
     height: 44px;
     font-size: var(--sami-text-sm);
   }
-  .visual-novel .game-tools .btn svg {
+  .visual-novel .game-tools .btn:not([data-a=pause]) svg {
     display: none;
   }
   .visual-novel .game-tools .hud-icon {
@@ -218,23 +187,11 @@
     min-height: 37px;
     height: 37px;
   }
-  .title-screen .game-head {
-    gap: 6px;
-    padding-inline: 12px;
-  }
-  .game-head .game-tools .user-pill {
-    min-height: 37px;
-    font-size: var(--sami-text-sm);
-    padding: 7px 10px;
-  }
   .draft-game .scene-status h1 {
     max-width: 48vw;
   }
 }
 @media (max-width: 415px) {
-  .game-head .game-tools .user-pill svg {
-    display: none;
-  }
   .game-head .game-tools {
     gap: 6px;
   }
@@ -242,40 +199,5 @@
     width: 34px;
     min-height: 34px;
     height: 34px;
-  }
-  .game-head .game-tools .user-pill {
-    min-height: 34px;
-    padding-inline: 8px;
-  }
-}
-@media (max-width: 365px) {
-  .title-screen .game-head {
-    padding-inline: 8px;
-  }
-}
-.title-screen .game-head .game-tools {
-  flex-wrap: nowrap;
-}
-.title-screen .game-tools .user-pill {
-  white-space: nowrap;
-}
-@media (max-width: 520px) {
-  .title-screen .game-tools .hud-icon[data-a='game-full'] {
-    display: none;
-  }
-  .game-foot .edition,
-  .game-foot .btn.text {
-    white-space: nowrap;
-  }
-  .title-screen .game-head .game-tools .menu-choice.user-pill {
-    height: 36px;
-    min-height: 36px;
-    padding: 0 9px;
-  }
-}
-@media (hover: hover) {
-  .title-screen .game-head .game-tools :is(button, a):hover {
-    transform: none;
-    filter: brightness(0.95);
   }
 }

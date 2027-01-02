@@ -26,10 +26,10 @@ export default function Plans() {
       </>}
     </article>
     {message && <p role="status">{message}</p>}
-    {data && !order && <div className="family-columns">{data.plans.map(p => <article key={p.id} className="family-unit">
+    {data && !order && <div className="plan-options">{data.plans.map(p => <article key={p.id} className="family-unit">
       <h3>{p.name}</h3><strong>{money(p.price)} · {p.days} ngày</strong>
       <p>{p.benefits}</p>{p.coupon && <p>Nhập {p.coupon} để giảm {p.discount}%.</p>}
-      <Button kind="outline" onClick={() => { notify(''); type(''); select({plan:p,id:crypto.randomUUID()}) }}>
+      <Button kind={current?.plan_id === p.id ? 'gold' : 'outline'} onClick={() => { notify(''); type(''); select({plan:p,id:crypto.randomUUID()}) }}>
         {current?.plan_id === p.id ? 'Gia hạn thử' : current ? 'Đổi gói' : 'Chọn gói'}</Button>
     </article>)}</div>}
     {order && plan && <section className="family-unit">

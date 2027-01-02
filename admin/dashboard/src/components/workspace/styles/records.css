@@ -1,0 +1,55 @@
+.content-workspace .record-panel { padding: 0; }
+.record-table { width: 100%; table-layout: fixed; border-spacing: 0; border-collapse: separate; text-align: left; font-size: .94rem; }
+.record-table :is(th,td) { padding: .875rem 1rem; vertical-align: middle; }
+.record-table th { background: var(--accent-bg); color: var(--accent); }
+:root:not(.dark) .record-table th { background: #e3f3fb; }
+.record-table th:first-child { border-top-left-radius: 1rem; }
+.record-table th:last-child { border-top-right-radius: 1rem; }
+.record-table tr + tr td { border-top: 1px solid var(--divider); }
+.record-table tr:hover td { background: var(--subtle); }
+.record-table .record-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.record-actions .btn { padding: 8px 12px; }
+.operations .setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--divider);
+  padding-block: .875rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+.operations .setting-row input[role=switch] {
+  flex: none;
+  appearance: none;
+  background: #648193;
+  width: 48px;
+  height: 28px;
+  border-radius: 20px;
+  padding: 4px;
+  cursor: pointer;
+}
+.operations .setting-row input[role=switch]::before { content: ''; display: block; width: 20px; height: 20px; border-radius: 50%; background: white; }
+.operations .setting-row input[role=switch]:checked { background: var(--brand); }
+.operations .setting-row input[role=switch]:checked::before { transform: translateX(20px); }
+@container workspace (min-width: 48rem) {
+  #staff-form form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  #staff-form form > div { margin-block: 1rem 0; }
+  #staff-form .actions { align-items: end; justify-content: end; }
+}
+@container workspace (max-width: 47.99rem) {
+  .record-table, .record-table tbody, .record-table tr { display: block; }
+  .record-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .record-table tr { padding: .875rem; }
+  .record-table tr + tr { border-top: 1px solid var(--edge); }
+  .record-table td, .record-table tr + tr td { display: grid; grid-template-columns: 34% minmax(0,1fr); gap: 10px; padding: 6px 0; border: none; }
+  .record-table td::before { content: attr(data-label); color: var(--muted); font-weight: 700; }
+  .record-table td > * { justify-self: start; }
+}
+.record-table th { font-weight: 700; }
+.record-table td:first-child { color: var(--accent); font-weight: 700; }
+@container workspace (min-width: 48rem) {
+  #backlog .record-table th:first-child { width: 15%; }
+  #backlog .record-table th:nth-child(2) { width: 40%; }
+  #backlog .record-table td { vertical-align: top; }
+}

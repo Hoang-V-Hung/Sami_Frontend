@@ -22,7 +22,7 @@ export function BackgroundTile({ art, bg }: { art?: Artwork; bg: number }) {
   return <span className="block rounded-lg aspect-video mb-2" style={{ background: sceneBackground(art, bg) }} />
 }
 
-export function SceneArtwork({ scene, art }: { scene: Scene; art: Artwork }) {
+export function SceneArtwork({ scene, art }: { scene: Scene; art?: Artwork }) {
   return (
     <div className="relative overflow-hidden rounded-xl my-3" aria-hidden="true"
       style={{ aspectRatio: '2.04', background: sceneBackground(art, scene.bg) }}>

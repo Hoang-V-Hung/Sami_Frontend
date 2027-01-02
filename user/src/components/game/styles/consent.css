@@ -21,15 +21,16 @@
   margin: auto;
 }
 .paper-art {
-  background:
-    linear-gradient(0deg, #092841fa, #06243caa 22%, transparent 66%),
-    url('/game/school.webp') center 43% / cover;
+  background: var(--marine) center / cover no-repeat;
   display: flex;
   align-items: flex-end;
   color: white;
   min-height: 240px;
 }
 .chapter-box {
+  background:linear-gradient(transparent, #03253fe6 40%);
+  width:100%;
+  text-shadow:0 1px 4px #03253f;
   padding: 35px 28px;
   display: grid;
   gap: 12px;
@@ -97,7 +98,21 @@
   font-size: var(--sami-text-lg);
   max-width: 45ch;
 }
-.invite-card .actions {
+.invite-card .lesson-notice {
+  color: var(--brand);
+}
+.passage-caution {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.passage-actions {
+  display: grid;
+  gap: 12px;
+}
+.invite-card .actions,
+.passage-actions {
   width: 100%;
 }
 .chapter-list {
@@ -152,4 +167,39 @@
 .invite-card,
 .guide-step {
   overflow-wrap: anywhere;
+}
+.paper-copy p + .paper-row {
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff2c6;
+}
+.world-screen.invitation { background: #fff8e9; }
+.invitation:before { content: none; }
+.invitation .game-head { position: absolute; top: 0; inset-inline: 0; z-index: 1; }
+.invitation > .story-art {
+  width: 100%;
+  height: clamp(270px, 51svh, 57vw);
+  border-radius: 0;
+  background-position: center 46%;
+}
+.invitation .world-content { margin: -68px auto 0; padding-top: 0; z-index: 0; }
+.invitation .invite-card {
+  width: min(100%, 950px);
+  text-align: left;
+  justify-items: start;
+  gap: 12px;
+  box-shadow: 0 6px 18px #092e491a;
+  border: 1px solid #d5e1e4;
+  padding: clamp(20px, 2.5vw, 38px);
+}
+.invitation .invite-card p { max-width: 70ch; font-size: var(--game-copy); }
+.invitation .actions { margin: 6px 0 0; }
+.invitation .actions .btn { flex: 1 1 auto; }
+.invitation .chapter-list { justify-content: start; }
+@media(max-width:700px) {
+  .invitation > .story-art { height: max(260px, 72vw); }
+  .invitation .invite-card { gap:10px; padding:18px; }
+  .invitation .chapter-list { gap:6px 12px; font-size:var(--sami-text-sm); }
+  .invitation .world-content { margin-top: -28px; padding-inline: 14px; }
+  .invitation .actions { display: flex; flex-direction: column-reverse; align-items: stretch; }
 }

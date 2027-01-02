@@ -10,6 +10,7 @@ export default function Configuration() {
   const [message, notify] = useState('')
   return <><section className="panel stack">
     <h2>Cấu hình trải nghiệm</h2>
+      <p className="meta">Phát hành luôn yêu cầu đủ phiếu tâm lý và pháp lý của cùng phiên bản. Không thể tắt quy tắc này.</p>
     <ResourceState busy={busy} error={error} retry={() => void load()}/>
     {data && <form className="stack" onChange={() => notify('')} onSubmit={async e => {
       e.preventDefault()

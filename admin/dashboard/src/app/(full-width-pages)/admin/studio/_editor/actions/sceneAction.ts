@@ -23,6 +23,7 @@ export function sceneAction(ctx: Editor, k: string, i: number, s: Scene) {
       change(ctx, () => {
         s.title = ctx.$<HTMLInputElement>('#stitle').value.trim() || 'Chưa đặt tên'
         s.type = ctx.$<HTMLSelectElement>('#stype').value as SceneKind
+        if (s.type !== 'talk' && s.type !== 'effect') delete s.caution
         if (s.type === 'choice' && !s.options.length) s.options = [0, 1, 2].map(() => ({ text: '', to: 0 }))
         const pos = +ctx.$<HTMLInputElement>('#position').value
         list(ctx).splice(list(ctx).indexOf(s), 1)

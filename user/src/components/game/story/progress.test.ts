@@ -4,7 +4,7 @@ import { playable } from '@shared/chapters'
 import { samples } from '@shared/stories'
 import { valid } from '@shared/schema'
 import { validate } from '@shared/branches'
-import { chapter, restore, turn, advance, cue, current, initial, opposite, switchRole } from '@shared/progress'
+import { chapter, restore, skipPassage, turn, advance, cue, current, initial, opposite, switchRole } from '@shared/progress'
 
 it('giữ nguyên hệ quả khi đổi vai và đọc lời nối theo lựa chọn cũ', () => {
   for (const first of ['minh', 'an'] as const)
@@ -117,4 +117,39 @@ it('restores a switched role, a choice and a back step in the book', () => {
     p = next
   }
   expect(p.stage).toBe('end')
+})
+
+it('bỏ qua đoạn có lưu ý, khôi phục đúng vị trí và không chọn thay người chơi', async () => {
+  const sample = samples[0]
+  const doc = structuredClone(await sample.load())
+  doc.scenes[0].caution = 'Tranh luận trong lớp'
+  for (const scene of doc.scenes) if (scene.type === 'effect') scene.caution = 'Bạn có thể thấy buồn'
+  expect(valid(doc)).toBe(true)
+  const script = playable(doc, sample.summary, false, sample.id)
+  const opening = skipPassage(script, initial(script))!
+  expect(opening.position.stage).toBe('roles')
+  expect(restore(script, opening.route)).toEqual(opening.position)
+  let p = switchRole(opening.position, 'an')
+  expect(skipPassage(script, p)).toBeUndefined()
+  let route = opening.route + 'a'
+  while (p.index < current(script, p).lines.length - 1) {
+    p = advance(script, p)!
+    route += 'n'
+  }
+  p = advance(script, { ...p, selected: 1 })!
+  const result = skipPassage(script, p)!
+  expect(restore(script, route + '1' + result.route)).toEqual(result.position)
+  expect(result.position.steps).toHaveLength(1)
+  expect(result.position.steps[0].option).toBe(1)
+  expect(result.position.stage).toBe('scene')
+  doc.scenes.find(scene => scene.type === 'choice')!.caution = 'Không chọn thay'
+  expect(valid(doc)).toBe(false)
+})
+
+it('kiểm tra độ dài và nội dung của lưu ý trước khi hiển thị', async () => {
+  const doc = structuredClone(await samples[0].load())
+  for (const caution of ['  ', 'a'.repeat(181)]) {
+    doc.scenes[0].caution = caution
+    expect(valid(doc)).toBe(false)
+  }
 })

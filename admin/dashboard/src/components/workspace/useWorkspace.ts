@@ -1,3 +1,4 @@
+import { scopes } from '@shared/review'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useOffice } from '@/context/StaffContext'
@@ -88,7 +89,8 @@ export function useWorkspace() {
   function updateProject(project: Project) {
     invalidate()
     setDetail({ id: project.id, project })
-    const { doc: _doc, history: _history, ...summary } = project
+    const { doc: _doc, history: _history, assessment, ...summary } = project
+    summary.reviewed = scopes.filter(scope => !!assessment?.[scope])
     setOffice(previous => previous && ({
       ...previous,
       projects: previous.projects.map(row => row.id === project.id ? summary : row),

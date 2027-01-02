@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { StoryArt } from '../library/StoryTile'
+import { Icon } from '../ui/Icon'
 import { topicName } from '@shared/topics'
 import type { ParentView, Student } from '@shared/family'
 import type { StoryCard } from '../library/stories'
-import { AgeOptions, Button } from '../ui/Controls'
+import { AgeOptions, Button, Modal } from '../ui/Controls'
 import type { Update } from './useFamily'
 
 export function AddChild({ send }: { send: Update }) {
@@ -34,22 +36,33 @@ export function AddChild({ send }: { send: Update }) {
 function ChildRow({ item: c, cards, send, demo }: { item: Student; cards: StoryCard[]; send: Update; demo?: boolean }) {
   const [changed, notify] = useState('')
   const [confirm, ask] = useState(false)
+  const [changing, change] = useState(false)
   const [selection, choose] = useState(c.suggestion)
   const suggestion = cards.find(card => card.id === selection) ?? cards[0]
-  return <section className="family-unit">
+  return <section className="profile-columns">
+    <aside className="family-unit">
+    <Icon name="user" size={42}/>
     <h3>{c.name} · {c.age} tuổi</h3>
-    <p>Mã hồ sơ · {c.id.slice(0,8)}</p>
+    <p className="family-note">{c.consent ? c.history ? 'Đang chia sẻ tiến độ' : 'Con đang giữ riêng tiến độ' : 'Đã dừng tham gia'}</p>
     <p>Đăng nhập bằng <strong>{c.identity}</strong> trên màn hình chính sau khi phụ huynh đăng xuất.</p>
+    </aside>
+    <div className="family-unit">
     {!c.consent ? <p>{c.deletion ? 'Đã yêu cầu xóa hồ sơ.' : 'Đã dừng quyền tham gia.'}</p> :
       <>
-        {!c.history ? <p>Con đang giữ riêng tiến độ.</p> : !c.history.length ? <p>Con chưa bắt đầu câu chuyện nào.</p> :
+        {!c.history ? null : !c.history.length ? <p>Con chưa bắt đầu câu chuyện nào.</p> :
           c.history.map(j => <p key={j.story}>{j.title} · {cards.find(item => item.id === j.story)?.topicTitle ?? topicName(j.topic)} · {j.active ? 'Đang chơi' : 'Đã hoàn thành'}</p>)}
-        {suggestion && <div className="family-inline">
-          <label>Gợi ý truyện cho con<select value={suggestion.id} onChange={e => choose(e.target.value)}>
+        {suggestion && <div className="child-suggestion">
+          <StoryArt card={suggestion}/>
+          <div className="family-form">
+          <h3>Gợi ý truyện cho {c.name}</h3>
+          <p>{suggestion.description}</p>
+          <label>Chọn truyện<select value={suggestion.id} onChange={e => choose(e.target.value)}>
             {cards.map(card => <option key={card.id} value={card.id}>{card.title}</option>)}</select></label>
-          <Button kind="outline" onClick={async () => {
+          <small>Con có thể chọn một câu chuyện khác.</small>
+          <Button icon="plane" onClick={async () => {
             if (await send({ action: 'suggest', child: c.id, story: suggestion.id })) notify('Đã gửi gợi ý.')
-          }}>Gửi gợi ý</Button>
+          }}>Gửi gợi ý cho con</Button>
+          </div>
         </div>}
       </>}
     {!demo && !c.deletion && <details><summary>Quyền truy cập và mật khẩu</summary>
@@ -66,14 +79,22 @@ function ChildRow({ item: c, cards, send, demo }: { item: Student; cards: StoryC
       </form>
       <p>{c.consent ? 'Khi rút đồng ý, con sẽ được đăng xuất và dừng chia sẻ.' : 'Chỉ mở lại khi con cũng muốn tham gia.'}</p>
       <div className="actions">
-        <Button kind="outline" onClick={() => void send({ action: 'consent', child: c.id, allow: !c.consent })}>
+        <Button kind="outline" onClick={() => change(true)}>
           {c.consent ? 'Rút lại đồng ý' : 'Đồng ý cho con tham gia lại'}
         </Button>
+        {changing && <Modal title={c.consent ? 'Dừng quyền tham gia của ' + c.name + '?' : 'Cho con tham gia lại?'} close={() => change(false)}>
+          <p>{c.consent ? 'Con sẽ đăng xuất và ngừng chia sẻ. Bạn có thể thay đổi lại sau.' : 'Hãy hỏi con có muốn tiếp tục trước khi cho phép.'}</p>
+          <div className="actions"><Button kind="outline" onClick={() => change(false)}>Giữ nguyên</Button>
+          <Button onClick={async () => {
+            if (await send({ action: 'consent', child: c.id, allow: !c.consent })) change(false)
+          }}>{c.consent ? 'Rút đồng ý' : 'Đồng ý'}</Button></div>
+        </Modal>}
         {confirm ? <Button kind="outline" onClick={() => void send({ action: 'delete', child: c.id })}>Xác nhận dừng và yêu cầu xóa</Button>
           : <Button kind="text" onClick={() => ask(true)}>Yêu cầu xóa hồ sơ</Button>}
       </div>
     </details>}
     {changed && <p role="status">{changed}</p>}
+    </div>
   </section>
 }
 export function Children({ parent, cards, send }: { parent: ParentView; cards: StoryCard[]; send: Update }) {

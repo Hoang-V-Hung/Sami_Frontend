@@ -23,9 +23,9 @@ function Quiz({ id, item }: { id: string; item: Question }) {
 export function LessonFields({ value, topic, locked = false }: { value: Project; topic: Topic; locked?: boolean }) {
   const info = value.topic === topic && value.education ? value.education :
     lessonFor(topic, value.sceneCount, value.doc.chapters?.length)
-  return <details className="scene mt-4">
+  return <details id="lessons" className="scene mt-4">
     <summary>Mục tiêu, lưu ý và bài luyện tập</summary>
-    <fieldset key={topic} disabled={locked} className="min-w-0 py-3">
+    <fieldset className="lesson-details min-w-0 py-3" key={topic} disabled={locked}>
       <p className="meta mb-3">Kiểm tra từng câu theo nội dung truyện. Đổi chủ đề sẽ nạp bộ câu hỏi gợi ý mới.</p>
       <div className="form-row"><label htmlFor="minimumAge">Tuổi tối thiểu (tối đa 15 tuổi)</label>
         <select id="minimumAge" name="minimumAge" defaultValue={info.minimumAge}>
@@ -45,11 +45,12 @@ export function LessonFields({ value, topic, locked = false }: { value: Project;
       <Text name="notice" label="Lưu ý nội dung" value={info.notice}/>
       <Text name="reflect" label="Câu hỏi suy ngẫm" value={info.reflect}/>
       <Text name="exercise" label="Hoạt động gia đình" value={info.exercise}/>
-      <h3 className="my-4">Trước khi chơi</h3>
-      <Quiz id="before" item={info.before}/>
-      {info.after.map((item, i) => <div key={i}>
-        <h3 className="my-4">Sau khi chơi · Câu {i+1}</h3><Quiz id={'after'+i} item={item}/>
-      </div>)}
+      <details className="quiz-card"><summary>Trước khi chơi</summary>
+        <Quiz id="before" item={info.before}/>
+      </details>
+      {info.after.map((item, i) => <details key={i} className="quiz-card">
+        <summary>Sau khi chơi · Câu {i+1}</summary><Quiz id={'after'+i} item={item}/>
+      </details>)}
     </fieldset>
   </details>
 }

@@ -6,7 +6,7 @@ import type { StoryCard } from '../library/stories'
 import type { Screen } from './Intermission'
 import { countCompletion, type Completion } from '../../../lib/api/completions'
 
-export function useJourney(script: Script, card: StoryCard, send: Update, child?: ChildView) {
+export function useJourney(script: Script, card: StoryCard, send: Update, child?: ChildView, guest = false) {
   const [screen, go] = useState<Screen>(child ? 'start' : 'consent')
   const [p, move] = useState(() => initial(script))
   const [saving, wait] = useState(false)
@@ -32,7 +32,11 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
   }
   async function begin(before?: boolean) {
     if (saving) return
-    if (!child) return jump(initial(script), '', '')
+    if (!child) {
+      const start = initial(script)
+      if (guest && script.book) start.role = 'minh'
+      return jump(start, '', '')
+    }
     wait(true)
     const result = await send({ action: 'begin', story, revision: card.revision, assent: true, before })
     wait(false)
@@ -67,10 +71,9 @@ export function useJourney(script: Script, card: StoryCard, send: Update, child?
     wait(false)
     retry(!ok)
   }
-  function update(next: Progress) {
+  function update(next: Progress, symbol = turn(p, next)) {
     // A second click can arrive before the end screen replaces the last line.
     if (completed.current) return
-    const symbol = turn(p, next)
     move(next)
     if (script.published && next.stage === 'end') {
       completed.current = true

@@ -7,6 +7,7 @@ import { Button } from '../ui/Controls'
 
 export function Report({ story, compact }: { story?: string; compact?: boolean }) {
   const [status, set] = useState<'ready' | 'pending' | 'sent' | 'error'>('ready')
+  const [selected, pick] = useState('')
   if (standalone) return null
   const messages = {
     ready: '', pending: 'Đang gửi…', sent: 'Đã gửi báo cáo đến nhóm phụ trách.', error: 'Chưa gửi được. Hãy thử lại.',
@@ -18,17 +19,27 @@ export function Report({ story, compact }: { story?: string; compact?: boolean }
       set('sent')
     } catch { set('error') }
   }
-  const actions = <>
-    {reportReasons.map(reason => <Button key={reason} kind={compact ? 'text' : 'outline'}
-      disabled={status === 'pending' || status === 'sent'} onClick={() => void submit(reason)}>{reason}</Button>)}
-    <p role="status">{messages[status]}</p>
+  const actions = status === 'sent' ? <div className="family-note" role="status">
+    <h3>Đã tiếp nhận báo cáo</h3><p>Cảm ơn bạn đã chia sẻ. Nhóm SAMI sẽ kiểm tra nội dung này.</p>
+  </div> : <>
+    <fieldset className="report-options">
+      <legend>Chọn một lý do</legend>
+      {reportReasons.map(reason => <label key={reason}>
+        <input type="radio" name="report-reason" value={reason} checked={selected === reason}
+          disabled={status === 'pending'} onChange={() => pick(reason)}/>{reason}
+      </label>)}
+    </fieldset>
+    <small>Không cần cung cấp tên hay thông tin liên hệ.</small>
+    {status !== 'ready' && <p role="status">{messages[status]}</p>}
+    <Button disabled={!selected || status === 'pending'} onClick={() => void submit(selected)}>Gửi báo cáo</Button>
   </>
   return compact ? <details><summary>Gửi báo cáo</summary>{actions}</details> : <><h3>Báo cáo cho SAMI</h3>{actions}</>
 }
 
-export function Help({ story }: { story?: string }) {
+export function Help({ story, stop }: { story?: string; stop?: () => void }) {
   return <div className="family-form">
-    <p>Bạn có thể dừng lại ngay. Hãy tìm người lớn bạn tin tưởng, như bố mẹ, thầy cô hoặc nhân viên tư vấn học đường.</p>
+    {stop && <Button action="quit" kind="outline" icon="close" onClick={stop}>Dừng chơi và về danh sách</Button>}
+    <p className="family-note">Bạn có thể dừng lại ngay. Hãy tìm người lớn bạn tin tưởng, như bố mẹ, thầy cô hoặc nhân viên tư vấn học đường.</p>
     <p>Nếu lo cho sự an toàn của trẻ ở Việt Nam, hãy gọi <a href="tel:111">111</a> hoặc xem <a href="https://tongdai111.vn/tin/gioi-thieu-ve-tong-dai-quoc-gia-bao-ve-tre-em" target="_blank" rel="noreferrer">Tổng đài bảo vệ trẻ em</a>. SAMI không thay thế chuyên gia hay dịch vụ khẩn cấp.</p>
     <Report story={story}/>
   </div>

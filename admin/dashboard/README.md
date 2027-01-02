@@ -27,7 +27,7 @@ Khi chạy cục bộ, mật khẩu mặc định là `12giay-demo` nếu BE ch�
 | Tài khoản | Phạm vi công việc |
 | --- | --- |
 | `bientap` | Tạo kịch bản, sửa lời thoại và các nhánh trong Studio, gửi duyệt và tiếp nhận nhận xét |
-| `kiemduyet` | Đọc, xem thử bản gửi duyệt, đề nghị chỉnh sửa hoặc duyệt sau khi hoàn thành sáu tiêu chí |
+| `kiemduyet` | Đọc, xem thử bản gửi duyệt, đề nghị chỉnh sửa hoặc duyệt theo hai phạm vi tâm lý và pháp lý |
 | `quantri` | Tạo, chỉnh sửa và gửi duyệt kịch bản trong Studio, xuất bản phiên bản đã thẩm định, thu hồi, quản lý nhân sự, hỗ trợ và vận hành |
 
 Truyện xuất bản hiện ở cả **Chơi ngay** và **Thư viện**. Biên tập viên chọn chủ đề ở **Thông tin kịch bản**. Thư viện lấy ảnh bìa theo bối cảnh đầu tiên. Truyện cũ chưa chọn chủ đề được xếp vào **Tình bạn**.
@@ -39,7 +39,7 @@ Sau khi chạy migration, danh sách kịch bản trên DB mới sẽ trống. C
 ### Thử một vòng xuất bản
 
 1. Đăng nhập bằng `bientap` hoặc `quantri`. Từ **Tổng quan** hoặc danh sách kịch bản, chọn **Tạo kịch bản mới** để mở Studio. Soạn cảnh, chọn **Lưu bản nháp** rồi nhập tên, chủ đề và tóm tắt. Kiểm tra các nhánh và chọn **Gửi duyệt**.
-2. Dùng `kiemduyet`, mở kịch bản đang chờ, chọn **Xem trước**. Gửi nhận xét nếu cần sửa. Khi nhận lại bản sửa, kiểm tra đủ sáu tiêu chí rồi duyệt.
+2. Dùng `kiemduyet`, mở kịch bản đang chờ, chọn **Xem trước**. Gửi nhận xét nếu cần sửa. Khi nhận lại bản sửa, mở từng phiếu tâm lý và pháp lý, kiểm tra đủ tiêu chí và ghi lý do. Mỗi phiếu gửi riêng cho cùng một bản gửi.
 3. Dùng `quantri` để xuất bản. Kiểm tra trạng thái **Đã xuất bản** trên trang kịch bản. Sau thu hồi, chọn **Mở lại để sửa**, gửi kiểm duyệt và duyệt lại trước khi xuất bản.
 
 ## Vận hành gia đình

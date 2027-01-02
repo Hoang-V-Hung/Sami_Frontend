@@ -71,7 +71,7 @@ export default function AdminWorkspace() {
       toast(decision ? 'Đã cập nhật đánh giá.' : 'Đã xử lý báo cáo.')
     })
   }
-  async function transition(current: Project, action: Transition, review?: Review) {
+  async function transition(current: Project, action: Transition, review?: Review | Pick<Review, 'note'>) {
     const next = await staffRequest<Project>(projectPath(current.id) + '/' + action, 'POST', {
       revision: current.revision,
       ...review,
@@ -84,13 +84,15 @@ export default function AdminWorkspace() {
       return
     }
     updateProject(next)
-    toast(messages[action])
+    toast(action === 'approve' && next.status === 'review'
+      ? 'Đã ghi nhận một phiếu. Cần thẩm định phạm vi còn lại.'
+      : messages[action])
     window.requestAnimationFrame(() => {
       window.scrollTo(0, 0)
       document.getElementById('page-heading')?.focus({ preventScroll: true })
     })
   }
-  function editProject(action: EditAction, metadata?: Metadata) {
+  function editProject(action: EditAction, metadata?: Metadata, note = '') {
     if (!project) return
     void run(async () => {
       let next = project
@@ -102,7 +104,7 @@ export default function AdminWorkspace() {
         setDirty(false)
         updateProject(next)
       }
-      if (action === 'submit') await transition(next, 'submit')
+      if (action === 'submit') await transition(next, 'submit', { note })
       else if (action === 'save') toast('Đã lưu bản nháp.')
       else
         navigate(
